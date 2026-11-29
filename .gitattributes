@@ -12,5 +12,5 @@
 *.gguf binary
 # Checksummed evidence CSVs keep their original CRLF bytes (SHA256SUMS must verify after checkout).
 /kernel-study/evidence/**/*.csv -text
-# Co-author raw data keeps its original bytes (CRLF logs and CSVs; added 2026-11-25).
+# Q4_0 scheduling raw data keeps its original bytes (CRLF logs and CSVs; added 2026-11-25).
 /kernel-study/evidence/q4-coauthor-2026-11-25/** -text

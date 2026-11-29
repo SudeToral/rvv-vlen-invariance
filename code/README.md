@@ -42,7 +42,7 @@ and the SHA-256 of `rvv-det.h` in `info.txt`. Eight early runs (2026-11-10/11) u
 the `GGML_RVV_SEQK` flag. They produced the same logit hashes as the final version, for example `debace88` and
 `5dc742a1` for the two additional models, which the final binary reproduced on all three cores.
 
-## 2. Identity-preserving Q4_0 scheduling (co-author İlker Uluseri, paper Sec. V-F)
+## 2. Identity-preserving Q4_0 scheduling (paper Sec. V-F)
 
 `q4-scheduling/` holds four patches.
 

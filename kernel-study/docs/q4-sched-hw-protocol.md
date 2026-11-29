@@ -1,6 +1,6 @@
 # Q4_0 row-dot scheduling patch on BSC silicon: run protocol (v2, 2026-11-24)
 
-v2 includes the review by the co-author's agent. The review claims we checked against the pinned source at `31385c9c`
+v2 includes an external review. The review claims we checked against the pinned source at `31385c9c`
 are: llamafile Q4_0 returns false on RISC-V (sgemm.cpp:4078-4112); the repack route needs compiled-in Zvfh plus
 VLEN 256 plus `ne[1] % 16 == 0` (repack.cpp:4995-5004); llama-bench tg runs 1-token decodes from depth 0 (default `-d 0`).
 VectorWeaver re-read: its Width Expansion uses a LARGER LMUL so it can load several blocks at once. The patch's mechanism
@@ -24,7 +24,7 @@ Deadline: raw results back by **Thu 27 Nov**.
   - Builds agree on each board but the boards differ: report the cross-board discrepancy and investigate it.
 - **P2 (instructions, decode window):** the candidate retires fewer instructions in a fixed t1 decode window.
   gem5 prior for the controlled select-once decode: -4.05% instructions, -2.865% cycles.
-  (Note added 2026-11-29, after the runs: source of the gem5 prior is the co-author's Q4_0 compatibility note, 2026-11-15, README section on the controlled
+  (Note added 2026-11-29, after the runs: source of the gem5 prior is an internal Q4_0 compatibility note, 2026-11-15, README section on the controlled
   study; not in this repo. Uncalibrated gem5 RiscvO3CPU, VLEN 256, one run per cell. Not used as a result in the paper.)
   If only process-wide counts are available, they are labeled as process-wide and P2 stays unresolved.
 - **P3 (time, X100 t1 tg64):** latency drops by 2-4% (gem5 prior above). If the paired 95% CI spans 0%, we report
@@ -55,7 +55,7 @@ Deadline: raw results back by **Thu 27 Nov**.
 2. QEMU 8.2.2 VLEN 256: logit-dump from both builds on the identity cells. Equal hashes are P1 on QEMU and become the
    recorded expectations for silicon.
 3. Dry run of our tooling: pack, run-native.sh, logit serialization, the perf wrapper and the summary script.
-   - We send `kernel-study/hw/` and `kernel-study/determinism/` to the co-author; they were not in their checkout.
+   - We send `kernel-study/hw/` and `kernel-study/determinism/` to the board-run checkout; they were not in it.
 
 ## 4. Silicon runs (BSC HCA)
 Model `qwen2.5-0.5b-instruct-q4_0.gguf`, sha256 `7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed`.

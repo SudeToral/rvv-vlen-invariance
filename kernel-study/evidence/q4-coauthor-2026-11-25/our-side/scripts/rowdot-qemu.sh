@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 2026-11-25 (jury v7, A6): upstream Zvfh-off baseline vs the co-author's select-once row-dot patch, same config
+# 2026-11-25 (jury v7, A6): upstream Zvfh-off baseline vs the select-once row-dot patch, same config
 # (copy of ~/build/rv64-nozvfh options), QEMU VLEN 128/256/512/1024, Qwen Q4_0, ub128 t1 FA0, N_GEN 8. Run in the VM.
 set -euo pipefail
 K=/Users/sudetoral/Projects/riscv-study/kernel-study

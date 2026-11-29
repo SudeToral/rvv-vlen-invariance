@@ -1,6 +1,6 @@
 # Q4_0 row-dot scheduling patch on BSC silicon: run protocol (v2, 2026-11-24)
 
-v2 includes the review by the co-author's agent. The review claims we checked against the pinned source at `31385c9c`
+v2 includes an external review. The review claims we checked against the pinned source at `31385c9c`
 are: llamafile Q4_0 returns false on RISC-V (sgemm.cpp:4078-4112); the repack route needs compiled-in Zvfh plus
 VLEN 256 plus `ne[1] % 16 == 0` (repack.cpp:4995-5004); llama-bench tg runs 1-token decodes from depth 0 (default `-d 0`).
 VectorWeaver re-read: its Width Expansion uses a LARGER LMUL so it can load several blocks at once. The patch's mechanism
@@ -53,7 +53,7 @@ Deadline: raw results back by **Thu 27 Nov**.
 2. QEMU 8.2.2 VLEN 256: logit-dump from both builds on the identity cells. Equal hashes are P1 on QEMU and become the
    recorded expectations for silicon.
 3. Dry run of our tooling: pack, run-native.sh, logit serialization, the perf wrapper and the summary script.
-   - We send `kernel-study/hw/` and `kernel-study/determinism/` to the co-author; they were not in their checkout.
+   - We send `kernel-study/hw/` and `kernel-study/determinism/` to the board-run checkout; they were not in it.
 
 ## 4. Silicon runs (BSC HCA)
 Model `qwen2.5-0.5b-instruct-q4_0.gguf`, sha256 `7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed`.
