@@ -1,0 +1,2 @@
+env GGML_LOG_LEVEL=debug GGML_VLA_Q8=force /home/sudetoral.linux/src/qemu-plugins/qemu-8.2.2+ds/build/qemu-riscv64 -cpu rv64\,v=true\,vlen=256\,zfh=true\,x-zvfh=true /home/sudetoral.linux/build/vla-int-default/bin/llama-perplexity -m /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -f /Users/sudetoral/Projects/riscv-study/kernel-study/vla-kernel/../results/vla-ppl/20261108T150334Z/input.txt -c 128 --chunks 2 -t 4 -v 
+libggml-cpu.a sha256: 9643a9d51784a19f33c81a1db83091240c4bc23a317709036d802ebbd866fa24

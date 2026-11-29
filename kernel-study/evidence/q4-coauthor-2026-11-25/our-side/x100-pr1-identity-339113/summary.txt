@@ -1,0 +1,8 @@
+2026-11-25 PR #1 (two-block Q4_0 decode GEMV) contract identity on X100 (fireflyk3-1), job 339113, hw/pr1-identity.sbatch.
+Model Qwen2.5-0.5B Q4_0 (7671c0c3...), prompt 02c6d746..., N_GEN 8, GGML_VLA_Q8=force GGML_RVV_DET=1.
+build,binary,ub128-t4-fa0,ub1-t4-fa0,ub128-t4-fa1,ub128-t1-fa0,expected
+baseline,bad9a33d,debace8829e781b6,debace8829e781b6,667cce30ffbeb2bb,debace8829e781b6,yes
+candidate-r1,bca18776,debace8829e781b6,debace8829e781b6,667cce30ffbeb2bb,debace8829e781b6,yes
+candidate-r2,bca18776,debace8829e781b6,debace8829e781b6,667cce30ffbeb2bb,debace8829e781b6,yes
+Candidate = golden vla-int-abl configuration + PR #1 vla_kern.inc only (kernel-study/workspace/build-abl-pr1.sh).
+All 12 logits.f32 rehashed on the Mac after copy (LOGITS-SHA256SUMS); equal to the on-board summaries.

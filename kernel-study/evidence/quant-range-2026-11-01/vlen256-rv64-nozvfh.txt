@@ -1,0 +1,19 @@
+qemu_cpu: rv64,v=true,vlen=256,zfh=true,x-zvfh=false,x-zvfhmin=false
+math: 2088894460 amax with finite id; p in [126.999969, 127.000031] (at amax=0x1.fc0008p-122 / 0x1.fc0096p-122); 464022772 with p > 127
+math: 63 amax with d == 0 (q all 0); 50200516 with id == inf, amax in [0x1p-143, 0x1.fc0006p-122]
+binade [1,2): quantize_row_q8_0 (RVV): 268435456 values, q in [-127, 127], -128: 0, outside [-127,127]: 0
+binade [1,2): quantize_mat_q8_0_4x1 not in this build
+binade [1,2): rows where +-amax did not map to +-127: 0
+edges amax < 2^-120: quantize_row_q8_0 (RVV): 1879048192 values, q in [-127, 127], -128: 0, outside [-127,127]: 0
+edges amax < 2^-120: quantize_mat_q8_0_4x1 not in this build
+edges largest binade: quantize_row_q8_0 (RVV): 268435456 values, q in [-127, 127], -128: 0, outside [-127,127]: 0
+edges largest binade: quantize_mat_q8_0_4x1 not in this build
+edges largest binade: rows where +-amax did not map to +-127: 0
+ties: quantize_row_q8_0 (RVV): 8064 values, q in [-126, 127], -128: 0, outside [-127,127]: 0
+ties: quantize_mat_q8_0_4x1 not in this build
+ties: 5334 exact ties; results not matching (RVV = to even, scalar = away from zero): 0
+special +inf: RVV q[0..3] = -1 0 0 0, -128: 0; scalar q[0..3] = n/a
+special -inf: RVV q[0..3] = -1 0 0 0, -128: 0; scalar q[0..3] = n/a
+special nan : RVV q[0..3] = -1 0 127 -127, -128: 0; scalar q[0..3] = n/a
+special -nan: RVV q[0..3] = -1 0 127 -127, -128: 0; scalar q[0..3] = n/a
+PASS

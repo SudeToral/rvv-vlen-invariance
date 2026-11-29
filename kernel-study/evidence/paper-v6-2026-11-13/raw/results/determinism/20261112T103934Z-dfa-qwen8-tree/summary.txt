@@ -1,0 +1,2 @@
+vlen1024-zvfh1-modeforce-ub128-t4-h0-det1: 123 s, logits sha256 cc37083cca94f213
+vlen128-zvfh1-modeforce-ub128-t4-h0-det1: 131 s, logits sha256 cc37083cca94f213

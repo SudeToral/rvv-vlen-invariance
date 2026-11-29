@@ -1,0 +1,6 @@
+model: workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf
+model sha256: ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e
+prompt sha256: 02c6d746d5d1de97adc46448b9db3d97c7b4bc7c60f0dabe12500a672c8d6af1
+fork: /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/llama-vla-seqk 31385c9cebf9e5271a38e14c26e5df6dd93718b1, dirty files: 13, rvv-det.h sha256 0e3f3cb74ac7e003
+fuzz: RVV_FUZZ_VL= RVV_FUZZ_SEED=2 EXTRA_CPU=
+qemu: /home/sudetoral.linux/src/qemu-fuzz/build/qemu-riscv64 (sha256 6ce0166003537518); N_CTX=512; N_GEN=8 FA=1

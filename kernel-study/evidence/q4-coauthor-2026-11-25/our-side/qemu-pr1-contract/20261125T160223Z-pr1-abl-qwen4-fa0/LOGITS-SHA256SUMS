@@ -1,0 +1,6 @@
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./vlen256-zvfh1-modeforce-ub128-t1-h0-det1/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./vlen256-zvfh1-modeforce-ub1-t4-h0-det1/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./vlen512-zvfh1-modeforce-ub128-t4-h0-det1/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./vlen128-zvfh1-modeforce-ub128-t4-h0-det1/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./vlen1024-zvfh1-modeforce-ub128-t4-h0-det1/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./vlen256-zvfh1-modeforce-ub128-t4-h0-det1/logits.f32

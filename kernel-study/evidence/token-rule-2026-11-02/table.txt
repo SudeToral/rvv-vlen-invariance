@@ -1,0 +1,32 @@
+
+VLEN 128, pp512, MAC-weighted over 4 Qwen shapes, fill B/MAC
+kernel       K1 mem 1t   K1 mem 4t    SG L2 1t    SG L2 4t   SG mem 1t
+vecdot          0.0707      0.1661      0.0638      0.0692      0.0049
+vecdott         0.0293      0.1546      0.0073      0.0288      0.0049
+vlak            0.0437      0.0837      0.0134      0.0383      0.0051
+vlab            0.0290      0.0782      0.0089      0.0309      0.0051
+vlar            0.0251      0.0619      0.0089      0.0279      0.0051
+
+VLEN 256, pp512, MAC-weighted over 4 Qwen shapes, fill B/MAC
+kernel       K1 mem 1t   K1 mem 4t    SG L2 1t    SG L2 4t   SG mem 1t
+vecdot          0.0707      0.1661      0.0638      0.0692      0.0049
+vecdott         0.0293      0.1546      0.0073      0.0288      0.0049
+vlak            0.0437      0.0837      0.0134      0.0383      0.0051
+vlab            0.0290      0.0782      0.0089      0.0309      0.0051
+vlar            0.0251      0.0619      0.0089      0.0279      0.0051
+
+VLEN 128, pp256, MAC-weighted over 4 Qwen shapes, fill B/MAC
+kernel       K1 mem 1t   K1 mem 4t    SG L2 1t    SG L2 4t   SG mem 1t
+vecdot          0.0704      0.1659      0.0639      0.0690      0.0070
+vecdott         0.0268      0.1557      0.0092      0.0261      0.0070
+vlak            0.0232      0.0808      0.0110      0.0241      0.0073
+vlab            0.0309      0.0787      0.0104      0.0294      0.0073
+vlar            0.0232      0.0591      0.0104      0.0241      0.0073
+
+VLEN 256, pp256, MAC-weighted over 4 Qwen shapes, fill B/MAC
+kernel       K1 mem 1t   K1 mem 4t    SG L2 1t    SG L2 4t   SG mem 1t
+vecdot          0.0704      0.1659      0.0639      0.0690      0.0070
+vecdott         0.0268      0.1557      0.0092      0.0261      0.0070
+vlak            0.0232      0.0808      0.0110      0.0241      0.0073
+vlab            0.0310      0.0787      0.0104      0.0294      0.0073
+vlar            0.0232      0.0591      0.0104      0.0241      0.0073

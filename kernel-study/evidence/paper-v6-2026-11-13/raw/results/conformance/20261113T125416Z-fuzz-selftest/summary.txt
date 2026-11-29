@@ -1,0 +1,21 @@
+PASS C-1a vlen128: legal mode repeats the sum for the same (vtype, vl), seeds 1-8
+PASS C-1b vlen128: 8 distinct legal sums over 8 seeds (need >= 3)
+PASS C-1c vlen128: same data and vl, other vtype: the sum differs for 2/8 seeds (need >= 1)
+PASS old mode vlen128: the sum changes between executions for 8/8 seeds (need >= 1)
+PASS C-1d vlen128: old mode output = v1 binary output, 8 seeds
+PASS C-1e vlen128: wide probe = 1+2^-23 (base gives 1)
+PASS C-1f vlen128: vfredosum and vsetvl identical in every mode
+PASS C-1a vlen256: legal mode repeats the sum for the same (vtype, vl), seeds 1-8
+PASS C-1b vlen256: 8 distinct legal sums over 8 seeds (need >= 3)
+PASS C-1c vlen256: same data and vl, other vtype: the sum differs for 2/8 seeds (need >= 1)
+PASS old mode vlen256: the sum changes between executions for 8/8 seeds (need >= 1)
+PASS C-1d vlen256: old mode output = v1 binary output, 8 seeds
+PASS C-1e vlen256: wide probe = 1+2^-23 (base gives 1)
+PASS C-1f vlen256: vfredosum and vsetvl identical in every mode
+PASS C-1a vlen1024: legal mode repeats the sum for the same (vtype, vl), seeds 1-8
+PASS C-1b vlen1024: 8 distinct legal sums over 8 seeds (need >= 3)
+PASS C-1c vlen1024: same data and vl, other vtype: the sum differs for 2/8 seeds (need >= 1)
+PASS old mode vlen1024: the sum changes between executions for 8/8 seeds (need >= 1)
+PASS C-1d vlen1024: old mode output = v1 binary output, 8 seeds
+PASS C-1e vlen1024: wide probe = 1+2^-23 (base gives 1)
+PASS C-1f vlen1024: vfredosum and vsetvl identical in every mode

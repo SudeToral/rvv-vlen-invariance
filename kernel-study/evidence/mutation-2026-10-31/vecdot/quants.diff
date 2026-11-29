@@ -1,0 +1,11 @@
+--- /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/llama-upstream/ggml/src/ggml-cpu/arch/riscv/quants.c	2026-10-30 15:03:28.105615463 +0300
++++ /home/sudetoral.linux/src/mutant-vecdot/ggml/src/ggml-cpu/arch/riscv/quants.c	2026-10-31 21:41:25.279850754 +0300
+@@ -268,7 +268,7 @@
+         sumf += sumi*GGML_CPU_FP16_TO_FP32(x[ib].d)*GGML_CPU_FP16_TO_FP32(y[ib].d);
+     }
+ 
+-    *s = sumf;
++    *s = -sumf;
+ #else
+     ggml_vec_dot_q4_0_q8_0_generic(n, s, bs, vx, bx, vy, by, nrc);
+ #endif

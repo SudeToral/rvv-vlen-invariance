@@ -1,0 +1,11 @@
+baseline/decode-instructions: OK
+q4sched/decode-instructions: OK
+prompt.txt: OK
+run-p2.sh: OK
+decode-instructions.cpp: OK
+commands.sh: OK
+/home/storal/hw-bundle/qwen2.5-0.5b-instruct-q4_0.gguf: OK
+pair,baseline_instructions,candidate_instructions,change_pct
+1,32888376814,31593319888,-3.9377
+2,32888376813,31593319891,-3.9377
+3,32888376787,31593319920,-3.9377

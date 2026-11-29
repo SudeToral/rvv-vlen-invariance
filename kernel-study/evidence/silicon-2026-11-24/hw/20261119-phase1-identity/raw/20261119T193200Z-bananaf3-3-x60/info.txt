@@ -1,0 +1,10 @@
+host: bananaf3-3 ; date: 2026-11-19T19:32:01Z
+cpu:  Spacemit(R) X60
+isa:  rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt
+vlen: 256
+kernel: 6.6.87+ ; affinity:  0-7
+slurm: job=337752 partition=bananaf3
+logit-dump sha256: bad9a33ddad116c2e40ac850499c4715985cdf5da57c6a5dabb5287a88a542be
+model: qwen2.5-0.5b-instruct-q8_0.gguf sha256: ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e
+prompt sha256: 02c6d746d5d1de97adc46448b9db3d97c7b4bc7c60f0dabe12500a672c8d6af1
+N_GEN=8 PERF=0

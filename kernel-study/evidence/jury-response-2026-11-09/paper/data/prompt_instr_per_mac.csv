@@ -1,0 +1,31 @@
+kernel,label,vlen,instr_per_mac,source
+vecdot_q8,llama.cpp vec_dot Q8_0,128,0.6043,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+vecdot_q8,llama.cpp vec_dot Q8_0,256,0.6043,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+vecdot_q8,llama.cpp vec_dot Q8_0,512,0.6043,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+vecdot_q8,llama.cpp vec_dot Q8_0,1024,0.6043,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+vecdot_q4,llama.cpp vec_dot Q4_0,128,0.8224,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+vecdot_q4,llama.cpp vec_dot Q4_0,256,0.8224,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+vecdot_q4,llama.cpp vec_dot Q4_0,512,0.8224,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+vecdot_q4,llama.cpp vec_dot Q4_0,1024,0.8224,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q8,ours Q8_0,128,0.2359,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q8,ours Q8_0,256,0.1195,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q8,ours Q8_0,512,0.0613,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q8,ours Q8_0,1024,0.0584,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q4,ours Q4_0,128,0.2114,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q4,ours Q4_0,256,0.1061,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q4,ours Q4_0,512,0.0535,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_q4,ours Q4_0,1024,0.0515,kernel-study/evidence/fp16-scales-2026-11-08/summary.txt
+ours_zvqdotq,ours Q8_0 + Zvdot4a8i (draft),128,0.1485,kernel-study/results/insn-count/20261109T084643Z/counts.csv (vlaqh)
+ours_zvqdotq,ours Q8_0 + Zvdot4a8i (draft),256,0.0751,kernel-study/results/insn-count/20261109T084643Z/counts.csv (vlaqh)
+ours_zvqdotq,ours Q8_0 + Zvdot4a8i (draft),512,0.0385,kernel-study/results/insn-count/20261109T084643Z/counts.csv (vlaqh)
+ours_zvqdotq,ours Q8_0 + Zvdot4a8i (draft),1024,0.0202,kernel-study/results/insn-count/20261109T084643Z/counts.csv (vlaqh)
+pr_q8,llama.cpp PR #20723 Nx1 Q8_0 (Zvfh),128,0.729,kernel-study/results/insn-count/20261109T142408Z/counts.csv (prq8)
+pr_q4,llama.cpp PR #20723 Nx1 Q4_0 (Zvfh),128,0.4779,kernel-study/results/insn-count/20261109T142408Z/counts.csv (q4pr)
+pr_q8,llama.cpp PR #20723 Nx1 Q8_0 (Zvfh),256,0.3645,kernel-study/results/insn-count/20261109T142408Z/counts.csv (prq8)
+pr_q4,llama.cpp PR #20723 Nx1 Q4_0 (Zvfh),256,0.239,kernel-study/results/insn-count/20261109T142408Z/counts.csv (q4pr)
+pr_q8,llama.cpp PR #20723 Nx1 Q8_0 (Zvfh),512,0.1818,kernel-study/results/insn-count/20261109T142408Z/counts.csv (prq8)
+pr_q4,llama.cpp PR #20723 Nx1 Q4_0 (Zvfh),512,0.1046,kernel-study/results/insn-count/20261109T142408Z/counts.csv (q4pr)
+pr_q8,llama.cpp PR #20723 Nx1 Q8_0 (Zvfh),1024,0.0906,kernel-study/results/insn-count/20261109T142408Z/counts.csv (prq8)
+pr_q4,llama.cpp PR #20723 Nx1 Q4_0 (Zvfh),1024,0.0523,kernel-study/results/insn-count/20261109T142408Z/counts.csv (q4pr)
+x16_q8,llama.cpp master 16x1 Q8_0,256,0.360,kernel-study/evidence/zvqdotq-2026-11-08/summary.txt
+x16_q4,llama.cpp master 16x1 Q4_0,256,0.199,kernel-study/evidence/q4_0-2026-11-08/summary.txt

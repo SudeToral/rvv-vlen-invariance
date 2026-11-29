@@ -1,0 +1,4 @@
+fork libs:
+bc080bcf8b1cbb3e3cddcff1f654549d378a369c5e940090e6d05afcfed617c7  /home/sudetoral.linux/build/vla-int-default/ggml/src/libggml-cpu.a
+3ae5f65311fe523d25da0d8a21d1e4e5252978bbc097c311d7db548dc1d798c4  /home/sudetoral.linux/build/vla-int-nozvfh/ggml/src/libggml-cpu.a
+VLA_Q8_SCALES= (unset = fp16)

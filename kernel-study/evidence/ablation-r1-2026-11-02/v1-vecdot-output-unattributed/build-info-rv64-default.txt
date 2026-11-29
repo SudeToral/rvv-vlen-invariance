@@ -1,0 +1,9 @@
+date_utc: 2026-11-02T08:34:53Z
+llama_build: rv64-default (c679505f616878c4fcbb1557815f41e359758e3d85f065e97b9ff95236761714 libggml-cpu.a)
+source: 31385c9cebf9e5271a38e14c26e5df6dd93718b1
+compiler: riscv64-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+qemu: qemu-riscv64 version 8.2.2 (Ubuntu source 8.2.2+ds-0ubuntu1.18, --enable-plugins)
+driver_sha256: 6d330e9e933f8f981c5b1b291e6cfce3c0a0e6c3c84fa6f0c50e1e163f1e77fb
+vla_q8_o_sha256: a78769cc818f74c7156032e92a9cf851996efc9a57c15ca138c210a955dd03c5
+libkcount_sha256: 22ac2a7a011bbae9738b5b7731be08d77ab578cf850a02c4eb499a0ee85c587d
+libcsim_sha256: 6203b394a412da51cdc95584b1b6f0ded3a6e59ce70296a31db0feebae7843cb

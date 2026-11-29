@@ -1,0 +1,4 @@
+modeforce-ub128-t4-det1-fa0: 9573 ms, logits sha256 debace8829e781b6
+modeforce-ub1-t4-det1-fa0: 29513 ms, logits sha256 debace8829e781b6
+modeforce-ub128-t4-det1-fa1: 7922 ms, logits sha256 667cce30ffbeb2bb
+mode0-ub128-t4-det0-fa0: 74732 ms, logits sha256 9eea5884a714674d

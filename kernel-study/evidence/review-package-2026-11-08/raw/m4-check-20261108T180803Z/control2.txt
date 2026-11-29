@@ -1,0 +1,6 @@
+FAIL vla_gemv_q8_0_q8_0_dot +0x18e vqdot vd=v8 vs2=v16 rs1=x5: vtype on all paths ['e8,mf4'] (want e32,m4)
+ok   vla_gemm_q8_0_q8_0_blocked +0x504 vqdot vd=v8 vs2=v16 rs1=x5: vtype on all paths ['e32,m2'] (want e32,m2)
+ok   vla_gemm_q8_0_q8_0_blocked +0x508 vqdot vd=v10 vs2=v16 rs1=x6: vtype on all paths ['e32,m2'] (want e32,m2)
+ok   vla_gemm_q8_0_q8_0_blocked +0x50c vqdot vd=v12 vs2=v16 rs1=x7: vtype on all paths ['e32,m2'] (want e32,m2)
+ok   vla_gemm_q8_0_q8_0_blocked +0x510 vqdot vd=v14 vs2=v16 rs1=x28: vtype on all paths ['e32,m2'] (want e32,m2)
+FAIL: 5 vqdot words in vla_gemm_q8_0_q8_0_blocked, vla_gemv_q8_0_q8_0_dot

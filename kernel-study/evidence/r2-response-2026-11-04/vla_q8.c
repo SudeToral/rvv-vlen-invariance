@@ -1,0 +1,459 @@
+#include "vla_q8.h"
+
+#include <assert.h>
+#include <stdlib.h>
+#include <riscv_vector.h>
+
+#if defined(__riscv_zvfh) || defined(__riscv_zfh)
+#error "build this file without Zfh/Zvfh: the kernel must not depend on them"
+#endif
+
+int vla_q8_0_supported(int64_t rows, int64_t k) {
+    return rows > 0 && rows % VLA_ROWS == 0 && k > 0 && k % QK8_0 == 0;
+}
+
+void vla_repack_q8_0(vla_block_q8_0x64 * dst, const block_q8_0 * src, int64_t rows, int64_t k) {
+    assert(vla_q8_0_supported(rows, k));
+    const int64_t nb = k / QK8_0;
+    for (int64_t g = 0; g < rows / VLA_ROWS; g++) {
+        for (int64_t l = 0; l < nb; l++) {
+            vla_block_q8_0x64 * out = &dst[g * nb + l];
+            for (int r = 0; r < VLA_ROWS; r++) {
+                const block_q8_0 * in = &src[(g * VLA_ROWS + r) * nb + l];
+                out->d[r] = vla_fp16_to_fp32(in->d);
+                for (int i = 0; i < QK8_0; i++) {
+                    out->qs[i * VLA_ROWS + r] = in->qs[i];
+                }
+            }
+        }
+    }
+}
+
+void vla_gemm_q8_0_q8_0(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr % 4 == 0);
+    assert(nc % VLA_ROWS == 0);
+
+    // activation scales of the current token group, converted once instead of once per slice
+    float ad[nb][4];
+
+    for (int y = 0; y < nr / 4; y++) {
+        const vla_block_q8_0x4 * a_ptr = (const vla_block_q8_0x4 *) vy + y * nb;
+        for (int l = 0; l < nb; l++) {
+            for (int t = 0; t < 4; t++) {
+                ad[l][t] = vla_fp16_to_fp32(a_ptr[l].d[t]);
+            }
+        }
+        for (int x = 0; x < nc / VLA_ROWS; x++) {
+            const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+            // one slice = VLEN/16 rows (e32 at LMUL 2)
+            for (int r0 = 0; r0 < VLA_ROWS;) {
+                const size_t vl = __riscv_vsetvl_e32m2(VLA_ROWS - r0);
+
+                vfloat32m2_t sumf_0 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+                vfloat32m2_t sumf_1 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+                vfloat32m2_t sumf_2 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+                vfloat32m2_t sumf_3 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+
+                for (int l = 0; l < nb; l++) {
+                    const int8_t * b_qs = b_ptr[l].qs + r0;
+                    const int8_t * a_qs = a_ptr[l].qs;
+
+                    // exact per-block integer sums: |sum| <= 32 * 128 * 128 = 2^19
+                    vint32m2_t sumi_0 = __riscv_vmv_v_x_i32m2(0, vl);
+                    vint32m2_t sumi_1 = __riscv_vmv_v_x_i32m2(0, vl);
+                    vint32m2_t sumi_2 = __riscv_vmv_v_x_i32m2(0, vl);
+                    vint32m2_t sumi_3 = __riscv_vmv_v_x_i32m2(0, vl);
+
+                    for (int i = 0; i < QK8_0; i++) {
+                        // weights widened to int16 once for all 4 tokens, then one
+                        // widening multiply-add per token (int16 x int16 -> int32)
+                        const vint16m1_t b = __riscv_vsext_vf2_i16m1(__riscv_vle8_v_i8mf2(b_qs + i * VLA_ROWS, vl), vl);
+                        sumi_0 = __riscv_vwmacc_vx_i32m2(sumi_0, a_qs[i * 4 + 0], b, vl);
+                        sumi_1 = __riscv_vwmacc_vx_i32m2(sumi_1, a_qs[i * 4 + 1], b, vl);
+                        sumi_2 = __riscv_vwmacc_vx_i32m2(sumi_2, a_qs[i * 4 + 2], b, vl);
+                        sumi_3 = __riscv_vwmacc_vx_i32m2(sumi_3, a_qs[i * 4 + 3], b, vl);
+                    }
+
+                    // d_w * d_a is exact in FP32 (two 11-bit significands)
+                    const vfloat32m2_t d_w = __riscv_vle32_v_f32m2(b_ptr[l].d + r0, vl);
+                    sumf_0 = __riscv_vfmacc_vv_f32m2(sumf_0, __riscv_vfcvt_f_x_v_f32m2(sumi_0, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][0], vl), vl);
+                    sumf_1 = __riscv_vfmacc_vv_f32m2(sumf_1, __riscv_vfcvt_f_x_v_f32m2(sumi_1, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][1], vl), vl);
+                    sumf_2 = __riscv_vfmacc_vv_f32m2(sumf_2, __riscv_vfcvt_f_x_v_f32m2(sumi_2, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][2], vl), vl);
+                    sumf_3 = __riscv_vfmacc_vv_f32m2(sumf_3, __riscv_vfcvt_f_x_v_f32m2(sumi_3, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][3], vl), vl);
+                }
+
+                float * out = s + (size_t) (y * 4) * bs + (size_t) x * VLA_ROWS + r0;
+                __riscv_vse32_v_f32m2(out + 0 * bs, sumf_0, vl);
+                __riscv_vse32_v_f32m2(out + 1 * bs, sumf_1, vl);
+                __riscv_vse32_v_f32m2(out + 2 * bs, sumf_2, vl);
+                __riscv_vse32_v_f32m2(out + 3 * bs, sumf_3, vl);
+                r0 += (int) vl;
+            }
+        }
+    }
+}
+
+void vla_gemv_q8_0_q8_0(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr == 1);
+    assert(nc % VLA_ROWS == 0);
+    (void) bs;
+    (void) nr;
+
+    // one token has no reuse across tokens, so take wider slices instead:
+    // VLEN/8 rows (e32 at LMUL 4)
+    const block_q8_0 * a_ptr = (const block_q8_0 *) vy;
+    for (int x = 0; x < nc / VLA_ROWS; x++) {
+        const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+        for (int r0 = 0; r0 < VLA_ROWS;) {
+            const size_t vl = __riscv_vsetvl_e32m4(VLA_ROWS - r0);
+            vfloat32m4_t sumf = __riscv_vfmv_v_f_f32m4(0.0f, vl);
+            for (int l = 0; l < nb; l++) {
+                const int8_t * b_qs = b_ptr[l].qs + r0;
+                vint32m4_t sumi = __riscv_vmv_v_x_i32m4(0, vl);
+                for (int i = 0; i < QK8_0; i++) {
+                    const vint16m2_t b = __riscv_vsext_vf2_i16m2(__riscv_vle8_v_i8m1(b_qs + i * VLA_ROWS, vl), vl);
+                    sumi = __riscv_vwmacc_vx_i32m4(sumi, a_ptr[l].qs[i], b, vl);
+                }
+                const vfloat32m4_t d_w = __riscv_vle32_v_f32m4(b_ptr[l].d + r0, vl);
+                const float d_a = vla_fp16_to_fp32(a_ptr[l].d);
+                sumf = __riscv_vfmacc_vv_f32m4(sumf, __riscv_vfcvt_f_x_v_f32m4(sumi, vl), __riscv_vfmul_vf_f32m4(d_w, d_a, vl), vl);
+            }
+            __riscv_vse32_v_f32m4(s + (size_t) x * VLA_ROWS + r0, sumf, vl);
+            r0 += (int) vl;
+        }
+    }
+}
+
+// Cache-blocked kernels (idea B). Same arithmetic per output as above, in the same order, so the
+// results are bit-identical; only the order in which outputs are worked on changes.
+
+static size_t vla_l1_bytes = 32 << 10;
+static size_t vla_l2_bytes = 512 << 10;
+
+void vla_q8_set_cache(size_t l1_bytes, size_t l2_bytes) {
+    vla_l1_bytes = l1_bytes;
+    vla_l2_bytes = l2_bytes;
+}
+
+static int vla_token_rule = 1;
+
+void vla_q8_set_token_rule(int rule) {
+    vla_token_rule = rule;
+}
+
+// k-blocks per chunk: one row group's weights and one block of activations per k-block fill at
+// most a quarter of L1, so every slice and token group reuses the group's lines while they are
+// cached (a quarter, not half: with 2-4 ways, random page placement causes conflict misses at half,
+// E7 sensitivity on 896x896)
+static int vla_k_chunk(int nb, size_t act_block_bytes) {
+    const int kb = (int) (vla_l1_bytes / 4 / (sizeof(vla_block_q8_0x64) + act_block_bytes));
+    return kb < 1 ? 1 : kb > nb ? nb : kb;
+}
+
+void vla_gemm_q8_0_q8_0_blocked(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr % 4 == 0);
+    assert(nc % VLA_ROWS == 0);
+
+    // token groups per block: the block's activations fill at most half of L2, so the weights
+    // are streamed once per block instead of once per token group
+    size_t ty_l2 = vla_l2_bytes / 2 / ((size_t) nb * sizeof(vla_block_q8_0x4));
+    int    ty    = ty_l2 < (size_t) (nr / 4) ? (int) ty_l2 : nr / 4;
+    ty = ty < 1 ? 1 : ty;
+    // cost rule: blocking re-reads the weights once per token block, not blocking re-reads the
+    // activations once per row group; per k-block that is one weight block (64 rows) vs ty
+    // activation blocks, so block only if the token block's activations outweigh it
+    if (vla_token_rule == 1 && ty < nr / 4 && (size_t) ty * sizeof(vla_block_q8_0x4) <= sizeof(vla_block_q8_0x64)) {
+        ty = nr / 4;
+    }
+    const int kb = vla_k_chunk(nb, sizeof(vla_block_q8_0x4));
+
+    // activation scales of the current token block, converted once instead of once per row group
+    // (heap, not stack: nb * 16 bytes per token group; a 64 KiB stack cap split k = 4864 into two
+    // token blocks and doubled the weight traffic, JOURNAL 2026-11-02 ~11:00)
+    float (*ad)[nb][4] = malloc((size_t) ty * sizeof(*ad));
+    assert(ad);
+
+    for (int y0 = 0; y0 < nr / 4; y0 += ty) {
+        const int y1 = y0 + ty < nr / 4 ? y0 + ty : nr / 4;
+        for (int y = y0; y < y1; y++) {
+            const vla_block_q8_0x4 * a_ptr = (const vla_block_q8_0x4 *) vy + y * nb;
+            for (int l = 0; l < nb; l++) {
+                for (int t = 0; t < 4; t++) {
+                    ad[y - y0][l][t] = vla_fp16_to_fp32(a_ptr[l].d[t]);
+                }
+            }
+        }
+        for (int x = 0; x < nc / VLA_ROWS; x++) {
+            const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+            for (int l0 = 0; l0 < nb; l0 += kb) {
+                const int l1 = l0 + kb < nb ? l0 + kb : nb;
+                for (int y = y0; y < y1; y++) {
+                    const vla_block_q8_0x4 * a_ptr = (const vla_block_q8_0x4 *) vy + y * nb;
+                    for (int r0 = 0; r0 < VLA_ROWS;) {
+                        const size_t vl = __riscv_vsetvl_e32m2(VLA_ROWS - r0);
+                        float * out = s + (size_t) (y * 4) * bs + (size_t) x * VLA_ROWS + r0;
+
+                        // partial sums of the previous k-chunks come back from the output
+                        vfloat32m2_t sumf_0, sumf_1, sumf_2, sumf_3;
+                        if (l0 == 0) {
+                            sumf_0 = sumf_1 = sumf_2 = sumf_3 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+                        } else {
+                            sumf_0 = __riscv_vle32_v_f32m2(out + 0 * bs, vl);
+                            sumf_1 = __riscv_vle32_v_f32m2(out + 1 * bs, vl);
+                            sumf_2 = __riscv_vle32_v_f32m2(out + 2 * bs, vl);
+                            sumf_3 = __riscv_vle32_v_f32m2(out + 3 * bs, vl);
+                        }
+
+                        for (int l = l0; l < l1; l++) {
+                            const int8_t * b_qs = b_ptr[l].qs + r0;
+                            const int8_t * a_qs = a_ptr[l].qs;
+
+                            vint32m2_t sumi_0 = __riscv_vmv_v_x_i32m2(0, vl);
+                            vint32m2_t sumi_1 = __riscv_vmv_v_x_i32m2(0, vl);
+                            vint32m2_t sumi_2 = __riscv_vmv_v_x_i32m2(0, vl);
+                            vint32m2_t sumi_3 = __riscv_vmv_v_x_i32m2(0, vl);
+
+                            for (int i = 0; i < QK8_0; i++) {
+                                const vint16m1_t b = __riscv_vsext_vf2_i16m1(__riscv_vle8_v_i8mf2(b_qs + i * VLA_ROWS, vl), vl);
+                                sumi_0 = __riscv_vwmacc_vx_i32m2(sumi_0, a_qs[i * 4 + 0], b, vl);
+                                sumi_1 = __riscv_vwmacc_vx_i32m2(sumi_1, a_qs[i * 4 + 1], b, vl);
+                                sumi_2 = __riscv_vwmacc_vx_i32m2(sumi_2, a_qs[i * 4 + 2], b, vl);
+                                sumi_3 = __riscv_vwmacc_vx_i32m2(sumi_3, a_qs[i * 4 + 3], b, vl);
+                            }
+
+                            const float *      ad_l = ad[y - y0][l];
+                            const vfloat32m2_t d_w  = __riscv_vle32_v_f32m2(b_ptr[l].d + r0, vl);
+                            sumf_0 = __riscv_vfmacc_vv_f32m2(sumf_0, __riscv_vfcvt_f_x_v_f32m2(sumi_0, vl), __riscv_vfmul_vf_f32m2(d_w, ad_l[0], vl), vl);
+                            sumf_1 = __riscv_vfmacc_vv_f32m2(sumf_1, __riscv_vfcvt_f_x_v_f32m2(sumi_1, vl), __riscv_vfmul_vf_f32m2(d_w, ad_l[1], vl), vl);
+                            sumf_2 = __riscv_vfmacc_vv_f32m2(sumf_2, __riscv_vfcvt_f_x_v_f32m2(sumi_2, vl), __riscv_vfmul_vf_f32m2(d_w, ad_l[2], vl), vl);
+                            sumf_3 = __riscv_vfmacc_vv_f32m2(sumf_3, __riscv_vfcvt_f_x_v_f32m2(sumi_3, vl), __riscv_vfmul_vf_f32m2(d_w, ad_l[3], vl), vl);
+                        }
+
+                        __riscv_vse32_v_f32m2(out + 0 * bs, sumf_0, vl);
+                        __riscv_vse32_v_f32m2(out + 1 * bs, sumf_1, vl);
+                        __riscv_vse32_v_f32m2(out + 2 * bs, sumf_2, vl);
+                        __riscv_vse32_v_f32m2(out + 3 * bs, sumf_3, vl);
+                        r0 += (int) vl;
+                    }
+                }
+            }
+        }
+    }
+    free(ad);
+}
+
+void vla_gemv_q8_0_q8_0_blocked(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr == 1);
+    assert(nc % VLA_ROWS == 0);
+    (void) bs;
+    (void) nr;
+
+    const int          kb    = vla_k_chunk(nb, sizeof(block_q8_0));
+    const block_q8_0 * a_ptr = (const block_q8_0 *) vy;
+    for (int x = 0; x < nc / VLA_ROWS; x++) {
+        const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+        for (int l0 = 0; l0 < nb; l0 += kb) {
+            const int l1 = l0 + kb < nb ? l0 + kb : nb;
+            for (int r0 = 0; r0 < VLA_ROWS;) {
+                const size_t vl  = __riscv_vsetvl_e32m4(VLA_ROWS - r0);
+                float *      out = s + (size_t) x * VLA_ROWS + r0;
+                vfloat32m4_t sumf = l0 == 0 ? __riscv_vfmv_v_f_f32m4(0.0f, vl) : __riscv_vle32_v_f32m4(out, vl);
+                for (int l = l0; l < l1; l++) {
+                    const int8_t * b_qs = b_ptr[l].qs + r0;
+                    vint32m4_t sumi = __riscv_vmv_v_x_i32m4(0, vl);
+                    for (int i = 0; i < QK8_0; i++) {
+                        const vint16m2_t b = __riscv_vsext_vf2_i16m2(__riscv_vle8_v_i8m1(b_qs + i * VLA_ROWS, vl), vl);
+                        sumi = __riscv_vwmacc_vx_i32m4(sumi, a_ptr[l].qs[i], b, vl);
+                    }
+                    const vfloat32m4_t d_w = __riscv_vle32_v_f32m4(b_ptr[l].d + r0, vl);
+                    const float d_a = vla_fp16_to_fp32(a_ptr[l].d);
+                    sumf = __riscv_vfmacc_vv_f32m4(sumf, __riscv_vfcvt_f_x_v_f32m4(sumi, vl), __riscv_vfmul_vf_f32m4(d_w, d_a, vl), vl);
+                }
+                __riscv_vse32_v_f32m4(out, sumf, vl);
+                r0 += (int) vl;
+            }
+        }
+    }
+}
+
+// Blocked gemv that sums two products in int16 before widening (R2 review, 2026-11-04): two
+// int8 x int8 products and one int16 -> int32 add per two values instead of two int32 vwmacc.
+// Needs activations in [-127, 127] (llama.cpp's Q8_0 quantizers never emit -128, E5): then
+// |2 products| <= 2 * 128 * 127 = 32512 fits int16 and the int32 block sums are unchanged, so
+// results are bit-identical to vla_gemv_q8_0_q8_0_blocked. Weights may be any int8.
+void vla_gemv_q8_0_q8_0_pair(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr == 1);
+    assert(nc % VLA_ROWS == 0);
+    (void) bs;
+    (void) nr;
+
+    const int          kb    = vla_k_chunk(nb, sizeof(block_q8_0));
+    const block_q8_0 * a_ptr = (const block_q8_0 *) vy;
+    for (int x = 0; x < nc / VLA_ROWS; x++) {
+        const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+        for (int l0 = 0; l0 < nb; l0 += kb) {
+            const int l1 = l0 + kb < nb ? l0 + kb : nb;
+            for (int r0 = 0; r0 < VLA_ROWS;) {
+                const size_t vl  = __riscv_vsetvl_e32m4(VLA_ROWS - r0);
+                float *      out = s + (size_t) x * VLA_ROWS + r0;
+                vfloat32m4_t sumf = l0 == 0 ? __riscv_vfmv_v_f_f32m4(0.0f, vl) : __riscv_vle32_v_f32m4(out, vl);
+                for (int l = l0; l < l1; l++) {
+                    const int8_t * b_qs = b_ptr[l].qs + r0;
+                    const int8_t * a_qs = a_ptr[l].qs;
+                    vint32m4_t sumi = __riscv_vmv_v_x_i32m4(0, vl);
+                    for (int i = 0; i < QK8_0; i += 2) {
+                        const vint8m1_t w0 = __riscv_vle8_v_i8m1(b_qs + i * VLA_ROWS, vl);
+                        const vint8m1_t w1 = __riscv_vle8_v_i8m1(b_qs + (i + 1) * VLA_ROWS, vl);
+                        vint16m2_t      p  = __riscv_vwmul_vx_i16m2(w0, a_qs[i], vl);
+                        p    = __riscv_vwmacc_vx_i16m2(p, a_qs[i + 1], w1, vl);
+                        sumi = __riscv_vwadd_wv_i32m4(sumi, p, vl);
+                    }
+                    const vfloat32m4_t d_w = __riscv_vle32_v_f32m4(b_ptr[l].d + r0, vl);
+                    const float d_a = vla_fp16_to_fp32(a_ptr[l].d);
+                    sumf = __riscv_vfmacc_vv_f32m4(sumf, __riscv_vfcvt_f_x_v_f32m4(sumi, vl), __riscv_vfmul_vf_f32m4(d_w, d_a, vl), vl);
+                }
+                __riscv_vse32_v_f32m4(out, sumf, vl);
+                r0 += (int) vl;
+            }
+        }
+    }
+}
+
+// E6 gemv (slices of VLEN/16 rows, e32 at LMUL 2), kept for ablation
+void vla_gemv_q8_0_q8_0_m2(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr == 1);
+    assert(nc % VLA_ROWS == 0);
+    (void) bs;
+    (void) nr;
+
+    const block_q8_0 * a_ptr = (const block_q8_0 *) vy;
+    for (int x = 0; x < nc / VLA_ROWS; x++) {
+        const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+        for (int r0 = 0; r0 < VLA_ROWS;) {
+            const size_t vl = __riscv_vsetvl_e32m2(VLA_ROWS - r0);
+            vfloat32m2_t sumf = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+            for (int l = 0; l < nb; l++) {
+                const int8_t * b_qs = b_ptr[l].qs + r0;
+                vint32m2_t sumi = __riscv_vmv_v_x_i32m2(0, vl);
+                for (int i = 0; i < QK8_0; i++) {
+                    const vint16m1_t b = __riscv_vsext_vf2_i16m1(__riscv_vle8_v_i8mf2(b_qs + i * VLA_ROWS, vl), vl);
+                    sumi = __riscv_vwmacc_vx_i32m2(sumi, a_ptr[l].qs[i], b, vl);
+                }
+                const vfloat32m2_t d_w = __riscv_vle32_v_f32m2(b_ptr[l].d + r0, vl);
+                const float d_a = vla_fp16_to_fp32(a_ptr[l].d);
+                sumf = __riscv_vfmacc_vv_f32m2(sumf, __riscv_vfcvt_f_x_v_f32m2(sumi, vl), __riscv_vfmul_vf_f32m2(d_w, d_a, vl), vl);
+            }
+            __riscv_vse32_v_f32m2(s + (size_t) x * VLA_ROWS + r0, sumf, vl);
+            r0 += (int) vl;
+        }
+    }
+}
+
+// E4 kernels (vwmul int8 -> int16, vwadd.wv into int32), kept as the ablation baseline
+
+void vla_gemm_q8_0_q8_0_base(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr % 4 == 0);
+    assert(nc % VLA_ROWS == 0);
+
+    // activation scales of the current token group, converted once instead of once per slice
+    float ad[nb][4];
+
+    for (int y = 0; y < nr / 4; y++) {
+        const vla_block_q8_0x4 * a_ptr = (const vla_block_q8_0x4 *) vy + y * nb;
+        for (int l = 0; l < nb; l++) {
+            for (int t = 0; t < 4; t++) {
+                ad[l][t] = vla_fp16_to_fp32(a_ptr[l].d[t]);
+            }
+        }
+        for (int x = 0; x < nc / VLA_ROWS; x++) {
+            const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+            // one slice = VLEN/16 rows (e32 at LMUL 2)
+            for (int r0 = 0; r0 < VLA_ROWS;) {
+                const size_t vl = __riscv_vsetvl_e32m2(VLA_ROWS - r0);
+
+                vfloat32m2_t sumf_0 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+                vfloat32m2_t sumf_1 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+                vfloat32m2_t sumf_2 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+                vfloat32m2_t sumf_3 = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+
+                for (int l = 0; l < nb; l++) {
+                    const int8_t * b_qs = b_ptr[l].qs + r0;
+                    const int8_t * a_qs = a_ptr[l].qs;
+
+                    // exact per-block integer sums: |sum| <= 32 * 128 * 128 < 2^31
+                    vint32m2_t sumi_0 = __riscv_vmv_v_x_i32m2(0, vl);
+                    vint32m2_t sumi_1 = __riscv_vmv_v_x_i32m2(0, vl);
+                    vint32m2_t sumi_2 = __riscv_vmv_v_x_i32m2(0, vl);
+                    vint32m2_t sumi_3 = __riscv_vmv_v_x_i32m2(0, vl);
+
+                    for (int i = 0; i < QK8_0; i++) {
+                        const vint8mf2_t b = __riscv_vle8_v_i8mf2(b_qs + i * VLA_ROWS, vl);
+                        sumi_0 = __riscv_vwadd_wv_i32m2(sumi_0, __riscv_vwmul_vx_i16m1(b, a_qs[i * 4 + 0], vl), vl);
+                        sumi_1 = __riscv_vwadd_wv_i32m2(sumi_1, __riscv_vwmul_vx_i16m1(b, a_qs[i * 4 + 1], vl), vl);
+                        sumi_2 = __riscv_vwadd_wv_i32m2(sumi_2, __riscv_vwmul_vx_i16m1(b, a_qs[i * 4 + 2], vl), vl);
+                        sumi_3 = __riscv_vwadd_wv_i32m2(sumi_3, __riscv_vwmul_vx_i16m1(b, a_qs[i * 4 + 3], vl), vl);
+                    }
+
+                    // d_w * d_a is exact in FP32 (two 11-bit significands)
+                    const vfloat32m2_t d_w = __riscv_vle32_v_f32m2(b_ptr[l].d + r0, vl);
+                    sumf_0 = __riscv_vfmacc_vv_f32m2(sumf_0, __riscv_vfcvt_f_x_v_f32m2(sumi_0, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][0], vl), vl);
+                    sumf_1 = __riscv_vfmacc_vv_f32m2(sumf_1, __riscv_vfcvt_f_x_v_f32m2(sumi_1, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][1], vl), vl);
+                    sumf_2 = __riscv_vfmacc_vv_f32m2(sumf_2, __riscv_vfcvt_f_x_v_f32m2(sumi_2, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][2], vl), vl);
+                    sumf_3 = __riscv_vfmacc_vv_f32m2(sumf_3, __riscv_vfcvt_f_x_v_f32m2(sumi_3, vl), __riscv_vfmul_vf_f32m2(d_w, ad[l][3], vl), vl);
+                }
+
+                float * out = s + (size_t) (y * 4) * bs + (size_t) x * VLA_ROWS + r0;
+                __riscv_vse32_v_f32m2(out + 0 * bs, sumf_0, vl);
+                __riscv_vse32_v_f32m2(out + 1 * bs, sumf_1, vl);
+                __riscv_vse32_v_f32m2(out + 2 * bs, sumf_2, vl);
+                __riscv_vse32_v_f32m2(out + 3 * bs, sumf_3, vl);
+                r0 += (int) vl;
+            }
+        }
+    }
+}
+
+void vla_gemv_q8_0_q8_0_base(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
+    const int nb = n / QK8_0;
+    assert(n % QK8_0 == 0 && nb > 0);
+    assert(nr == 1);
+    assert(nc % VLA_ROWS == 0);
+    (void) bs;
+    (void) nr;
+
+    const block_q8_0 * a_ptr = (const block_q8_0 *) vy;
+    for (int x = 0; x < nc / VLA_ROWS; x++) {
+        const vla_block_q8_0x64 * b_ptr = (const vla_block_q8_0x64 *) vx + x * nb;
+        for (int r0 = 0; r0 < VLA_ROWS;) {
+            const size_t vl = __riscv_vsetvl_e32m2(VLA_ROWS - r0);
+            vfloat32m2_t sumf = __riscv_vfmv_v_f_f32m2(0.0f, vl);
+            for (int l = 0; l < nb; l++) {
+                const int8_t * b_qs = b_ptr[l].qs + r0;
+                vint32m2_t sumi = __riscv_vmv_v_x_i32m2(0, vl);
+                for (int i = 0; i < QK8_0; i++) {
+                    const vint8mf2_t b = __riscv_vle8_v_i8mf2(b_qs + i * VLA_ROWS, vl);
+                    sumi = __riscv_vwadd_wv_i32m2(sumi, __riscv_vwmul_vx_i16m1(b, a_ptr[l].qs[i], vl), vl);
+                }
+                const vfloat32m2_t d_w = __riscv_vle32_v_f32m2(b_ptr[l].d + r0, vl);
+                const float d_a = vla_fp16_to_fp32(a_ptr[l].d);
+                sumf = __riscv_vfmacc_vv_f32m2(sumf, __riscv_vfcvt_f_x_v_f32m2(sumi, vl), __riscv_vfmul_vf_f32m2(d_w, d_a, vl), vl);
+            }
+            __riscv_vse32_v_f32m2(s + (size_t) x * VLA_ROWS + r0, sumf, vl);
+            r0 += (int) vl;
+        }
+    }
+}

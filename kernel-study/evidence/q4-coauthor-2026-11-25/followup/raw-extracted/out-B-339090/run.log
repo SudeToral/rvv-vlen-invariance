@@ -1,0 +1,37 @@
+/home/storal/hw-bundle/qwen2.5-0.5b-instruct-q4_0.gguf: OK
+/home/storal/q4-followup-2026-11-25/handoff/prompt.txt: OK
+/home/storal/q4-followup-2026-11-25/handoff/baseline/llama-bench: OK
+/home/storal/q4-followup-2026-11-25/handoff/q4sched/llama-bench: OK
+/home/storal/q4-followup-2026-11-25/handoff/q4sched/logit-dump: OK
+q4-L.patch: OK
+q4-S.patch: OK
+L/llama-bench: OK
+L/logit-dump: OK
+L/dispatch.dis: OK
+S/llama-bench: OK
+S/logit-dump: OK
+S/dispatch.dis: OK
+128-1-0-L-1	277aa1b001f44cab	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	match
+128-1-0-L-2	277aa1b001f44cab	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	match
+baseline/llama-bench: OK
+q4sched/llama-bench: OK
+paired-bench.py: OK
+prompt.txt: OK
+test,threads,fa,depth,pairs,time_change_pct,ci95_lo_pct,ci95_hi_pct,sd_log_ratio,verdict
+tg64,1,0,0,12,-3.198,-3.221,-3.176,0.00036,candidate faster
+128-1-0-S-1	277aa1b001f44cab	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	match
+128-1-0-S-2	277aa1b001f44cab	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	match
+baseline/llama-bench: OK
+q4sched/llama-bench: OK
+paired-bench.py: OK
+prompt.txt: OK
+test,threads,fa,depth,pairs,time_change_pct,ci95_lo_pct,ci95_hi_pct,sd_log_ratio,verdict
+tg64,1,0,0,12,-15.132,-15.144,-15.121,0.00022,candidate faster
+128-1-0-q4sched-1	277aa1b001f44cab	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	match
+128-1-0-q4sched-2	277aa1b001f44cab	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc	match
+baseline/llama-bench: OK
+q4sched/llama-bench: OK
+paired-bench.py: OK
+prompt.txt: OK
+test,threads,fa,depth,pairs,time_change_pct,ci95_lo_pct,ci95_hi_pct,sd_log_ratio,verdict
+tg64,1,0,0,12,-20.76,-20.776,-20.745,0.00031,candidate faster

@@ -1,0 +1,10 @@
+host: fireflyk3-1 ; date: 2026-11-20T21:29:57Z
+cpu:  Spacemit(R) X100
+isa:  rv64imafdcvh_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zalrsc_zawrs_zfa_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen_ssaia_sscofpmf_sstc_svinval_svnapot_svpbmt_sdtrig
+vlen: 256
+kernel: 6.18.3 ; affinity:  0-7
+slurm: job=338315 partition=fireflyk3
+logit-dump sha256: bad9a33ddad116c2e40ac850499c4715985cdf5da57c6a5dabb5287a88a542be
+model: qwen2.5-0.5b-instruct-q4_0.gguf sha256: 7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed
+prompt sha256: 02c6d746d5d1de97adc46448b9db3d97c7b4bc7c60f0dabe12500a672c8d6af1
+N_GEN=8 PERF=0

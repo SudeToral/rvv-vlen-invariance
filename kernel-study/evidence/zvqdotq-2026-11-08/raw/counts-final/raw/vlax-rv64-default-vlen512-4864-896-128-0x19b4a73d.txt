@@ -1,0 +1,15 @@
+driver kernel=vlax vlen=512 rows=4864 k=896 tokens=128 nth=1 macs=557842432 checksum=-555.429
+kcount sym=vla_gemm_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_blocked total=186338 scalar=186262 vsetvl=76 vmem=0 vother=0
+kcount sym=vla_slices_m4 total=31462784 scalar=16513280 vsetvl=138624 vmem=2821120 vother=11989760
+kcount sym=vla_gemv_q8_0_q8_0_dot total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_m2 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_pair total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_sliceouter total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_base total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_base total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_vec_dot_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemm_q8_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemv_q8_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0

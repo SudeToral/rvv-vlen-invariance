@@ -1,0 +1,18 @@
+# Build and run outputs (raw results and the llama.cpp checkout are not part of this repository)
+/kernel-study/results/
+/kernel-study/workspace/
+*.o
+*.a
+*.so
+*.out
+build/
+__pycache__/
+*.py[cod]
+.DS_Store
+# LaTeX intermediates
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz

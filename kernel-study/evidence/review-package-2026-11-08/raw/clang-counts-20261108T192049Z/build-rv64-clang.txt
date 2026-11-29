@@ -1,0 +1,11 @@
+date_utc: 2026-11-08T19:20:59Z
+llama_build: rv64-clang (ef59115e388c3d04cd9a4990f52755ffb5a48fc9b8c650dd84e14d37ed04be79 libggml-cpu.a)
+source: 31385c9cebf9e5271a38e14c26e5df6dd93718b1
+compiler: Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+qemu: qemu-riscv64 version 8.2.2 (Ubuntu source 8.2.2+ds-0ubuntu1.18, --enable-plugins)
+driver_sha256: de9bedf032b27007d5954e06ddbdd422e74f26c05202d89b21b6ac5cf123e4c3
+vla_q8_o_sha256: 8e568267e040b883e7f90615a9475007e9961a793dc974a5dc88595c95c5d51b
+libkcount_sha256: c4a145b55b391c7af5f955729653dd1400cbb6f2825169294e6efda6d4c64dcc
+libcsim_sha256: be946c5607e1c6c457a1d0592a4de9ac73a40decb294b4002923a39ee96c8d9e
+qemu_kdp: qemu-riscv64 version 10.1.2 (download.qemu.org tarball, signature checked, --enable-plugins)
+libkdp_sha256: 6780565ee451c3684d90aca3611ae290c22abca7e2df34bcf46394ea50d380c7

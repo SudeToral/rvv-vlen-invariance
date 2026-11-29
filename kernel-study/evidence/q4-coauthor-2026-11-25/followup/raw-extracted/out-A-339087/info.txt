@@ -1,0 +1,83 @@
+fireflyk3-1
+Linux fireflyk3-1 6.18.3 #6 SMP PREEMPT_DYNAMIC Fri Jul 31 00:42:00 CST 2026 riscv64 GNU/Linux
+Architecture:                            riscv64
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               0x710
+Model name:                              Spacemit(R) A100
+CPU family:                              0x8000000041000002
+Model:                                   0x10000000d5686200
+Thread(s) per core:                      1
+Core(s) per socket:                      8
+Socket(s):                               1
+Frequency boost:                         disabled
+CPU(s) scaling MHz:                      90%
+CPU max MHz:                             2000.0000
+CPU min MHz:                             614.4000
+Model name:                              Spacemit(R) X100
+CPU family:                              0x8000000058000002
+Model:                                   0x33d8a600
+Thread(s) per core:                      1
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU(s) scaling MHz:                      92%
+CPU max MHz:                             2400.0000
+CPU min MHz:                             614.4000
+L1d cache:                               1 MiB (16 instances)
+L1i cache:                               1 MiB (16 instances)
+L2 cache:                                10 MiB (4 instances)
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Not affected
+Vulnerability Spectre v1:                Not affected
+Vulnerability Spectre v2:                Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+CPU SOCKET CORE L1d:L1i:L2 ONLINE    MAXMHZ   MINMHZ       MHZ
+  0      0    0 0:0:0         yes 2400.0000 614.4000 2200.0000
+  1      0    1 1:1:0         yes 2400.0000 614.4000 2200.0000
+  2      0    2 2:2:0         yes 2400.0000 614.4000 2200.0000
+  3      0    3 3:3:0         yes 2400.0000 614.4000 2200.0000
+  4      0    4 4:4:4         yes 2400.0000 614.4000 2200.0000
+  5      0    5 5:5:4         yes 2400.0000 614.4000 2200.0000
+  6      0    6 6:6:4         yes 2400.0000 614.4000 2200.0000
+  7      0    7 7:7:4         yes 2400.0000 614.4000 2200.0000
+  8      0    0 8:8:8         yes 2000.0000 614.4000 1800.0000
+  9      0    1 9:9:8         yes 2000.0000 614.4000 1800.0000
+ 10      0    2 10:10:8       yes 2000.0000 614.4000 1800.0000
+ 11      0    3 11:11:8       yes 2000.0000 614.4000 1800.0000
+ 12      0    4 12:12:12      yes 2000.0000 614.4000 1800.0000
+ 13      0    5 13:13:12      yes 2000.0000 614.4000 1800.0000
+ 14      0    6 14:14:12      yes 2000.0000 614.4000 1800.0000
+ 15      0    7 15:15:12      yes 2000.0000 614.4000 1800.0000
+pid 3106272's current affinity list: 0-7
+SLURM_JOB_ID=339087
+/sys/devices/system/cpu/cpu0/topology/cluster_id 0
+/sys/devices/system/cpu/cpu0/topology/cluster_cpus_list 0-3
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor userspace
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 2200000
+/sys/devices/system/cpu/cpu1/topology/cluster_id 0
+/sys/devices/system/cpu/cpu1/topology/cluster_cpus_list 0-3
+/sys/devices/system/cpu/cpu1/cpufreq/scaling_governor userspace
+/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq 2200000
+/sys/devices/system/cpu/cpu2/topology/cluster_id 0
+/sys/devices/system/cpu/cpu2/topology/cluster_cpus_list 0-3
+/sys/devices/system/cpu/cpu2/cpufreq/scaling_governor userspace
+/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq 2200000
+/sys/devices/system/cpu/cpu3/topology/cluster_id 0
+/sys/devices/system/cpu/cpu3/topology/cluster_cpus_list 0-3
+/sys/devices/system/cpu/cpu3/cpufreq/scaling_governor userspace
+/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq 2200000

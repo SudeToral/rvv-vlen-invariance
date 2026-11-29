@@ -1,0 +1,6 @@
+date_utc: 2026-11-01T10:28:36Z
+llama_build: rv64-default (c679505f616878c4fcbb1557815f41e359758e3d85f065e97b9ff95236761714 libggml-cpu.a)
+source: 31385c9cebf9e5271a38e14c26e5df6dd93718b1
+compiler: riscv64-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+flags: -O2 -g -march=rv64gcv -mabi=lp64d -Wall -Wextra -Werror -I/Users/sudetoral/Projects/riscv-study/kernel-study/quant-range/../workspace/llama-upstream/ggml/include -I/Users/sudetoral/Projects/riscv-study/kernel-study/quant-range/../workspace/llama-upstream/ggml/src
+quant_range_sha256: d99ac387b1747fcf6db3bad8a4f49c879bb4313992743a437b5abe4e355afe9c

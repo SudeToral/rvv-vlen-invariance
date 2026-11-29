@@ -1,0 +1,2 @@
+test,threads,fa,depth,pairs,time_change_pct,ci95_lo_pct,ci95_hi_pct,sd_log_ratio,verdict
+tg64,1,0,0,12,-20.76,-20.776,-20.745,0.00031,candidate faster

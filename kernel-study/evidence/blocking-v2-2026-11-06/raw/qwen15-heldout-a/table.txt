@@ -1,0 +1,80 @@
+
+k1c16, pp128, 3 seeds, 4 threads shared caches: memory B/MAC (fills + write-backs)
+  vecdot (upstream)          0.4429 [0.4380..0.4467]
+  vecdott (L2/2 rule)        0.4356 [0.4312..0.4388]
+  best vec_dot (oracle tc)   0.4079 [0.4026..0.4120]
+  vlar (ours, default)       0.0314 [0.0305..0.0330]
+  vlab                       -
+  vlak                       -
+  vlav (ours, rule 2)        0.0314 [0.0305..0.0330]
+  best of ours (oracle)      0.0314 [0.0305..0.0330]
+  vlav (ours, rule 2) vs best vec_dot (oracle tc): -92% (3/3 seeds below; robust)
+  vlav (ours, rule 2) vs vlar (ours, default): +0% (0/3 seeds below; tie/not robust)
+  vlar (ours, default) vs best vec_dot (oracle tc): -92% (3/3 seeds below; robust)
+  best of ours (oracle) vs best vec_dot (oracle tc): -92% (3/3 seeds below; robust)
+  vlar (ours, default) vs vecdott (L2/2 rule): -93% (3/3 seeds below; robust)
+  per shape: best vec_dot variant, its B/MAC, vlar B/MAC, ratio[, vlav B/MAC, ratio]
+    256x1536: vecdott-tc128  0.0162  vlar 0.0219  1.35x  vlav 0.0219  1.35x
+    1536x1536: vecdott-tc128  0.0167  vlar 0.0382  2.29x  vlav 0.0382  2.29x
+    8960x1536: vecdott-tc128  0.0161  vlar 0.0210  1.31x  vlav 0.0210  1.31x
+    1536x8960: vecdott-tc128  0.8780  vlar 0.0409  0.05x  vlav 0.0409  0.05x
+
+k1c16, pp512, 3 seeds, 4 threads shared caches: memory B/MAC (fills + write-backs)
+  vecdot (upstream)          0.4429 [0.4374..0.4468]
+  vecdott (L2/2 rule)        0.4317 [0.4269..0.4352]
+  best vec_dot (oracle tc)   0.4077 [0.4020..0.4119]
+  vlar (ours, default)       0.0945 [0.0943..0.0945]
+  vlab                       -
+  vlak                       -
+  vlav (ours, rule 2)        0.0321 [0.0319..0.0324]
+  best of ours (oracle)      0.0321 [0.0319..0.0324]
+  vlav (ours, rule 2) vs best vec_dot (oracle tc): -92% (3/3 seeds below; robust)
+  vlav (ours, rule 2) vs vlar (ours, default): -66% (3/3 seeds below; robust)
+  vlar (ours, default) vs best vec_dot (oracle tc): -77% (3/3 seeds below; robust)
+  best of ours (oracle) vs best vec_dot (oracle tc): -92% (3/3 seeds below; robust)
+  vlar (ours, default) vs vecdott (L2/2 rule): -78% (3/3 seeds below; robust)
+  per shape: best vec_dot variant, its B/MAC, vlar B/MAC, ratio[, vlav B/MAC, ratio]
+    256x1536: vecdott-tc128  0.0198  vlar 0.0881  4.45x  vlav 0.0235  1.19x
+    1536x1536: vecdott-tc128  0.0173  vlar 0.0992  5.73x  vlav 0.0395  2.28x
+    8960x1536: vecdott-tc128  0.0168  vlar 0.0866  5.15x  vlav 0.0240  1.43x
+    1536x8960: vecdott-tc512  0.8766  vlar 0.1017  0.12x  vlav 0.0392  0.04x
+
+k1c512, pp128, 3 seeds, 4 threads shared caches: memory B/MAC (fills + write-backs)
+  vecdot (upstream)          0.5296 [0.5296..0.5296]
+  vecdott (L2/2 rule)        0.5121 [0.5121..0.5121]
+  best vec_dot (oracle tc)   0.4985 [0.4985..0.4985]
+  vlar (ours, default)       0.0218 [0.0218..0.0218]
+  vlab                       -
+  vlak                       -
+  vlav (ours, rule 2)        0.0218 [0.0218..0.0218]
+  best of ours (oracle)      0.0218 [0.0218..0.0218]
+  vlav (ours, rule 2) vs best vec_dot (oracle tc): -96% (3/3 seeds below; robust)
+  vlav (ours, rule 2) vs vlar (ours, default): +0% (0/3 seeds below; tie/not robust)
+  vlar (ours, default) vs best vec_dot (oracle tc): -96% (3/3 seeds below; robust)
+  best of ours (oracle) vs best vec_dot (oracle tc): -96% (3/3 seeds below; robust)
+  vlar (ours, default) vs vecdott (L2/2 rule): -96% (3/3 seeds below; robust)
+  per shape: best vec_dot variant, its B/MAC, vlar B/MAC, ratio[, vlav B/MAC, ratio]
+    256x1536: vecdott-tc128  0.0136  vlar 0.0219  1.61x  vlav 0.0219  1.61x
+    1536x1536: vecdott-tc128  0.0135  vlar 0.0218  1.62x  vlav 0.0218  1.62x
+    8960x1536: vecdott-tc128  0.0135  vlar 0.0205  1.51x  vlav 0.0205  1.51x
+    1536x8960: vecdott-tc128  1.0804  vlar 0.0231  0.02x  vlav 0.0231  0.02x
+
+k1c512, pp512, 3 seeds, 4 threads shared caches: memory B/MAC (fills + write-backs)
+  vecdot (upstream)          0.5295 [0.5295..0.5295]
+  vecdott (L2/2 rule)        0.5088 [0.5088..0.5088]
+  best vec_dot (oracle tc)   0.4986 [0.4986..0.4986]
+  vlar (ours, default)       0.0990 [0.0990..0.0990]
+  vlab                       -
+  vlak                       -
+  vlav (ours, rule 2)        0.0243 [0.0243..0.0243]
+  best of ours (oracle)      0.0243 [0.0243..0.0243]
+  vlav (ours, rule 2) vs best vec_dot (oracle tc): -95% (3/3 seeds below; robust)
+  vlav (ours, rule 2) vs vlar (ours, default): -75% (3/3 seeds below; robust)
+  vlar (ours, default) vs best vec_dot (oracle tc): -80% (3/3 seeds below; robust)
+  best of ours (oracle) vs best vec_dot (oracle tc): -95% (3/3 seeds below; robust)
+  vlar (ours, default) vs vecdott (L2/2 rule): -81% (3/3 seeds below; robust)
+  per shape: best vec_dot variant, its B/MAC, vlar B/MAC, ratio[, vlav B/MAC, ratio]
+    256x1536: vecdot         0.0114  vlar 0.1000  8.74x  vlav 0.0236  2.07x
+    1536x1536: vecdott-tc128  0.0142  vlar 0.1008  7.09x  vlav 0.0259  1.82x
+    8960x1536: vecdott-tc128  0.0137  vlar 0.0952  6.96x  vlav 0.0235  1.72x
+    1536x8960: vecdott-tc512  1.0804  vlar 0.1025  0.09x  vlav 0.0248  0.02x

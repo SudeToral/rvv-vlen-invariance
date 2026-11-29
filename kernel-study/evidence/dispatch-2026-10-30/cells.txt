@@ -1,0 +1,6 @@
+default-v256zvfh|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|
+default-v128zvfh|rv64-default|rv64,v=true,vlen=128,zfh=true,x-zvfh=true|
+default-v512zvfh|rv64-default|rv64,v=true,vlen=512,zfh=true,x-zvfh=true|
+default-v256zvfh-repack0|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|--repack 0
+nozvfh-v256|rv64-nozvfh|rv64,v=true,vlen=256,zfh=true|
+norepack-v256zvfh|rv64-norepack|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|

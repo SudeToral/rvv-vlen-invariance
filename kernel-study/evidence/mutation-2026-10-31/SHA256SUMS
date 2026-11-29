@@ -1,0 +1,16 @@
+553fbdab33344d0e0018a9b9ffaf90ae53b72e1e1b8a9f0d5da2271d25961fab  ./README.md
+5ba5db0814fbc1259bccd1d95e3dcdb65674db1640f32b67e2c8ea447ba87aea  ./none/ctest.log.gz
+619efd805c8a252d3ad91094a907e2be2203002ca6e71b2149c16c3673be5796  ./none/environment.txt
+a80cc5521c38edebc7b53d3ac92003a91d7cd0aa17067e09662d7cbf9ea545fb  ./none/test-results.txt
+e32ae994c0ff99cdb0ebff410c550f8bff0446f8d9e76c8b0e3ff10ebc6f1455  ./none/thread-safety-text.txt
+a41142b53cfa06ab24097b2454563dbf6059852c7c644b64d16415210ee77992  ./repack/ctest.log.gz
+ee6844b37c9992049285f28d6c12a1cbb7efd2da1d176f257124b8525e25305e  ./repack/environment.txt
+2c864ae6b8587747397d892268c3c4b88f1329275279d10b1d1da685f9d02a4c  ./repack/repack.diff
+601763c672aaacd179a4871488cbd10cab1146fb3809f0921e445a117af01aee  ./repack/test-results.txt
+8f86b2b6ae938b9c018317665be9700bd3f0d8b1f76d468c307b3822fcea851a  ./repack/thread-safety-text.txt
+0028bc00115b2a818b2b9599c5ff42286ca42df9d0331167a4fa86a76a27d414  ./vecdot/ctest.log.gz
+f1a225806711595276b86f005e052d62f4134b6cf9e8f19c1761c6d1f7fd1676  ./vecdot/environment.txt
+ed740d98b1acf5685030ce471bf50af287bdc47b06f91834fde60716cb917f3f  ./vecdot/quantize-fns-dot.txt
+1c78d42069d259b402734bc1eb59c823a6fe30b5579f426eb7374aa01f0c61df  ./vecdot/quants.diff
+58b3e6b1e114a2f8ea2581ab7f17f61f53b419de5048ec9c4bc273abea190c65  ./vecdot/test-results.txt
+bf368d6a56e7f8dbf0040d5c5b2a374ccd15c570708c5d8ee333b9868c9ea18c  ./vecdot/thread-safety-text.txt

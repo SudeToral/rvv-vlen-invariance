@@ -1,0 +1,35 @@
+# K3 A100 cores (fireflyk3-1, job 338870, 2026-11-24 16:47-17:00Z), via BSC's run_on_ai.sh (/proc/set_ai_thread).
+# Probe: without wrapper cpu 7, allowed 0-7, VLEN 256 (X100). With wrapper: cpu 8, allowed 8-15, VLEN 1024.
+# cpuinfo: CPUs 8-15 "Spacemit(R) A100", marchid 0x8000000041000002 (X100: 0x8000000058000002); same ISA string on all 16.
+# Binary: logit-dump bad9a33d... (the same binary as the QEMU golden files and the X60/X100 runs). Prompt 02c6d746..., N_GEN 8.
+# All 14 logits.f32 re-hashed on the Mac 2026-11-24; identical to the BSC summaries.
+# Prediction (a100.sbatch header, written before the run): every det1 cell equals hw/expected.txt whatever the VLEN.
+model,cell,a100_vlen1024,expected_or_vlen256_silicon,match
+qwen-q8_0,modeforce-ub128-t1-det1-fa0,34a04862ab2a7be1,34a04862ab2a7be1,yes
+qwen-q8_0,modeforce-ub128-t4-det1-fa0,34a04862ab2a7be1,34a04862ab2a7be1,yes
+qwen-q8_0,modeforce-ub1-t4-det1-fa0,34a04862ab2a7be1,34a04862ab2a7be1,yes
+qwen-q8_0,modeforce-ub128-t4-det1-fa1,cc37083cca94f213,cc37083cca94f213,yes
+qwen-q4_0,modeforce-ub128-t4-det1-fa0,debace8829e781b6,debace8829e781b6,yes
+qwen-q4_0,modeforce-ub1-t4-det1-fa0,debace8829e781b6,debace8829e781b6,yes
+qwen-q4_0,modeforce-ub128-t4-det1-fa1,667cce30ffbeb2bb,667cce30ffbeb2bb,yes
+llama-3.2-1b-q8_0,modeforce-ub128-t4-det1-fa0,5dc742a1eaffeeaa,5dc742a1eaffeeaa,yes
+llama-3.2-1b-q8_0,modeforce-ub1-t4-det1-fa0,5dc742a1eaffeeaa,5dc742a1eaffeeaa,yes
+llama-3.2-1b-q8_0,modeforce-ub128-t4-det1-fa1,c6e096ce85d42b78,c6e096ce85d42b78,yes
+qwen-q8_0,mode0-ub128-t1-det0-fa0,39bbcdb871003716,1f0dec9868b61d76 (X60=X100),differs
+qwen-q8_0,mode0-ub128-t4-det0-fa0,39bbcdb871003716,1f0dec9868b61d76 (X60=X100),differs
+qwen-q4_0,mode0-ub128-t4-det0-fa0,9eea5884a714674d,96296eff62ed8234 (X60=X100),differs
+llama-3.2-1b-q8_0,mode0-ub128-t4-det0-fa0,06c622492be686d1,aa6fb1342334edf0 (X60=X100),differs
+# Contract: 10/10 det1 cells = the pre-registered hashes (one file per model across VLEN 256 and 1024 silicon, 3 cores).
+# Upstream: the A100 (VLEN 1024) differs from X60/X100 (VLEN 256) for all 3 models: VLEN dependence on silicon.
+# No stock QEMU VLEN 1024 upstream reference for this binary yet (optional VM run).
+# Caveats: t4 threads assumed on A100 (threads inherit the 8-15 affinity mask; not checked per thread).
+# info.txt's "cpu:" line reads cpuinfo processor 0 (X100) and its "affinity" is the outer shell's: both are not the A100's.
+# Wall times are single runs (upstream t1 285.6 s vs contract 27.4 s): NOT a timing result.
+# ---- 2026-11-24 ~21:45: stock QEMU 8.2.2 at VLEN 1024, upstream, same binary bad9a33d (pre-registered: no prediction) ----
+# results/conformance/20261124T175019Z-model-stock-vlen1024-upstream{,-q4,-llama}; logs show 0 q8_0_16x1 repacks (the same dispatch as the A100)
+qwen-q8_0,mode0-ub128-t1/t4-det0-fa0,qemu1024=02c985ce32e12aa2,a100=39bbcdb871003716,differs
+qwen-q4_0,mode0-ub128-t4-det0-fa0,qemu1024=52cfd4111e0f0a03,a100=9eea5884a714674d,differs
+llama-3.2-1b-q8_0,mode0-ub128-t4-det0-fa0,qemu1024=ec922ae7ddc0b09c,a100=06c622492be686d1,differs
+# => At VLEN 1024 too, upstream's file depends on the implementation (stock QEMU vs A100), with the same kernel dispatch on both.
+#    So VLEN does not explain the A100 file by itself. Upstream gives a different file on each of the 4 implementations we have:
+#    stock QEMU 256, X60=X100, stock QEMU 1024, A100. The contract gives one file everywhere.

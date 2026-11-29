@@ -1,0 +1,1 @@
+build: /home/sudetoral.linux/build/vla-int-default libggml-cpu.a sha256 9643a9d51784a19f33c81a1db83091240c4bc23a317709036d802ebbd866fa24

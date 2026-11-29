@@ -1,0 +1,14 @@
+baseline/llama-bench: OK
+baseline/logit-dump: OK
+baseline/build.log: OK
+candidate/llama-bench: OK
+candidate/logit-dump: OK
+candidate/build.log: OK
+toolchain.cmake: OK
+prompt.txt: OK
+q4-tiled-pair.patch: OK
+README.md: OK
+qemu-kernel/focused-1024.log: OK
+qemu-kernel/focused-128.log: OK
+qemu-kernel/focused-256.log: OK
+qemu-kernel/focused-512.log: OK

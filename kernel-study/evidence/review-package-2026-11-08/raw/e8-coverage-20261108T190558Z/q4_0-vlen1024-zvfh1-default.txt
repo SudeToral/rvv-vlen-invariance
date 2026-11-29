@@ -1,0 +1,4 @@
+vector version is not specified, use the default value v1.0
+repack: repack tensor  with q4_0_64x1
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on, wide slices on, q4_0 int16 sums on, weight scales fp16
+PASS q4_0 rows=128   k=896   tokens=9    nth=1  buffer 64512 (want >= 64512)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0

@@ -1,0 +1,1 @@
+/home/storal/hw-bundle/run_on_ai.sh env GGML_VLA_Q8=0 GGML_RVV_DET=0 FA=0 HASH=0 /home/storal/hw-bundle/logit-dump /home/storal/hw-bundle/Llama-3.2-1B-Instruct-Q8_0.gguf /home/storal/hw-bundle/out/20261124T165715Z-fireflyk3-1-a100-llama/prompt.txt /home/storal/hw-bundle/out/20261124T165715Z-fireflyk3-1-a100-llama/mode0-ub128-t4-det0-fa0 128 4 8 

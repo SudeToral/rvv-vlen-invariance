@@ -1,0 +1,13 @@
+K1 16-way pp512 (seed mean): best-memory vec_dot variant vs vlaw; mem = memory B/MAC, L2 = L1-miss B/MAC (L2 traffic)
+128x896   vec_dot vecdott-tc512      mem 0.0168 L2 0.153 | vlaw mem 0.0250 L2 1.142 | L2 ratio vec_dot/vlaw 0.1x
+896x896   vec_dot vecdott-tc256-rb4  mem 0.0145 L2 0.288 | vlaw mem 0.0236 L2 1.122 | L2 ratio vec_dot/vlaw 0.3x
+4864x896   vec_dot vecdott-tc256-rb4  mem 0.0147 L2 0.288 | vlaw mem 0.0221 L2 1.128 | L2 ratio vec_dot/vlaw 0.3x
+256x1536  vec_dot vecdott-tc128-rb4  mem 0.0177 L2 0.285 | vlaw mem 0.0264 L2 0.085 | L2 ratio vec_dot/vlaw 3.4x
+1536x1536  vec_dot vecdott-tc128-rb4  mem 0.0148 L2 0.285 | vlaw mem 0.0270 L2 0.081 | L2 ratio vec_dot/vlaw 3.5x
+8960x1536  vec_dot vecdott-tc128-rb4  mem 0.0138 L2 0.285 | vlaw mem 0.0238 L2 0.076 | L2 ratio vec_dot/vlaw 3.8x
+896x4864  vec_dot vecdott-tc40-rb1   mem 0.0299 L2 1.104 | vlaw mem 0.0245 L2 0.083 | L2 ratio vec_dot/vlaw 13.3x
+1536x8960  vec_dot vecdott-tc32-rb1   mem 0.0484 L2 1.169 | vlaw mem 0.0252 L2 0.079 | L2 ratio vec_dot/vlaw 14.8x
+512x2048  vec_dot vecdott-tc128-rb4  mem 0.0173 L2 0.283 | vlaw mem 0.0255 L2 0.085 | L2 ratio vec_dot/vlaw 3.3x
+2048x2048  vec_dot vecdott-tc128-rb4  mem 0.0152 L2 0.283 | vlaw mem 0.0223 L2 0.080 | L2 ratio vec_dot/vlaw 3.5x
+8192x2048  vec_dot vecdott-tc128-rb4  mem 0.0138 L2 0.283 | vlaw mem 0.0201 L2 0.077 | L2 ratio vec_dot/vlaw 3.7x
+2048x8192  vec_dot vecdott-tc32-rb1   mem 0.0393 L2 1.121 | vlaw mem 0.0223 L2 0.075 | L2 ratio vec_dot/vlaw 15.0x

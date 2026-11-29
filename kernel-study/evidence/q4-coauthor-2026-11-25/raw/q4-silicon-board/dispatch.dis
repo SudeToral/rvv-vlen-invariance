@@ -1,0 +1,27 @@
+
+/home/ilker-pc/riscv/kernel-study/workspace/q4-silicon-final/q4sched/llama-bench:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000004d1cec <ggml_vec_dot_q4_0_q8_0>:
+  4d1cec:	004b5317          	auipc	t1,0x4b5
+  4d1cf0:	e1c33303          	ld	t1,-484(t1) # 986b08 <q4_row_dot_selected>
+  4d1cf4:	8302                	jr	t1
+
+/home/ilker-pc/riscv/kernel-study/workspace/q4-silicon-final/q4sched/llama-bench:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+000000000001949c <select_q4_row_dot>:
+   1949c:	c22026f3          	csrr	a3,vlenb
+   194a0:	477d                	li	a4,31
+   194a2:	004b1797          	auipc	a5,0x4b1
+   194a6:	a4878793          	addi	a5,a5,-1464 # 4c9eea <ggml_vec_dot_q4_0_q8_0_scheduled_vl128>
+   194aa:	00d77663          	bgeu	a4,a3,194b6 <select_q4_row_dot+0x1a>
+   194ae:	004b1797          	auipc	a5,0x4b1
+   194b2:	bee78793          	addi	a5,a5,-1042 # 4ca09c <ggml_vec_dot_q4_0_q8_0_scheduled_vl256>
+   194b6:	0096d717          	auipc	a4,0x96d
+   194ba:	64f73923          	sd	a5,1618(a4) # 986b08 <q4_row_dot_selected>
+   194be:	8082                	ret

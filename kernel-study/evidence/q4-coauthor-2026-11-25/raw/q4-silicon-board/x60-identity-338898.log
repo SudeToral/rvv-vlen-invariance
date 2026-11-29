@@ -1,0 +1,10 @@
+q4-select-once.patch: OK
+prompt.txt: OK
+logit-dump.cpp: OK
+paired-bench.py: OK
+baseline/llama-bench: OK
+baseline/logit-dump: OK
+q4sched/llama-bench: OK
+q4sched/logit-dump: OK
+run-silicon.py: OK
+SILICON.md: OK

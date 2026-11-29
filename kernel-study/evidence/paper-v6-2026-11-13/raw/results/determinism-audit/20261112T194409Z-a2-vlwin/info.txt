@@ -1,0 +1,6 @@
+model sha256: ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e
+fork: 31385c9cebf9e5271a38e14c26e5df6dd93718b1, dirty files: 13
+logit-dump sha256: bad9a33ddad116c2e40ac850499c4715985cdf5da57c6a5dabb5287a88a542be
+librvvaudit sha256: 81c746c6fc6917aca509572732b0b5cd5115cca3e2b0f5138e81640ab15c1246; rvvaudit.c sha256: e81039bd34b4117eeaac5d8d14130668e638ac0619b25bfed3becef73bb75890
+qemu: qemu-riscv64 version 10.1.2; N_GEN=8; ub 128; t 1; N_CTX=512
+prompt sha256: 02c6d746d5d1de97adc46448b9db3d97c7b4bc7c60f0dabe12500a672c8d6af1

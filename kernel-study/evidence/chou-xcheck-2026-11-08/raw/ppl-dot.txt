@@ -1,0 +1,2 @@
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on, wide slices on
+1.08.997.519 I Final estimate: PPL = 2.0766 +/- 0.34823

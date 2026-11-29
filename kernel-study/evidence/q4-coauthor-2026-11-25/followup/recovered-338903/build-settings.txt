@@ -1,0 +1,13 @@
+
+baseline/build.log
+19:+ cmake -S /tmp/riscv-peer-review.Wnlp52/tiled-build/source -B /tmp/riscv-peer-review.Wnlp52/tiled-build/build -G Ninja -DCMAKE_TOOLCHAIN_FILE=/tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/toolchain.cmake -DCMAKE_C_COMPILER=/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-gcc-14 -DCMAKE_CXX_COMPILER=/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-g++-14 -DCMAKE_ASM_COMPILER=/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-gcc-14 -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON '-DCMAKE_C_FLAGS_RELEASE=-O3 -DNDEBUG' '-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG' -DBUILD_SHARED_LIBS=OFF -DCMAKE_EXE_LINKER_FLAGS=-static -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_BLAS=OFF -DGGML_RVV=ON -DGGML_RV_ZFH=OFF -DGGML_RV_ZVFH=OFF -DGGML_RV_ZICBOP=OFF -DGGML_RV_ZIHINTPAUSE=OFF -DGGML_CPU_REPACK=ON -DGGML_LLAMAFILE=ON -DGGML_CPU_RISCV64_SPACEMIT=OFF -DGGML_VLA_Q8_DIR=/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_COMMON=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_COMMIT=31385c9cebf9e5271a38e14c26e5df6dd93718b1 -DLLAMA_BUILD_NUMBER=11255
+33:CMAKE_BUILD_TYPE=Release
+
+candidate/build.log
+No explicit build-option or ISA match in this log. Check the original CMake cache.
+
+toolchain.cmake
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR riscv64)
+set(CMAKE_C_FLAGS_INIT "-march=rv64gcv -mabi=lp64d")
+set(CMAKE_CXX_FLAGS_INIT "-march=rv64gcv -mabi=lp64d")

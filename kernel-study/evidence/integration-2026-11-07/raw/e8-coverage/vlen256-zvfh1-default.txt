@@ -1,0 +1,3 @@
+vector version is not specified, use the default value v1.0
+repack: repack tensor  with q8_0_16x1
+FAIL rows=128   k=896   tokens=9    nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0

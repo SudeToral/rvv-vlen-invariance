@@ -1,0 +1,27 @@
+differential test (every counter of every hierarchy):
+  o-vecdot-128-896-512         records=  12232355 caches=k1x                                  MATCH
+  o-vecdott-128-896-512        records=  12427226 caches=k1x                                  MATCH
+  o-vecdott-4864-896-512       records= 292970062 caches=k1x                                  MATCH
+  o-vlak-4864-896-512          records=  95158398 caches=k1x                                  MATCH
+  o-vlar-128-896-512           records=   7296304 caches=k1x                                  MATCH
+  o-vlar-4864-896-512          records=  95164049 caches=k1x                                  MATCH
+  o-x16-128-896-512            records=   6653453 caches=k1x                                  MATCH
+  vecdot-128-896-128-virt      records=   6463540 caches=k1,k1w,sg2044,sg2044w                MATCH
+  vecdot-128-896-128           records=   6463540 caches=k1,k1w,sg2044,sg2044w                MATCH
+  vecdott-896-896-128          records=  18038875 caches=k1,k1w,sg2044,sg2044w                MATCH
+  vla-896-896-128              records=   9688606 caches=k1,k1w,sg2044,sg2044w                MATCH
+  vlar-128-896-128-seed3       records=   5532464 caches=k1,k1w,sg2044,sg2044w                MATCH
+  vlar-896-896-128-nth4        records=   7567916 caches=k1t4,sg2044t4                        MATCH
+  vlar-896-896-128             records=  10187307 caches=k1,k1w,sg2044,sg2044w                MATCH
+  x16-128-896-128              records=   5107297 caches=k1,k1w,sg2044,sg2044w                MATCH
+ALL MATCH
+
+outliers, K1 L2 512-way: L2 fill bytes per MAC
+case                          csim    full   konly  full+k    cold   model  model/csim
+o-vecdot-128-896-512        0.0146  0.0146  0.0148  0.0148  0.0045  0.0065  0.45
+o-vecdott-128-896-512       0.0133  0.0140  0.0166  0.0167  0.0045  0.0065  0.49
+o-vecdott-4864-896-512      0.0123  0.0088  0.0122  0.0088  0.0045  0.0086  0.70
+o-vlak-4864-896-512         0.0777  0.0252  0.0779  0.0253  0.0045  0.0230  0.30
+o-vlar-128-896-512          0.0152  0.0154  0.0177  0.0177  0.0050  0.0067  0.44
+o-vlar-4864-896-512         0.0187  0.0090  0.0188  0.0091  0.0045  0.0089  0.47
+o-x16-128-896-512           0.0148  0.0148  0.0148  0.0148  0.0045  0.0065  0.44

@@ -1,0 +1,11 @@
+prompt,n_prompt,n_gen,upstream_cells,upstream_logit_files,upstream_texts,upstream_first_div_step,upstream_min_top2_gap_at_div,contract_cells,contract_logit_files,contract_texts,contract_text_equals_some_upstream,contract_text_equals_all_upstream
+android,114,64,4,4,4,6,0.0057,2,1,1,0,0
+autoparser,94,64,4,4,3,2,0.0208,2,1,1,1,0
+build-s390x,121,64,4,4,3,1,0.0247,2,1,1,0,0
+docker,140,64,4,4,1,,,2,1,1,1,1
+function-calling,143,64,4,4,1,,,2,1,1,0,0
+multi-gpu,118,64,4,4,3,8,0.0110,2,1,1,0,0
+multimodal,138,64,4,4,4,0,0.0248,2,1,1,0,0
+ops,136,64,4,4,2,50,0.0011,2,1,1,1,0
+preset,120,64,4,4,3,0,0.0102,2,1,1,1,0
+speculative,92,64,4,4,2,15,0.0494,2,1,1,1,0

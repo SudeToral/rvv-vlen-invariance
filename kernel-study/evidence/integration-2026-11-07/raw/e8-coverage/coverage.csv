@@ -1,0 +1,13 @@
+vlen,zvfh,mode,selected,int_test
+128,0,default,q8_0_64x1,PASS
+128,1,default,q8_0_64x1,PASS
+128,1,force,q8_0_64x1,PASS
+256,0,default,q8_0_64x1,PASS
+256,1,default,q8_0_16x1,FAIL
+256,1,force,q8_0_64x1,PASS
+512,0,default,q8_0_64x1,PASS
+512,1,default,q8_0_64x1,PASS
+512,1,force,q8_0_64x1,PASS
+1024,0,default,q8_0_64x1,PASS
+1024,1,default,q8_0_64x1,PASS
+1024,1,force,q8_0_64x1,PASS

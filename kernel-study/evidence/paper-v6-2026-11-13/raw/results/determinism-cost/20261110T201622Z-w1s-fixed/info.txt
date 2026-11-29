@@ -1,0 +1,6 @@
+model sha256: ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e
+fork: 31385c9cebf9e5271a38e14c26e5df6dd93718b1, dirty files: 13
+logit-dump sha256: c397cb6b503d5bc873659e0d0886b302c155d44bf360c392ef7ec415936311e7
+libkcount sha256: 37211deb864fc54b3e8ab510120ace8921b526dd8d5b12a925b0b4aa56dff905
+qemu: /home/sudetoral.linux/src/qemu-plugins/qemu-8.2.2+ds/build/qemu-riscv64; N_GEN=1; ub 128; t 1; N_CTX=4096; LOGITS=last
+prompt: /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/llama-upstream/docs/build.md, 16 bytes, sha256 dd546c4a96be3fd3fddc37a57b7f8a34d7784925b5f2fd2737bfcaf4908ce1a4

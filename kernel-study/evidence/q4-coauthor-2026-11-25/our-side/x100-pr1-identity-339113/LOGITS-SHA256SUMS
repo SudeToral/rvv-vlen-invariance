@@ -1,0 +1,12 @@
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T162905Z-fireflyk3-1-pr1-base/modeforce-ub1-t4-det1-fa0/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T162905Z-fireflyk3-1-pr1-base/modeforce-ub128-t1-det1-fa0/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T162905Z-fireflyk3-1-pr1-base/modeforce-ub128-t4-det1-fa0/logits.f32
+667cce30ffbeb2bbf39bb4d67258e9db28ea45b25de79d10c1afd2dd7954a4e3  ./20261125T162905Z-fireflyk3-1-pr1-base/modeforce-ub128-t4-det1-fa1/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T162944Z-fireflyk3-1-pr1-cand-r1/modeforce-ub1-t4-det1-fa0/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T162944Z-fireflyk3-1-pr1-cand-r1/modeforce-ub128-t1-det1-fa0/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T162944Z-fireflyk3-1-pr1-cand-r1/modeforce-ub128-t4-det1-fa0/logits.f32
+667cce30ffbeb2bbf39bb4d67258e9db28ea45b25de79d10c1afd2dd7954a4e3  ./20261125T162944Z-fireflyk3-1-pr1-cand-r1/modeforce-ub128-t4-det1-fa1/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T163021Z-fireflyk3-1-pr1-cand-r2/modeforce-ub1-t4-det1-fa0/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T163021Z-fireflyk3-1-pr1-cand-r2/modeforce-ub128-t1-det1-fa0/logits.f32
+debace8829e781b6bf4bd1bd028f7cd0ec091f50963e7b985b5fe13a9ce63b54  ./20261125T163021Z-fireflyk3-1-pr1-cand-r2/modeforce-ub128-t4-det1-fa0/logits.f32
+667cce30ffbeb2bbf39bb4d67258e9db28ea45b25de79d10c1afd2dd7954a4e3  ./20261125T163021Z-fireflyk3-1-pr1-cand-r2/modeforce-ub128-t4-det1-fa1/logits.f32

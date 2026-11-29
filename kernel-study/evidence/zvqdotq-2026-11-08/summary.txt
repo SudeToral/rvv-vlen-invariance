@@ -1,0 +1,9 @@
+MAC-weighted, 4 Qwen2.5-0.5B shapes, seed 0x19b4a73d, GCC 14, 1 thread; instr = kcount (QEMU 8.2.2+zvqdotq), bits = kdp (QEMU 10.1.2+zvqdotq); vec_dot from the vlax runs
+pp VLEN 128   vecdot 0.604/49.1  vlaw 0.445/42.6  vlax 0.232/45.0  vlaq 0.139/14.6
+pp VLEN 256   vecdot 0.604/49.2  x16 0.360/86.2  vlaw 0.223/42.6  vlax 0.118/45.0  vlaq 0.070/14.6
+pp VLEN 512   vecdot 0.604/49.4  vlaw 0.112/42.6  vlax 0.060/45.0  vlaq 0.036/14.6
+pp VLEN 1024  vecdot 0.604/49.7  vlaw 0.057/42.6  vlax 0.057/42.6  vlaq 0.019/14.6
+tg VLEN 128   vecdot 0.604/49.1  vlaw 0.515/62.0  vlax 0.515/62.0  vlaq 0.228/22.0
+tg VLEN 256   vecdot 0.604/49.2  x16 0.661/92.5  vlaw 0.261/62.0  vlax 0.261/62.0  vlaq 0.117/22.0
+tg VLEN 512   vecdot 0.604/49.4  vlaw 0.134/62.0  vlax 0.134/62.0  vlaq 0.062/22.0
+tg VLEN 1024  vecdot 0.604/49.7  vlaw 0.134/63.0  vlax 0.134/63.0  vlaq 0.062/23.0

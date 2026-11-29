@@ -1,0 +1,1 @@
+driver kernel=q4i vlen=256 rows=896 k=896 tokens=1 nth=4 macs=172032 checksum=8.17144

@@ -1,0 +1,31 @@
+# Golden logit hashes (first 16 hex of sha256 of logits.f32) from QEMU, same logit-dump binary
+# (vla-int-abl, sha256 bad9a33ddad116c2...), Qwen2.5-0.5B-Instruct Q8_0, prompt sha256 02c6d746d5d1..., N_GEN=8.
+# Cell names follow hw/run-native.sh: mode<GGML_VLA_Q8>-ub<n_ubatch>-t<threads>-det<GGML_RVV_DET>-fa<FA>.
+#
+# CONTRACT (det1): one file for every VLEN 128-1024, batch size, thread count and reduction tree in QEMU.
+# Prediction for silicon: identical.
+modeforce-ub128-t1-det1-fa0  34a04862ab2a7be1   # e.g. results/determinism/20261112T182525Z-fz-base-fa0, sk-qwen8-tree-b (VLEN 256/512)
+modeforce-ub128-t4-det1-fa0  34a04862ab2a7be1   # results/determinism/20261111T191211Z-abl-bits (VLEN 1024)
+modeforce-ub1-t4-det1-fa0    34a04862ab2a7be1   # batch invariance (paper Table II)
+modeforce-ub7-t4-det1-fa0    34a04862ab2a7be1
+modeforce-ub128-t4-det1-fa1  cc37083cca94f213   # flash attention on: results/determinism/20261112T185434Z-fz-base-fa1, abl-bits-fa
+#
+# UPSTREAM (det0, mode0): depends on VLEN and on the reduction tree. QEMU VLEN 256 (fuzz QEMU, no fuzzing):
+mode0-ub128-t1-det0-fa0      b9c87d5ddada0fcb   # results/determinism/20261112T182525Z-fz-base-fa0 (also fz-vl, fz-tama)
+# No prediction for silicon: equal means the board's vfredusum order matches QEMU's at VLEN 256; different
+# confirms the implementation dependence on silicon. Both are reported as measured.
+mode0-ub128-t4-det0-fa0      unknown            # no QEMU VLEN 256 t4 cell in this config; compare X60 vs X100 instead
+#
+# ---- 2026-11-21: two more models (predictions written BEFORE the silicon runs) ----
+# Same logit-dump (abl build, bad9a33d...). QEMU contract references: FA0 from the seq-k build (c397cb6b...), FA1 from the
+# abl build. The two builds agree for Qwen Q8_0 (both 34a04862, results/determinism/20261110T190933Z-seqk-val), so the same
+# FA0 file is predicted for the abl binary.
+# Qwen2.5-0.5B-Instruct Q4_0  (results/determinism/20261111T083928Z-sk-qwen4, 20261112T104417Z-dfa-qwen4)
+q4: modeforce-ub128-t4-det1-fa0  debace8829e781b6
+q4: modeforce-ub1-t4-det1-fa0    debace8829e781b6
+q4: modeforce-ub128-t4-det1-fa1  667cce30ffbeb2bb
+# Llama-3.2-1B-Instruct Q8_0  (results/determinism/20261111T102951Z-sk-llama8-rerun, 20261112T105012Z-dfa-llama8)
+ll: modeforce-ub128-t4-det1-fa0  5dc742a1eaffeeaa
+ll: modeforce-ub1-t4-det1-fa0    5dc742a1eaffeeaa
+ll: modeforce-ub128-t4-det1-fa1  c6e096ce85d42b78
+# upstream mode0-ub128-t4-det0-fa0: no prediction; compare with stock QEMU VLEN 256 (run 2026-11-21 in the VM).

@@ -1,0 +1,12 @@
+fork build: /home/sudetoral.linux/build/vla-int-abl (source /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/llama-vla-seqk, 31385c9cebf9e5271a38e14c26e5df6dd93718b1, dirty files 13)
+libggml-cpu.a sha256: c23cf316a608a569f6bf15c98fb6ec2332a03ca457c16b13a686a840d3302691
+rvv-det.h sha256: 0e3f3cb74ac7e003dfba4af2f64370a3f57343db87c04a32a50c7d5b2446364d
+harness sha256: 54b418e74bce955227818719592ea6c54a6f7bbd954cc83690cd0d15d0c9474b
+cref sha256: 4dd3ee8871f1fa14c9c7e2adaedb2386f60ec99debaf68d1daebc80f0cbb900a
+compiler: riscv64-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+cases sha256: 60b0b031264d056a75f4cac6f6ce9fabee0f59ede99d18705b56a13013b14880 (1624 cases)
+qemu stock: /home/sudetoral.linux/src/qemu-plugins/qemu-8.2.2+ds/build/qemu-riscv64 sha256 559158cbf8466694e8e50541c9e4b399e1609b00c107691c29e641cd451d8bff
+qemu fuzz v2: /home/sudetoral.linux/src/qemu-fuzz/build/qemu-riscv64 sha256 0af243ce9ba4d5743cc180b096587e7a65d5656272fe92dfda31c982b08dc41a
+qemu 10: qemu-riscv64 version 10.1.2 sha256 c2e135fb3140f1cb50bd68152118ddec98dafa9a8c3e389515f312f2d51a1566
+VLENS=128 256 512 1024 DETS=1 0 MODES=all
+reference sha256: f54ad258d64265a9d9ff7af7329448cf08f0221df576259ea410d107278ebb2d

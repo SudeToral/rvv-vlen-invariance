@@ -1,0 +1,6 @@
+vlen1024-modeforce-det1: logits sha256 a7b90b7afc30fd81 kcount sym=* total=13330264121 scalar=10561084755 vsetvl=258166635 vmem=498201010 vother=2012811721
+vlen1024-modeforce-det0: logits sha256 1e8259b237e5cfd2 kcount sym=* total=12594025279 scalar=10116373641 vsetvl=111036987 vmem=419668402 vother=1946946249
+vlen128-modeforce-det1: logits sha256 a7b90b7afc30fd81 kcount sym=* total=28166596846 scalar=18268607424 vsetvl=390788207 vmem=1956081306 vother=7551119909
+vlen128-modeforce-det0: logits sha256 92e8a1594fde8f1d kcount sym=* total=28205543137 scalar=18278628211 vsetvl=402831791 vmem=1967091354 vother=7556991781
+vlen128-mode0-det1: logits sha256 a7b90b7afc30fd81 kcount sym=* total=55714399143 scalar=35138013875 vsetvl=7709295494 vmem=5084709355 vother=7782380419
+vlen1024-mode0-det1: logits sha256 a7b90b7afc30fd81 kcount sym=* total=55545295593 scalar=35090589509 vsetvl=7703003118 vmem=5070082675 vother=7681620291

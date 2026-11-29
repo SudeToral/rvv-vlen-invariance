@@ -1,0 +1,1 @@
+env GGML_VLA_Q8=force GGML_RVV_DET=1 FA=0 HASH=0 /home/storal/hw-bundle/pr1/logit-dump /home/storal/hw-bundle/qwen2.5-0.5b-instruct-q4_0.gguf /home/storal/hw-bundle/pr1/out/20261125T163021Z-fireflyk3-1-pr1-cand-r2/prompt.txt /home/storal/hw-bundle/pr1/out/20261125T163021Z-fireflyk3-1-pr1-cand-r2/modeforce-ub128-t4-det1-fa0 128 4 8 

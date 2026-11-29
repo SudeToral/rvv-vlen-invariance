@@ -1,0 +1,15 @@
+pid 3027149's current affinity list: 0-7
+q4-select-once.patch: OK
+prompt.txt: OK
+logit-dump.cpp: OK
+paired-bench.py: OK
+baseline/llama-bench: OK
+baseline/logit-dump: OK
+q4sched/llama-bench: OK
+q4sched/logit-dump: OK
+run-silicon.py: OK
+SILICON.md: OK
+test,threads,fa,depth,pairs,time_change_pct,ci95_lo_pct,ci95_hi_pct,sd_log_ratio,verdict
+tg64,1,0,0,12,-20.762,-20.778,-20.746,0.00032,candidate faster
+test,threads,fa,depth,pairs,time_change_pct,ci95_lo_pct,ci95_hi_pct,sd_log_ratio,verdict
+tg64,1,0,0,12,-20.762,-20.778,-20.746,0.00032,candidate faster

@@ -1,0 +1,7 @@
+MODE=force
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on, wide slices on
+1.46.591.759 I Final estimate: PPL = 2.4324 +/- 0.49202
+MODE=1
+2.04.836.949 I Final estimate: PPL = 2.4324 +/- 0.49202
+
+[exited with code 0]

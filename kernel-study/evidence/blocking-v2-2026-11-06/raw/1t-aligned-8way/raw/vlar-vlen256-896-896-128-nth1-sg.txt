@@ -1,0 +1,4 @@
+driver kernel=vlar vlen=256 rows=896 k=896 tokens=128 nth=1 macs=102760448 checksum=-638.833
+csim kernel accesses=34282977 load_bytes=38620932 store_bytes=2675652
+csim cache=sg2044 l1_miss_lines=139973 l2_miss_lines=21510 l3_miss_lines=21510 mem_wb_lines=0 mem_wbk_lines=0 flushk_lines=7399
+csim cache=sg2044w l1_miss_lines=81880 l2_miss_lines=21510 l3_miss_lines=21510 mem_wb_lines=0 mem_wbk_lines=0 flushk_lines=7399

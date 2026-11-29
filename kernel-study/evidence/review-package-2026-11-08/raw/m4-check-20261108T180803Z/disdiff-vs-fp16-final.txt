@@ -1,0 +1,44 @@
+same up to assert() line numbers: vla_fp16_to_fp32_rvv
+same up to assert() line numbers: vla_gemm_q4_0_q8_0_blocked
+same up to assert() line numbers: vla_gemm_q4_0_q8_0_blocked_h
+same up to assert() line numbers: vla_gemm_q8_0_q8_0
+same up to assert() line numbers: vla_gemm_q8_0_q8_0_base
+same up to assert() line numbers: vla_gemm_q8_0_q8_0_blocked
+same up to assert() line numbers: vla_gemm_q8_0_q8_0_blocked_h
+same up to assert() line numbers: vla_gemm_q8_0_q8_0_sliceouter
+same up to assert() line numbers: vla_gemv_q4_0_q8_0_blocked
+same up to assert() line numbers: vla_gemv_q4_0_q8_0_blocked_h
+same up to assert() line numbers: vla_gemv_q8_0_q8_0
+same up to assert() line numbers: vla_gemv_q8_0_q8_0_base
+same up to assert() line numbers: vla_gemv_q8_0_q8_0_blocked
+same up to assert() line numbers: vla_gemv_q8_0_q8_0_blocked_h
+same up to assert() line numbers: vla_gemv_q8_0_q8_0_dot
+same up to assert() line numbers: vla_gemv_q8_0_q8_0_m2
+same up to assert() line numbers: vla_gemv_q8_0_q8_0_pair
+same up to assert() line numbers: vla_q4_0_supported
+same up to assert() line numbers: vla_q4_set_acc16
+same up to assert() line numbers: vla_q4_slices16_m2
+same up to assert() line numbers: vla_q4_slices16_m2_h
+same up to assert() line numbers: vla_q4_slices16_m4
+same up to assert() line numbers: vla_q4_slices16_m4_h
+same up to assert() line numbers: vla_q4_slices_m2
+same up to assert() line numbers: vla_q4_slices_m2_h
+same up to assert() line numbers: vla_q4_slices_m4
+same up to assert() line numbers: vla_q4_slices_m4_h
+same up to assert() line numbers: vla_q8_0_supported
+same up to assert() line numbers: vla_q8_force_blocking
+same up to assert() line numbers: vla_q8_set_cache
+same up to assert() line numbers: vla_q8_set_dot
+same up to assert() line numbers: vla_q8_set_psum_private
+same up to assert() line numbers: vla_q8_set_token_rule
+same up to assert() line numbers: vla_q8_set_wide
+same up to assert() line numbers: vla_repack_q4_0
+same up to assert() line numbers: vla_repack_q4_0_h
+same up to assert() line numbers: vla_repack_q8_0
+same up to assert() line numbers: vla_repack_q8_0_dot
+same up to assert() line numbers: vla_repack_q8_0_h
+same up to assert() line numbers: vla_slices_m4
+same up to assert() line numbers: vla_slices_m4_h
+only in old: []
+only in new: []
+compared 41, different 0

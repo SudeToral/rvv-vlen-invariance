@@ -1,0 +1,17 @@
+VLEN 128
+  vla_q8 blocked     cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  vla_q8 Zvqdotq     cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+PASS: 228 cases
+VLEN 256
+  vla_q8 blocked     cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  vla_q8 Zvqdotq     cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+PASS: 228 cases
+VLEN 512
+  vla_q8 blocked     cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  vla_q8 Zvqdotq     cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+PASS: 228 cases
+VLEN 1024
+  vla_q8 blocked     cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  vla_q8 Zvqdotq     cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+PASS: 228 cases
+negative_control_exit=132

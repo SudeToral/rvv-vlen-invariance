@@ -1,0 +1,9 @@
+results: /Users/sudetoral/Projects/riscv-study/kernel-study/vla-kernel/../results/vla-kernel/20261108T082250Z
+  vla_q8 blocked     cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  vla_q8 Zvqdotq     cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+PASS: 228 cases
+  vla_q8 blocked     cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  vla_q8 Zvqdotq     cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+PASS: 228 cases
+
+[exited with code 0]

@@ -1,0 +1,211 @@
+
+/home/ilker-pc/riscv/kernel-study/workspace/q4-followup/L/llama-bench:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000004d1bde <ggml_vec_dot_q4_0_q8_0>:
+  4d1bde:	004b4317          	auipc	t1,0x4b4
+  4d1be2:	f2a33303          	ld	t1,-214(t1) # 985b08 <q4_row_dot_selected>
+  4d1be6:	8302                	jr	t1
+
+/home/ilker-pc/riscv/kernel-study/workspace/q4-followup/L/llama-bench:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+000000000001949c <select_q4_row_dot>:
+   1949c:	c22026f3          	csrr	a3,vlenb
+   194a0:	477d                	li	a4,31
+   194a2:	004b1797          	auipc	a5,0x4b1
+   194a6:	a4078793          	addi	a5,a5,-1472 # 4c9ee2 <ggml_vec_dot_q4_0_q8_0_scheduled_vl128>
+   194aa:	00d77663          	bgeu	a4,a3,194b6 <select_q4_row_dot+0x1a>
+   194ae:	004b1797          	auipc	a5,0x4b1
+   194b2:	be678793          	addi	a5,a5,-1050 # 4ca094 <ggml_vec_dot_q4_0_q8_0_scheduled_vl256>
+   194b6:	0096c717          	auipc	a4,0x96c
+   194ba:	64f73923          	sd	a5,1618(a4) # 985b08 <q4_row_dot_selected>
+   194be:	8082                	ret
+
+/home/ilker-pc/riscv/kernel-study/workspace/q4-followup/L/llama-bench:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000004c9ee2 <ggml_vec_dot_q4_0_q8_0_scheduled_vl128>:
+  4c9ee2:	41f55e9b          	sraiw	t4,a0,0x1f
+  4c9ee6:	01bede9b          	srliw	t4,t4,0x1b
+  4c9eea:	00ae8ebb          	addw	t4,t4,a0
+  4c9eee:	03f00713          	li	a4,63
+  4c9ef2:	405ede9b          	sraiw	t4,t4,0x5
+  4c9ef6:	18a75b63          	bge	a4,a0,4ca08c <ggml_vec_dot_q4_0_q8_0_scheduled_vl128+0x1aa>
+  4c9efa:	cd087057          	vsetivli	zero,16,e32,m1,ta,ma
+  4c9efe:	5e003457          	vmv.v.i	v8,0
+  4c9f02:	f00007d3          	fmv.w.x	fa5,zero
+  4c9f06:	00268613          	addi	a2,a3,2
+  4c9f0a:	00278713          	addi	a4,a5,2
+  4c9f0e:	4e01                	li	t3,0
+  4c9f10:	00411317          	auipc	t1,0x411
+  4c9f14:	ff833303          	ld	t1,-8(t1) # 8daf08 <_GLOBAL_OFFSET_TABLE_+0x4d88>
+  4c9f18:	cc087057          	vsetivli	zero,16,e8,m1,ta,ma
+  4c9f1c:	01260513          	addi	a0,a2,18
+  4c9f20:	02050107          	vle8.v	v2,(a0)
+  4c9f24:	02060087          	vle8.v	v1,(a2)
+  4c9f28:	02270513          	addi	a0,a4,34
+  4c9f2c:	02050287          	vle8.v	v5,(a0)
+  4c9f30:	02070587          	vle8.v	v11,(a4)
+  4c9f34:	03270813          	addi	a6,a4,50
+  4c9f38:	2627b257          	vand.vi	v4,v2,15
+  4c9f3c:	2617b3d7          	vand.vi	v7,v1,15
+  4c9f40:	01070513          	addi	a0,a4,16
+  4c9f44:	024c3257          	vadd.vi	v4,v4,-8
+  4c9f48:	027c33d7          	vadd.vi	v7,v7,-8
+  4c9f4c:	02080507          	vle8.v	v10,(a6)
+  4c9f50:	02050487          	vle8.v	v9,(a0)
+  4c9f54:	a2223357          	vsrl.vi	v6,v2,4
+  4c9f58:	a21230d7          	vsrl.vi	v1,v1,4
+  4c9f5c:	ee42a157          	vwmul.vv	v2,v4,v5
+  4c9f60:	ee75a257          	vwmul.vv	v4,v7,v11
+  4c9f64:	026c3357          	vadd.vi	v6,v6,-8
+  4c9f68:	021c30d7          	vadd.vi	v1,v1,-8
+  4c9f6c:	ffe65503          	lhu	a0,-2(a2)
+  4c9f70:	f6a32157          	vwmacc.vv	v2,v6,v10
+  4c9f74:	f690a257          	vwmacc.vv	v4,v1,v9
+  4c9f78:	0c907057          	vsetvli	zero,zero,e16,m2,ta,ma
+  4c9f7c:	050a                	slli	a0,a0,0x2
+  4c9f7e:	c6240157          	vwredsum.vs	v2,v2,v8
+  4c9f82:	c6440257          	vwredsum.vs	v4,v4,v8
+  4c9f86:	cd007057          	vsetivli	zero,0,e32,m1,ta,ma
+  4c9f8a:	42402fd7          	vmv.x.s	t6,v4
+  4c9f8e:	951a                	add	a0,a0,t1
+  4c9f90:	00052707          	flw	fa4,0(a0)
+  4c9f94:	ffe75883          	lhu	a7,-2(a4)
+  4c9f98:	01065803          	lhu	a6,16(a2)
+  4c9f9c:	d00ff6d3          	fcvt.s.w	fa3,t6
+  4c9fa0:	42202f57          	vmv.x.s	t5,v2
+  4c9fa4:	088a                	slli	a7,a7,0x2
+  4c9fa6:	10e6f6d3          	fmul.s	fa3,fa3,fa4
+  4c9faa:	080a                	slli	a6,a6,0x2
+  4c9fac:	989a                	add	a7,a7,t1
+  4c9fae:	981a                	add	a6,a6,t1
+  4c9fb0:	02075503          	lhu	a0,32(a4)
+  4c9fb4:	0008a587          	flw	fa1,0(a7)
+  4c9fb8:	d00f7753          	fcvt.s.w	fa4,t5
+  4c9fbc:	00082607          	flw	fa2,0(a6)
+  4c9fc0:	78b6f7c3          	fmadd.s	fa5,fa3,fa1,fa5
+  4c9fc4:	050a                	slli	a0,a0,0x2
+  4c9fc6:	10c77753          	fmul.s	fa4,fa4,fa2
+  4c9fca:	951a                	add	a0,a0,t1
+  4c9fcc:	00052687          	flw	fa3,0(a0)
+  4c9fd0:	003e051b          	addiw	a0,t3,3
+  4c9fd4:	02460613          	addi	a2,a2,36
+  4c9fd8:	78d777c3          	fmadd.s	fa5,fa4,fa3,fa5
+  4c9fdc:	04470713          	addi	a4,a4,68
+  4c9fe0:	2e09                	addiw	t3,t3,2
+  4c9fe2:	f3d54be3          	blt	a0,t4,4c9f18 <ggml_vec_dot_q4_0_q8_0_scheduled_vl128+0x36>
+  4c9fe6:	ffee871b          	addiw	a4,t4,-2
+  4c9fea:	9b79                	andi	a4,a4,-2
+  4c9fec:	2709                	addiw	a4,a4,2
+  4c9fee:	09d75c63          	bge	a4,t4,4ca086 <ggml_vec_dot_q4_0_q8_0_scheduled_vl128+0x1a4>
+  4c9ff2:	00371613          	slli	a2,a4,0x3
+  4c9ff6:	963a                	add	a2,a2,a4
+  4c9ff8:	0606                	slli	a2,a2,0x1
+  4c9ffa:	96b2                	add	a3,a3,a2
+  4c9ffc:	cc087057          	vsetivli	zero,16,e8,m1,ta,ma
+  4ca000:	00268613          	addi	a2,a3,2
+  4ca004:	02060087          	vle8.v	v1,(a2)
+  4ca008:	00471613          	slli	a2,a4,0x4
+  4ca00c:	9732                	add	a4,a4,a2
+  4ca00e:	0706                	slli	a4,a4,0x1
+  4ca010:	00e78633          	add	a2,a5,a4
+  4ca014:	00260513          	addi	a0,a2,2
+  4ca018:	2617b257          	vand.vi	v4,v1,15
+  4ca01c:	02050307          	vle8.v	v6,(a0)
+  4ca020:	0749                	addi	a4,a4,18
+  4ca022:	024c3257          	vadd.vi	v4,v4,-8
+  4ca026:	97ba                	add	a5,a5,a4
+  4ca028:	02078287          	vle8.v	v5,(a5)
+  4ca02c:	a21230d7          	vsrl.vi	v1,v1,4
+  4ca030:	ee432157          	vwmul.vv	v2,v4,v6
+  4ca034:	0006d783          	lhu	a5,0(a3)
+  4ca038:	021c30d7          	vadd.vi	v1,v1,-8
+  4ca03c:	cd087057          	vsetivli	zero,16,e32,m1,ta,ma
+  4ca040:	5e003257          	vmv.v.i	v4,0
+  4ca044:	cc087057          	vsetivli	zero,16,e8,m1,ta,ma
+  4ca048:	f650a157          	vwmacc.vv	v2,v1,v5
+  4ca04c:	0c907057          	vsetvli	zero,zero,e16,m2,ta,ma
+  4ca050:	00065683          	lhu	a3,0(a2)
+  4ca054:	00411717          	auipc	a4,0x411
+  4ca058:	eb473703          	ld	a4,-332(a4) # 8daf08 <_GLOBAL_OFFSET_TABLE_+0x4d88>
+  4ca05c:	c6220157          	vwredsum.vs	v2,v2,v4
+  4ca060:	078a                	slli	a5,a5,0x2
+  4ca062:	97ba                	add	a5,a5,a4
+  4ca064:	0007a607          	flw	fa2,0(a5)
+  4ca068:	cd007057          	vsetivli	zero,0,e32,m1,ta,ma
+  4ca06c:	00269793          	slli	a5,a3,0x2
+  4ca070:	973e                	add	a4,a4,a5
+  4ca072:	00072687          	flw	fa3,0(a4)
+  4ca076:	422027d7          	vmv.x.s	a5,v2
+  4ca07a:	d007f753          	fcvt.s.w	fa4,a5
+  4ca07e:	10c77753          	fmul.s	fa4,fa4,fa2
+  4ca082:	78d777c3          	fmadd.s	fa5,fa4,fa3,fa5
+  4ca086:	00f5a027          	fsw	fa5,0(a1)
+  4ca08a:	8082                	ret
+  4ca08c:	f00007d3          	fmv.w.x	fa5,zero
+  4ca090:	4701                	li	a4,0
+  4ca092:	bfb1                	j	4c9fee <ggml_vec_dot_q4_0_q8_0_scheduled_vl128+0x10c>
+
+/home/ilker-pc/riscv/kernel-study/workspace/q4-followup/L/llama-bench:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000004ca094 <ggml_vec_dot_q4_0_q8_0_scheduled_vl256>:
+  4ca094:	41f5589b          	sraiw	a7,a0,0x1f
+  4ca098:	01b8d89b          	srliw	a7,a7,0x1b
+  4ca09c:	00a888bb          	addw	a7,a7,a0
+  4ca0a0:	477d                	li	a4,31
+  4ca0a2:	4058d89b          	sraiw	a7,a7,0x5
+  4ca0a6:	08a75863          	bge	a4,a0,4ca136 <ggml_vec_dot_q4_0_q8_0_scheduled_vl256+0xa2>
+  4ca0aa:	cd087057          	vsetivli	zero,16,e32,m1,ta,ma
+  4ca0ae:	5e003357          	vmv.v.i	v6,0
+  4ca0b2:	f0000753          	fmv.w.x	fa4,zero
+  4ca0b6:	0689                	addi	a3,a3,2
+  4ca0b8:	0789                	addi	a5,a5,2
+  4ca0ba:	4501                	li	a0,0
+  4ca0bc:	00411817          	auipc	a6,0x411
+  4ca0c0:	e4c83803          	ld	a6,-436(a6) # 8daf08 <_GLOBAL_OFFSET_TABLE_+0x4d88>
+  4ca0c4:	cc787057          	vsetivli	zero,16,e8,mf2,ta,ma
+  4ca0c8:	02068087          	vle8.v	v1,(a3)
+  4ca0cc:	02078287          	vle8.v	v5,(a5)
+  4ca0d0:	01078713          	addi	a4,a5,16
+  4ca0d4:	02070207          	vle8.v	v4,(a4)
+  4ca0d8:	ffe7d703          	lhu	a4,-2(a5)
+  4ca0dc:	ffe6d603          	lhu	a2,-2(a3)
+  4ca0e0:	2617b1d7          	vand.vi	v3,v1,15
+  4ca0e4:	a21230d7          	vsrl.vi	v1,v1,4
+  4ca0e8:	070a                	slli	a4,a4,0x2
+  4ca0ea:	023c31d7          	vadd.vi	v3,v3,-8
+  4ca0ee:	021c3157          	vadd.vi	v2,v1,-8
+  4ca0f2:	9742                	add	a4,a4,a6
+  4ca0f4:	ee32a0d7          	vwmul.vv	v1,v3,v5
+  4ca0f8:	00072687          	flw	fa3,0(a4)
+  4ca0fc:	060a                	slli	a2,a2,0x2
+  4ca0fe:	9642                	add	a2,a2,a6
+  4ca100:	f64120d7          	vwmacc.vv	v1,v2,v4
+  4ca104:	0c807057          	vsetvli	zero,zero,e16,m1,ta,ma
+  4ca108:	00062607          	flw	fa2,0(a2)
+  4ca10c:	2505                	addiw	a0,a0,1
+  4ca10e:	c61300d7          	vwredsum.vs	v1,v1,v6
+  4ca112:	cd007057          	vsetivli	zero,0,e32,m1,ta,ma
+  4ca116:	06c9                	addi	a3,a3,18
+  4ca118:	02278793          	addi	a5,a5,34
+  4ca11c:	42102757          	vmv.x.s	a4,v1
+  4ca120:	d00777d3          	fcvt.s.w	fa5,a4
+  4ca124:	10c7f7d3          	fmul.s	fa5,fa5,fa2
+  4ca128:	70d7f743          	fmadd.s	fa4,fa5,fa3,fa4
+  4ca12c:	f9154ce3          	blt	a0,a7,4ca0c4 <ggml_vec_dot_q4_0_q8_0_scheduled_vl256+0x30>
+  4ca130:	00e5a027          	fsw	fa4,0(a1)
+  4ca134:	8082                	ret
+  4ca136:	f0000753          	fmv.w.x	fa4,zero
+  4ca13a:	00e5a027          	fsw	fa4,0(a1)
+  4ca13e:	8082                	ret

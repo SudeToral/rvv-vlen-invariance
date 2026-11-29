@@ -1,0 +1,10 @@
+host: fireflyk3-1 ; date: 2026-11-24T16:57:15Z
+cpu:  Spacemit(R) X100
+isa:  rv64imafdcvh_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zalrsc_zawrs_zfa_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen_ssaia_sscofpmf_sstc_svinval_svnapot_svpbmt_sdtrig
+vlen: 1024
+kernel: 6.18.3 ; affinity:  0-7
+slurm: job=338870 partition=fireflyk3
+logit-dump sha256: bad9a33ddad116c2e40ac850499c4715985cdf5da57c6a5dabb5287a88a542be
+model: Llama-3.2-1B-Instruct-Q8_0.gguf sha256: 432f310a77f4650a88d0fd59ecdd7cebed8d684bafea53cbff0473542964f0c3
+prompt sha256: 02c6d746d5d1de97adc46448b9db3d97c7b4bc7c60f0dabe12500a672c8d6af1
+N_GEN=8 PERF=0 WRAP=/home/storal/hw-bundle/run_on_ai.sh

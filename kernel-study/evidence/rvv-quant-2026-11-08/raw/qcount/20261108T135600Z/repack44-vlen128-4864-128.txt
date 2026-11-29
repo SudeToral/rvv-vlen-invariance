@@ -1,0 +1,6 @@
+qcount mode=repack44 k=4864 tokens=128 values=622592 checksum=436c09aa610a95ac
+kcount sym=ggml_quantize_mat_q8_0_4x1 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_quantize_mat_q8_0_4x4 total=19583373 scalar=19583373 vsetvl=0 vmem=0 vother=0
+kcount sym=quantize_row_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=roundf total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=__roundf total=0 scalar=0 vsetvl=0 vmem=0 vother=0

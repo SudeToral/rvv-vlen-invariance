@@ -1,0 +1,61 @@
+% Trial Fig. 1: replaces the boxed-text figure (fig:lanes) in Section III-A.
+% Needs \usepackage{tikz} and \usetikzlibrary{decorations.pathreplacing}.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  leaf/.style={draw, minimum size=3.8mm, inner sep=0pt},
+  l0/.style={leaf, fill=blue!18},
+  l1/.style={leaf, fill=orange!30},
+  l2/.style={leaf, fill=green!22},
+  l3/.style={leaf, fill=purple!18},
+  op/.style={circle, draw, inner sep=0pt, minimum size=3.0mm, font=\scriptsize},
+  >=latex]
+% ---------- left panel: lanes share one sum ----------
+\node[anchor=west, font=\footnotesize\bfseries] at (-0.1,2.05) {Lanes share one sum};
+% 2 lanes (lane 0: a,c; lane 1: b,d)
+\node at (0.8,1.65) {2 lanes};
+\node[l0] (a1) at (0.15,1.25) {$a$}; \node[l0] (c1) at (0.55,1.25) {$c$};
+\node[l1] (b1) at (1.05,1.25) {$b$}; \node[l1] (d1) at (1.45,1.25) {$d$};
+\node[op] (p1) at (0.35,0.8) {$+$}; \node[op] (q1) at (1.25,0.8) {$+$};
+\draw[->] (a1) -- (p1); \draw[->] (c1) -- (p1);
+\draw[->] (b1) -- (q1); \draw[->] (d1) -- (q1);
+\node[op] (r1) at (0.8,0.4) {$+$};
+\draw[->] (p1) -- (r1); \draw[->] (q1) -- (r1);
+\node[font=\scriptsize] at (0.8,0.0) {$(a{+}c){+}(b{+}d)$};
+% 4 lanes (one term per lane)
+\node at (2.85,1.65) {4 lanes};
+\node[l0] (a2) at (2.2,1.25) {$a$}; \node[l1] (b2) at (2.6,1.25) {$b$};
+\node[l2] (c2) at (3.1,1.25) {$c$}; \node[l3] (d2) at (3.5,1.25) {$d$};
+\node[op] (p2) at (2.4,0.8) {$+$}; \node[op] (q2) at (3.3,0.8) {$+$};
+\draw[->] (a2) -- (p2); \draw[->] (b2) -- (p2);
+\draw[->] (c2) -- (q2); \draw[->] (d2) -- (q2);
+\node[op] (r2) at (2.85,0.4) {$+$};
+\draw[->] (p2) -- (r2); \draw[->] (q2) -- (r2);
+\node[font=\scriptsize] at (2.85,0.0) {$(a{+}b){+}(c{+}d)$};
+\node[text=red!70!black] at (1.8,-0.42) {The grouping changes.};
+% ---------- divider ----------
+\draw[gray!60] (3.95,2.2) -- (3.95,-0.6);
+% ---------- right panel: lanes own separate sums ----------
+\node[anchor=west, font=\footnotesize\bfseries] at (4.05,2.05) {Lanes own separate sums};
+\foreach \r in {1,2,3,4} {
+  \node at (4.3,1.98-0.42*\r) {$y_{\r}$};
+  \foreach \k/\t in {1/a,2/b,3/c,4/d} {
+    \node[leaf, fill=gray!12] (g\r\k) at (4.4+0.46*\k,1.98-0.42*\r) {$\t$};
+  }
+  \foreach \k [evaluate=\k as \kn using int(\k+1)] in {1,2,3} {
+    \draw[->] (g\r\k) -- (g\r\kn);
+  }
+}
+% 2 lanes: rows 1-2, then rows 3-4; 4 lanes: rows 1-4 at once
+\draw[decorate, decoration={brace, amplitude=2.5pt}, thick, blue!60!black]
+  (6.55,1.75) -- (6.55,1.0) node[midway, right=2pt, align=left, font=\scriptsize] {2 lanes,\\pass 1};
+\draw[decorate, decoration={brace, amplitude=2.5pt}, thick, blue!60!black]
+  (6.55,0.91) -- (6.55,0.16) node[midway, right=2pt, align=left, font=\scriptsize] {2 lanes,\\pass 2};
+\draw[decorate, decoration={brace, amplitude=2.5pt}, thick, green!40!black]
+  (7.55,1.75) -- (7.55,0.16) node[midway, right=2pt, align=left, font=\scriptsize] {4 lanes,\\one pass};
+\node[anchor=west, text=green!35!black] at (4.05,-0.2) {Each output $y_i$: $a,b,c,d$ in order.};
+\end{tikzpicture}
+\caption{Two ways of using vector lanes. Left: when lanes share one sum, the lane count decides which terms are added first. Right: when each lane owns an output $y_i$, wider vectors compute more outputs at once and each output's arithmetic stays the same.}
+\label{fig:lanes}
+\end{figure}

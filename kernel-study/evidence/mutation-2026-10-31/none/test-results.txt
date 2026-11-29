@@ -1,0 +1,51 @@
+ 1/51 Test #1: test-tokenizer-0-bert-bge ......... Passed 0.45 sec
+ 2/51 Test #2: test-tokenizer-0-command-r ........ Passed 5.23 sec
+ 3/51 Test #3: test-tokenizer-0-deepseek-coder ... Passed 0.79 sec
+ 4/51 Test #4: test-tokenizer-0-deepseek-llm ..... Passed 1.88 sec
+ 5/51 Test #5: test-tokenizer-0-falcon ........... Passed 1.22 sec
+ 6/51 Test #6: test-tokenizer-0-gemma-4 .......... Passed 7.33 sec
+ 7/51 Test #7: test-tokenizer-0-gpt-2 ............ Passed 0.86 sec
+ 8/51 Test #8: test-tokenizer-0-llama-bpe ........ Passed 2.95 sec
+ 9/51 Test #9: test-tokenizer-0-llama-spm ........ Passed 0.48 sec
+10/51 Test #10: test-tokenizer-0-mpt .............. Passed 0.91 sec
+11/51 Test #11: test-tokenizer-0-phi-3 ............ Passed 0.48 sec
+12/51 Test #12: test-tokenizer-0-qwen2 ............ Passed 2.52 sec
+13/51 Test #13: test-tokenizer-0-qwen35 ........... Passed 2.51 sec
+14/51 Test #14: test-tokenizer-0-refact ........... Passed 0.89 sec
+15/51 Test #15: test-tokenizer-0-starcoder ........ Passed 0.88 sec
+16/51 Test #16: test-tokenizers-ggml-vocabs .......***Failed 1.42 sec
+17/51 Test #17: test-unicode ...................... Passed 0.03 sec
+18/51 Test #18: test-sampling ..................... Passed 4.02 sec
+19/51 Test #19: test-reasoning-budget ............. Passed 0.03 sec
+20/51 Test #20: test-grammar-parser ............... Passed 0.03 sec
+21/51 Test #21: test-grammar-integration .......... Passed 0.16 sec
+22/51 Test #22: test-llama-grammar ................ Passed 0.03 sec
+23/51 Test #23: test-batch-alloc .................. Passed 0.05 sec
+24/51 Test #24: test-chat ......................... Passed 35.50 sec
+25/51 Test #25: test-json-schema-to-grammar ....... Passed 0.20 sec
+26/51 Test #26: test-tokenizer-1-llama-spm ........ Passed 2.25 sec
+27/51 Test #27: test-generate-models .............. Passed 34.65 sec
+28/51 Test #28: test-recurrent-state-rollback ..... Passed 186.99 sec
+29/51 Test #29: test-save-load-state .............. Passed 505.02 sec
+30/51 Test #30: test-chat-peg-parser .............. Passed 0.40 sec
+31/51 Test #31: test-jinja ........................ Passed 0.99 sec
+32/51 Test #33: test-json-schema .................. Passed 0.06 sec
+33/51 Test #34: test-chat-auto-parser ............. Passed 5.86 sec
+34/51 Test #35: test-chat-template ................ Passed 1.03 sec
+35/51 Test #36: test-log .......................... Passed 0.43 sec
+36/51 Test #37: test-peg-parser ................... Passed 0.31 sec
+37/51 Test #38: test-download-model ............... Passed 11.65 sec
+38/51 Test #39: test-thread-safety ................ Passed 31.65 sec
+39/51 Test #40: test-arg-parser ................... Passed 1.19 sec
+40/51 Test #41: test-model-resolution ............. Passed 0.89 sec
+41/51 Test #42: test-opt .......................... Passed 0.30 sec
+42/51 Test #43: test-tiled-mulmat ................. Passed 31.65 sec
+43/51 Test #48: test-barrier ...................... Passed 13.15 sec
+44/51 Test #49: test-quantize-fns ................. Passed 21.73 sec
+45/51 Test #50: test-quantize-perf ................ Passed 1.62 sec
+46/51 Test #51: test-rope ......................... Passed 0.48 sec
+47/51 Test #52: test-col2im-1d .................... Passed 0.13 sec
+48/51 Test #53: test-mtmd-c-api ................... Passed 0.07 sec
+49/51 Test #54: test-mtmd-impl .................... Passed 0.12 sec
+50/51 Test #55: test-gguf ......................... Passed 0.56 sec
+51/51 Test #56: test-alloc ........................ Passed 0.03 sec

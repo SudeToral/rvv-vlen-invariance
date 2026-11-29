@@ -1,0 +1,71 @@
+driver kernel=q4vd vlen=128 rows=128 k=896 tokens=1 nth=1 macs=114688 checksum=5.84517
+kcount sym=vla_gemm_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_slices_m4 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_dot total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_m2 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_pair total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_sliceouter total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_base total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_base total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_vec_dot_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemm_q8_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemv_q8_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q4_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q4_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices_m2 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices_m4 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m2 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m4 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_vec_dot_q4_0_q8_0 total=94976 scalar=44544 vsetvl=10880 vmem=10752 vother=28800
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=2705 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=4058581b n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=477d n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=60f77643 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=0689 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=41f5581b n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=01078613 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=f650a157 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=a21230d7 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=4701 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=d0067753 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=5e0033d7 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=fb0740e3 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=ffe79787 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=8082 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=10d77753 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=402787d3 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=02068087 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=021c30d7 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=0789 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=024c3257 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=02078307 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=2617b257 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=02060287 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=42202657 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=ffe69787 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=00a8083b n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=08a75063 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=ee432157 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=cd087057 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=0c907057 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=01b8581b n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=c6238157 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=cd007057 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=00c5a027 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=f0000653 n=128
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=cc087057 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=02278793 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=06c9 n=3584
+kmix sym=ggml_vec_dot_q4_0_q8_0 op=402786d3 n=3584
+kcount sym=ggml_gemm_q4_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemv_q4_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_slices_m4_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q4_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q4_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m2_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m4_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0

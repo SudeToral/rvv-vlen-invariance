@@ -1,0 +1,1 @@
+49:  q4_0 dot product error:              FAILED (2.181691)

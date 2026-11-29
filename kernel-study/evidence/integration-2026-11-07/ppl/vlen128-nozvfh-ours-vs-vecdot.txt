@@ -1,0 +1,10 @@
+33
+MODE=1
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on
+0.13.415.768 I system_info: n_threads = 4 (n_threads_batch = 4) / 6 | CPU : RISCV_V = 1 | RVV_VLEN = 16 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+3.12.578.131 I Final estimate: PPL = 2.0766 +/- 0.34823
+MODE=0
+0.12.586.154 I system_info: n_threads = 4 (n_threads_batch = 4) / 6 | CPU : RISCV_V = 1 | RVV_VLEN = 16 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+12.57.851.538 I Final estimate: PPL = 2.1118 +/- 0.35939
+
+[exited with code 0]

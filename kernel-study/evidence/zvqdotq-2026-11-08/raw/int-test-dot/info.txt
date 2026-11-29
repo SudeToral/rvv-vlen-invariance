@@ -1,0 +1,1 @@
+qemu: ~/src/qemu-zvq (8.2.2 + zvqdotq/apply-qemu.py), cpu rv64,v=true,vlen=128,zfh=true,x-zvqdotq=true, GGML_VLA_Q8=dot

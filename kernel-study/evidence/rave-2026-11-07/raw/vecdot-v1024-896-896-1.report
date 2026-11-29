@@ -1,0 +1,88 @@
+------------------- REPORT -------------------
+└─ Region #0: GLOBAL_REGION [Nesting: 0] (Rank: 0, Thread: 0)
+    ├─ Counters:
+    │    ├─ Moved bytes: 29280773
+    │    │    ├─ Scalar: 27674117 (94.51%)
+    │    │    └─ Vector: 1606656 (5.49%)
+    │    ├─ FLOPs: 3708900
+    │    │    ├─ Scalar: 3708900 (100.00%)
+    │    │    └─ Vector: 0
+    │    └─ Instructions: 34688709
+    │         ├─ Scalar instr: 34486059 (99.42%)
+    │         ├─ Vsetvl instr: 76238 (0.22%)
+    │         └─ Vector instr: 126412 (0.36%)
+    │              ├─ SEW 8 vector instr: 75282 (59.55%) [avg VL: 32.00 elems]
+    │              │    ├─ Arith: 25097 (33.34%) [avg VL: 32.00 elems]
+    │              │    │    ├─ FP: 0
+    │              │    │    └─ INT: 25097 (100.00%)
+    │              │    ├─ Reduction: 0
+    │              │    ├─ Memory: 50176 (66.65%) [avg VL: 32.00 elems]
+    │              │    │    ├─ unit: 50176 (100.00%)
+    │              │    │    ├─ strided: 0
+    │              │    │    ├─ indexed: 0
+    │              │    │    └─ whole-register: 0
+    │              │    ├─ Mask: 8 (0.01%) [avg VL: 32.00 elems]
+    │              │    └─ Other: 1 (0.00%) [avg VL: 128.00 elems]
+    │              ├─ SEW 16 vector instr: 25096 (19.85%) [avg VL: 32.00 elems]
+    │              │    ├─ Arith: 8 (0.03%) [avg VL: 32.00 elems]
+    │              │    │    ├─ FP: 0
+    │              │    │    └─ INT: 8 (100.00%)
+    │              │    ├─ Reduction: 25088 (99.97%) [avg VL: 32.00 elems]
+    │              │    │    ├─ FP: 0
+    │              │    │    └─ INT: 25088 (100.00%)
+    │              │    ├─ Memory: 0
+    │              │    ├─ Mask: 0
+    │              │    └─ Other: 0
+    │              ├─ SEW 32 vector instr: 26034 (20.59%) [avg VL: 1.16 elems]
+    │              │    ├─ Arith: 32 (0.12%) [avg VL: 32.00 elems]
+    │              │    │    ├─ FP: 0
+    │              │    │    └─ INT: 32 (100.00%)
+    │              │    ├─ Reduction: 0
+    │              │    ├─ Memory: 8 (0.03%) [avg VL: 32.00 elems]
+    │              │    │    ├─ unit: 8 (100.00%)
+    │              │    │    ├─ strided: 0
+    │              │    │    ├─ indexed: 0
+    │              │    │    └─ whole-register: 0
+    │              │    ├─ Mask: 0
+    │              │    └─ Other: 25994 (99.85%) [avg VL: 1.12 elems]
+    │              └─ SEW 64 vector instr: 0
+    └─ Region #1: matmul [Nesting: 1] (Rank: 0, Thread: 0)
+         └─ Counters:
+              ├─ Moved bytes: 1726826
+              │    ├─ Scalar: 121194 (7.02%)
+              │    └─ Vector: 1605632 (92.98%)
+              ├─ FLOPs: 151424
+              │    ├─ Scalar: 151424 (100.00%)
+              │    └─ Vector: 0
+              └─ Instructions: 510501
+                   ├─ Scalar instr: 308005 (60.33%)
+                   ├─ Vsetvl instr: 76160 (14.92%)
+                   └─ Vector instr: 126336 (24.75%)
+                        ├─ SEW 8 vector instr: 75264 (59.57%) [avg VL: 32.00 elems]
+                        │    ├─ Arith: 25088 (33.33%) [avg VL: 32.00 elems]
+                        │    │    ├─ FP: 0
+                        │    │    └─ INT: 25088 (100.00%)
+                        │    ├─ Reduction: 0
+                        │    ├─ Memory: 50176 (66.67%) [avg VL: 32.00 elems]
+                        │    │    ├─ unit: 50176 (100.00%)
+                        │    │    ├─ strided: 0
+                        │    │    ├─ indexed: 0
+                        │    │    └─ whole-register: 0
+                        │    ├─ Mask: 0
+                        │    └─ Other: 0
+                        ├─ SEW 16 vector instr: 25088 (19.86%) [avg VL: 32.00 elems]
+                        │    ├─ Arith: 0
+                        │    ├─ Reduction: 25088 (100.00%) [avg VL: 32.00 elems]
+                        │    │    ├─ FP: 0
+                        │    │    └─ INT: 25088 (100.00%)
+                        │    ├─ Memory: 0
+                        │    ├─ Mask: 0
+                        │    └─ Other: 0
+                        ├─ SEW 32 vector instr: 25984 (20.57%) [avg VL: 1.10 elems]
+                        │    ├─ Arith: 0
+                        │    ├─ Reduction: 0
+                        │    ├─ Memory: 0
+                        │    ├─ Mask: 0
+                        │    └─ Other: 25984 (100.00%) [avg VL: 1.10 elems]
+                        └─ SEW 64 vector instr: 0
+------------------------------------------------

@@ -1,0 +1,18 @@
+== vlen128-zvfh0-mode1
+repacked tensors per layout:
+    169 q8_0_64x1
+tensor types in the model file:
+0.02.171.593 I llama_model_loader: - type  f32:  121 tensors
+0.02.171.604 I llama_model_loader: - type q8_0:  170 tensors
+0.05.808.968 I llama_model_loader: - type  f32:  121 tensors
+0.05.808.984 I llama_model_loader: - type q8_0:  170 tensors
+0.03.368.649 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 121 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.03.371.906 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.03.371.926 I load_tensors:   CPU_REPACK model buffer size =     0.00 MiB
+0.03.646.505 I common_memory_breakdown_print: |   - CPU_REPACK         |                  500 =   500 +       0 +       0                |
+0.07.031.650 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 121 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.07.575.334 I load_tensors:   CPU_Mapped model buffer size =   500.79 MiB
+0.07.575.382 I load_tensors:   CPU_REPACK model buffer size =   500.52 MiB
+0.12.811.357 I system_info: n_threads = 4 (n_threads_batch = 4) / 6 | CPU : RISCV_V = 1 | RVV_VLEN = 16 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+4.03.463.675 I common_memory_breakdown_print: |   - CPU_REPACK         |                  500 =   500 +       0 +       0                |
+4.03.450.551 I Final estimate: PPL = 2.0766 +/- 0.34823

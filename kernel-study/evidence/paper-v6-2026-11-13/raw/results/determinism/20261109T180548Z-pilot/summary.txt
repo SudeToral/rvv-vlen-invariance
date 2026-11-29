@@ -1,0 +1,13 @@
+vlen128-zvfh0-mode0-ub128-t4-h1: 985 s, logits sha256 7c388c6fb6cb0103
+vlen256-zvfh0-mode0-ub128-t4-h1: 987 s, logits sha256 7c388c6fb6cb0103
+vlen512-zvfh0-mode0-ub128-t4-h1: 990 s, logits sha256 7c388c6fb6cb0103
+vlen256-zvfh0-modeforce-ub128-t4-h1: 492 s, logits sha256 b57118f4ec84d960
+vlen128-zvfh0-modeforce-ub128-t4-h1: 499 s, logits sha256 b57118f4ec84d960
+vlen1024-zvfh0-modeforce-ub128-t4-h1: 335 s, logits sha256 b57118f4ec84d960
+vlen512-zvfh0-modeforce-ub128-t4-h1: 356 s, logits sha256 b57118f4ec84d960
+vlen1024-zvfh0-mode0-ub128-t4-h1: 1120 s, logits sha256 7c388c6fb6cb0103
+vlen128-zvfh0-mode0-ub128-t4-h0: 701 s, logits sha256 7c388c6fb6cb0103
+vlen128-zvfh0-modeforce-ub128-t1-h1: 742 s, logits sha256 b57118f4ec84d960
+vlen128-zvfh0-modeforce-ub1-t4-h0: 800 s, logits sha256 7c388c6fb6cb0103
+vlen128-zvfh0-modeforce-ub4-t4-h0: 366 s, logits sha256 b57118f4ec84d960
+vlen128-zvfh0-mode0-ub1-t4-h0: 702 s, logits sha256 7c388c6fb6cb0103

@@ -1,0 +1,50 @@
+--- /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/llama-upstream/ggml/src/ggml-cpu/arch/riscv/repack.cpp	2026-10-30 15:03:28.106204209 +0300
++++ /home/sudetoral.linux/src/mutant-repack/ggml/src/ggml-cpu/arch/riscv/repack.cpp	2026-10-31 22:03:42.228376843 +0300
+@@ -253,7 +253,7 @@
+             sumf = __riscv_vfmacc_vv_f32m2(sumf, __riscv_vfcvt_f_x_v_f32m2(sumi, 16), d_0, 16);
+         }
+ 
+-        __riscv_vse32_v_f32m2(s + x * 16, sumf, 16);
++        __riscv_vse32_v_f32m2(s + x * 16, __riscv_vfneg_v_f32m2(sumf, 16), 16);
+     }
+ }
+ 
+@@ -490,7 +490,7 @@
+             sumf = __riscv_vfmacc_vv_f32m2(sumf, __riscv_vfcvt_f_x_v_f32m2(sumi, 16), d_0, 16);
+         }
+ 
+-        __riscv_vse32_v_f32m2(s + x * 16, sumf, 16);
++        __riscv_vse32_v_f32m2(s + x * 16, __riscv_vfneg_v_f32m2(sumf, 16), 16);
+     }
+ }
+ 
+@@ -972,10 +972,10 @@
+                 sumf_3 = __riscv_vfmacc_vv_f32m2(sumf_3, __riscv_vfcvt_f_x_v_f32m2(sumi_3, 16), d_3, 16);
+             }
+ 
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 0) * bs + x * 16, sumf_0, 16);
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 1) * bs + x * 16, sumf_1, 16);
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 2) * bs + x * 16, sumf_2, 16);
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 3) * bs + x * 16, sumf_3, 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 0) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_0, 16), 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 1) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_1, 16), 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 2) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_2, 16), 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 3) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_3, 16), 16);
+         }
+     }
+ }
+@@ -1395,10 +1395,10 @@
+                 sumf_3 = __riscv_vfmacc_vv_f32m2(sumf_3, __riscv_vfcvt_f_x_v_f32m2(sumi_3, 16), d_3, 16);
+             }
+ 
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 0) * bs + x * 16, sumf_0, 16);
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 1) * bs + x * 16, sumf_1, 16);
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 2) * bs + x * 16, sumf_2, 16);
+-            __riscv_vse32_v_f32m2(s + (y * 4 + 3) * bs + x * 16, sumf_3, 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 0) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_0, 16), 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 1) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_1, 16), 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 2) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_2, 16), 16);
++            __riscv_vse32_v_f32m2(s + (y * 4 + 3) * bs + x * 16, __riscv_vfneg_v_f32m2(sumf_3, 16), 16);
+         }
+     }
+ }

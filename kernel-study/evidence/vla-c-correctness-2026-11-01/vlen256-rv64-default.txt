@@ -1,0 +1,11 @@
+qemu_cpu: rv64,v=true,vlen=256,zfh=true,x-zvfh=true
+VLEN=256 slice rows=16 baseline build=default (Zvfh) seed=0x19b4a73d
+fp16->fp32: all 65536 inputs, kernel vs reference vs ggml: identical
+supported(): model shapes accepted, rows % 64 != 0 rejected: ok
+quantizers (info): quantize_row_q8_0 vs quantize_mat_q8_0_4x1 on 50x4x896 values: 0 quant and 0 scale differences
+results vs independent reference (bit-identical required for both vla_q8 kernels):
+  vla_q8 (new)       cases=225   outputs=298688    not bit-identical=0        max rel diff=0
+  vla_q8 E4 base     cases=225   outputs=298688    not bit-identical=0        max rel diff=0
+  ggml 16x1 repack   cases=225   outputs=298688    not bit-identical=0        max rel diff=0
+  ggml vec_dot       cases=225   outputs=298688    not bit-identical=0        max rel diff=0
+PASS: 225 cases

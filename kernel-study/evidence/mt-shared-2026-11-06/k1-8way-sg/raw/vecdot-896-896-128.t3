@@ -1,0 +1,1 @@
+driver kernel=vecdot vlen=256 rows=896 k=896 tokens=128 nth=4 macs=25690112 checksum=1521.78

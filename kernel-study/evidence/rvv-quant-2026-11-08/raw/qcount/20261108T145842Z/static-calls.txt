@@ -1,0 +1,5 @@
+ggml_quantize_mat_q8_0_4x1 insns=201 calls: 
+ggml_quantize_mat_q8_0_4x4 insns=201 calls: 
+quantize_row_q8_0 insns=42 calls: 
+roundf insns=0 calls: 
+__roundf insns=20 calls: 

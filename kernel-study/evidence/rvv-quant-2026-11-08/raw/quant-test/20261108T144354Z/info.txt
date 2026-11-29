@@ -1,0 +1,1 @@
+build: /home/sudetoral.linux/build/vla-int-nozvfh libggml-cpu.a sha256 ab660becf2dbf0109302e575cd9864eb53f58a5b414cdd3b0cb6b8a76e4ff7e4

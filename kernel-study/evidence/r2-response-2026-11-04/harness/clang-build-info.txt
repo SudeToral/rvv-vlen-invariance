@@ -1,0 +1,8 @@
+date_utc: 2026-11-04T11:50:47Z
+llama_build: rv64-clang (ef59115e388c3d04cd9a4990f52755ffb5a48fc9b8c650dd84e14d37ed04be79 libggml-cpu.a)
+source: 31385c9cebf9e5271a38e14c26e5df6dd93718b1
+compiler: Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+kernel_flags: -O2 -g -march=rv64gcv -mabi=lp64d
+harness_flags: -O2 -g -march=rv64gcv_zfh -mabi=lp64d -DBASE_ZVFH
+harness_sha256: 448c7901c0cf6abca4f2d33b0109f7ec92d0678847c25975e5d1ceb888a5bc4d
+vla_q8_o_sha256: 1054c54d8463484aff5ea594f131d2317652d752d7d2198b574a593477769647

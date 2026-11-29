@@ -1,0 +1,4 @@
+driver kernel=vecdott vlen=128 rows=896 k=896 tokens=512 nth=1 macs=411041792 checksum=-5069.06
+csim kernel accesses=849149952 load_bytes=875298816 store_bytes=3670016
+csim cache=k1 l1_miss_lines=761322 l2_miss_lines=128000 mem_wb_lines=26483 mem_wbk_lines=28675 flushk_lines=0
+csim cache=k1w l1_miss_lines=481938 l2_miss_lines=66140 mem_wb_lines=26446 mem_wbk_lines=28674 flushk_lines=0

@@ -1,0 +1,68 @@
+% Trial Fig. 3: (a) portable 64-row weight tile (Section III-C),
+%                (b) two-block Q4_0 row-dot schedule (Section IV-F).
+% Needs \usepackage{tikz} in the preamble.
+% Sources checked: ARCHITECTURE.md "vla_q8 kernel"; co-author patch
+% q4-select-once.patch (both vwredsum before either vmv.x.s, folds a then b).
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  cell/.style={draw, minimum height=3.4mm, inner sep=0pt, anchor=west},
+  stp/.style={draw, rounded corners=1pt, minimum height=4mm, inner sep=1.5pt, anchor=west},
+  sint/.style={stp, fill=blue!15},
+  rsm/.style={stp, fill=blue!32},
+  mvs/.style={stp, fill=gray!20},
+  fld/.style={stp, fill=orange!35},
+  >=latex]
+% ===================== (a) tile layout =====================
+\node[anchor=west, font=\footnotesize\bfseries] at (0,3.05) {(a) One 32-weight block of a 64-row tile};
+\node[anchor=east] at (1.15,2.55) {scales};
+\node[cell, minimum width=6.4cm, fill=orange!25] at (1.25,2.55) {64 FP16 scales, rows 0--63};
+\node[anchor=east] at (1.15,2.1) {pos.\ 0};
+\node[cell, minimum width=6.4cm] (v0) at (1.25,2.1) {};
+\node[anchor=east] at (1.15,1.7) {pos.\ 1};
+\node[cell, minimum width=6.4cm] (v1) at (1.25,1.7) {};
+\node[font=\scriptsize] at (0.8,1.4) {$\vdots$};
+\node[anchor=east] at (1.15,0.95) {pos.\ 31};
+\node[cell, minimum width=6.4cm] (v31) at (1.25,0.95) {};
+% row ticks on position lines
+\foreach \y in {2.1,1.7,0.95} {
+  \foreach \i in {1,...,7} { \draw[gray!50] (1.25+0.8*\i,\y-0.17) -- (1.25+0.8*\i,\y+0.17); }
+}
+\node[font=\scriptsize] at (1.65,2.1) {r0--7};
+\node[font=\scriptsize] at (7.25,2.1) {r56--63};
+% highlighted vector load (VLEN 256 -> 32 rows)
+\fill[blue!25, opacity=0.6] (1.25,1.53) rectangle (4.45,1.87);
+\draw[blue!60!black, thick] (1.25,1.53) rectangle (4.45,1.87);
+\node[font=\scriptsize] at (2.85,1.7) {rows 0--31};
+\node[font=\scriptsize, blue!50!black, anchor=west] at (2.3,1.33) {$\uparrow$ one vector load at VLEN 256 (VLEN/8 rows)};
+% ===================== (b) two-block schedule =====================
+\begin{scope}[yshift=0.5cm]
+\node[anchor=west, font=\footnotesize\bfseries] at (0,-0.15) {(b) Q4\_0 row dot, program order};
+\node[anchor=east] at (1.15,-0.65) {upstream};
+\node[sint]  (u1) at (1.25,-0.65) {int 0};
+\node[rsm]  (u2) at (u1.east) {sum 0};
+\node[mvs]   (u3) at (u2.east) {mv 0};
+\node[fld] (u4) at (u3.east) {fold 0};
+\node[sint]  (u5) at (u4.east) {int 1};
+\node[rsm]  (u6) at (u5.east) {sum 1};
+\node[mvs]   (u7) at (u6.east) {mv 1};
+\node[fld] (u8) at (u7.east) {fold 1};
+\node[anchor=east] at (1.15,-1.2) {two-block};
+\node[sint]  (t1) at (1.25,-1.2) {int 0};
+\node[rsm]  (t2) at (t1.east) {sum 0};
+\node[sint]  (t3) at (t2.east) {int 1};
+\node[rsm]  (t4) at (t3.east) {sum 1};
+\node[mvs]   (t5) at (t4.east) {mv 0};
+\node[mvs]   (t6) at (t5.east) {mv 1};
+\node[fld] (t7) at (t6.east) {fold 0};
+\node[fld] (t8) at (t7.east) {fold 1};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, blue!50!black]
+  (t3.south west) -- (t4.south east) node[midway, below=3pt, font=\scriptsize, align=center] {independent of\\block 0's result};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, orange!60!black]
+  (t7.south west) -- (t8.south east) node[midway, below=3pt, font=\scriptsize, align=center] {same FP\\order};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Weight tile layout, the same bytes at every VLEN. Each position line holds one value per row; Q4\_0 packs positions $j$ and $j{+}16$ into 16 lines. (b) Two-block schedule: \emph{int} unpack and multiply-add, \emph{sum} integer reduction, \emph{mv} move to scalar, \emph{fold} scale and add in FP32. Only exact integer work moves.}
+\label{fig:tile-sched}
+\end{figure}

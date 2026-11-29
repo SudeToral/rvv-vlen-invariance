@@ -1,0 +1,137 @@
+
+/home/sudetoral.linux/build/vla-int-nozvfh/quant-test:     file format elf64-littleriscv
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000064eae <ggml_quantize_mat_q8_0_4x4>:
+   64eae:	srai	a5,a2,0x3f
+   64eb2:	andi	a5,a5,31
+   64eb4:	add	a5,a5,a2
+   64eb6:	srai	a5,a5,0x5
+   64eb8:	sext.w	a4,a5
+   64ebc:	frrm	a3
+   64ec0:	blez	a4,65082 <ggml_quantize_mat_q8_0_4x4+0x1d4>
+   64ec4:	addiw	a5,a5,-1
+   64ec6:	slli	a4,a5,0x20
+   64eca:	csrr	t0,vlenb
+   64ece:	srli	a4,a4,0x20
+   64ed0:	slli	t1,t0,0x3
+   64ed4:	sub	sp,sp,t1
+   64ed8:	li	a5,32
+   64edc:	slli	t1,a4,0x4
+   64ee0:	add	t1,t1,a4
+   64ee2:	vsetvli	a5,a5,e8,m2,ta,ma
+   64ee6:	addi	a6,a1,144
+   64eea:	slli	t3,a2,0x3
+   64eee:	slli	t1,t1,0x3
+   64ef0:	vsetivli	zero,8,e32,m2,ta,ma
+   64ef4:	auipc	a4,0x3d
+   64ef8:	flw	fa3,-656(a4) # a1c64 <_IO_stdin_used+0x4>
+   64efc:	fmv.w.x	fa4,zero
+   64f00:	auipc	a4,0x3d
+   64f04:	flw	ft1,-664(a4) # a1c68 <_IO_stdin_used+0x8>
+   64f08:	vmv.s.x	v1,zero
+   64f0c:	add	t1,t1,a6
+   64f0e:	addi	a1,a1,8
+   64f10:	add	a0,a0,t3
+   64f12:	slli	a2,a2,0x2
+   64f14:	j	64f1a <ggml_quantize_mat_q8_0_4x4+0x6c>
+   64f16:	fsrm	a3
+   64f1a:	sub	a4,a0,t3
+   64f1e:	fmv.w.x	ft0,zero
+   64f22:	add	a7,a4,a2
+   64f26:	vsetvli	zero,a5,e32,m8,ta,ma
+   64f2a:	vle32.v	v16,(a4)
+   64f2e:	fmv.s	fa0,ft0
+   64f32:	fmv.s	fa1,ft0
+   64f36:	fmv.s	fa2,ft0
+   64f3a:	add	a6,a2,a0
+   64f3e:	vfabs.v	v8,v16
+   64f42:	vfredmax.vs	v8,v8,v1
+   64f46:	vfmv.f.s	fa5,v8
+   64f4a:	fdiv.s	fa5,fa5,fa3
+   64f4e:	fcvt.h.s	ft2,fa5
+   64f52:	feq.s	a4,fa5,fa4
+   64f56:	fsh	ft2,-8(a1)
+   64f5a:	bnez	a4,64f60 <ggml_quantize_mat_q8_0_4x4+0xb2>
+   64f5c:	fdiv.s	ft0,ft1,fa5
+   64f60:	vle32.v	v8,(a7)
+   64f64:	vfmul.vf	v16,v16,ft0
+   64f68:	fsrmi	zero,4
+   64f6c:	vfabs.v	v24,v8
+   64f70:	vfredmax.vs	v24,v24,v1
+   64f74:	vfmv.f.s	fa5,v24
+   64f78:	vsetvli	zero,zero,e16,m4,ta,ma
+   64f7c:	fdiv.s	fa5,fa5,fa3
+   64f80:	vfncvt.x.f.w	v16,v16
+   64f84:	vsetvli	zero,zero,e8,m2,ta,ma
+   64f88:	fsrm	a3
+   64f8c:	vncvt.x.x.w	v16,v16
+   64f90:	vmv2r.v	v24,v16
+   64f94:	fcvt.h.s	ft0,fa5
+   64f98:	feq.s	a4,fa5,fa4
+   64f9c:	fsh	ft0,-6(a1)
+   64fa0:	bnez	a4,64fa6 <ggml_quantize_mat_q8_0_4x4+0xf8>
+   64fa2:	fdiv.s	fa0,ft1,fa5
+   64fa6:	vsetvli	zero,zero,e32,m8,ta,ma
+   64faa:	vle32.v	v16,(a0)
+   64fae:	vfmul.vf	v8,v8,fa0
+   64fb2:	fsrmi	zero,4
+   64fb6:	addi	a0,a0,128
+   64fba:	vs8r.v	v16,(sp)
+   64fbe:	vfabs.v	v16,v16
+   64fc2:	vfredmax.vs	v16,v16,v1
+   64fc6:	vfmv.f.s	fa5,v16
+   64fca:	vsetvli	zero,zero,e16,m4,ta,ma
+   64fce:	fdiv.s	fa5,fa5,fa3
+   64fd2:	vfncvt.x.f.w	v8,v8
+   64fd6:	vsetvli	zero,zero,e8,m2,ta,ma
+   64fda:	fsrm	a3
+   64fde:	vncvt.x.x.w	v8,v8
+   64fe2:	fcvt.h.s	fa0,fa5
+   64fe6:	feq.s	a4,fa5,fa4
+   64fea:	fsh	fa0,-4(a1)
+   64fee:	bnez	a4,64ff4 <ggml_quantize_mat_q8_0_4x4+0x146>
+   64ff0:	fdiv.s	fa1,ft1,fa5
+   64ff4:	vsetvli	zero,zero,e32,m8,ta,ma
+   64ff8:	vle32.v	v16,(a6)
+   64ffc:	vmv2r.v	v26,v8
+   65000:	vfabs.v	v8,v16
+   65004:	vfredmax.vs	v8,v8,v1
+   65008:	vfmv.f.s	fa5,v8
+   6500c:	vl8re32.v	v8,(sp)
+   65010:	fdiv.s	fa5,fa5,fa3
+   65014:	vfmul.vf	v8,v8,fa1
+   65018:	fsrmi	zero,4
+   6501c:	vsetvli	zero,zero,e16,m4,ta,ma
+   65020:	fcvt.h.s	fa1,fa5
+   65024:	feq.s	a4,fa5,fa4
+   65028:	fsh	fa1,-2(a1)
+   6502c:	vfncvt.x.f.w	v8,v8
+   65030:	vsetvli	zero,zero,e8,m2,ta,ma
+   65034:	fsrm	a3
+   65038:	vncvt.x.x.w	v8,v8
+   6503c:	bnez	a4,65042 <ggml_quantize_mat_q8_0_4x4+0x194>
+   6503e:	fdiv.s	fa2,ft1,fa5
+   65042:	vsetvli	zero,zero,e32,m8,ta,ma
+   65046:	vfmul.vf	v16,v16,fa2
+   6504a:	fsrmi	zero,4
+   6504e:	vsetvli	zero,zero,e16,m4,ta,ma
+   65052:	vmv2r.v	v28,v8
+   65056:	vfncvt.x.f.w	v16,v16
+   6505a:	vsetvli	zero,zero,e8,m2,ta,ma
+   6505e:	vncvt.x.x.w	v30,v16
+   65062:	vsetivli	zero,8,e32,m2,ta,ma
+   65066:	vsseg4e32.v	v24,(a1)
+   6506a:	addi	a1,a1,136
+   6506e:	bne	a1,t1,64f16 <ggml_quantize_mat_q8_0_4x4+0x68>
+   65072:	fsrm	a3
+   65076:	csrr	t0,vlenb
+   6507a:	slli	t1,t0,0x3
+   6507e:	add	sp,sp,t1
+   65080:	ret
+   65082:	fsrm	a3
+   65086:	ret

@@ -1,0 +1,11 @@
+prompt,upstream_first_div_step,up128_text,up128_logits,up256_text,up256_logits,up512_text,up512_logits,up1024_text,up1024_logits,ct128_text,ct128_logits,ct1024_text,ct1024_logits
+android,6,A,37ad8885,B,29c549f3,C,71c44ff7,D,31117fa5,E,a6a7dd81,E,a6a7dd81
+autoparser,2,A,3bde01ab,B,2b6d5ee7,A,d4b780ce,C,546af58b,C,73c2e8f9,C,73c2e8f9
+build-s390x,1,A,a1f5e68a,A,fcddbf61,B,a7457a80,C,69702a26,D,edfb6f81,D,edfb6f81
+docker,,A,f41c4d59,A,e490bb2d,A,c029e079,A,219e7bf6,A,46fc8d3f,A,46fc8d3f
+function-calling,,A,ca91c1fc,A,3b06b1ec,A,2b9901d8,A,ea55ea5a,B,1754083b,B,1754083b
+multi-gpu,8,A,523c3cc8,B,2ea021ba,C,2b937002,A,860e38e7,D,631ba815,D,631ba815
+multimodal,0,A,04d4ad3a,B,52c63ebc,C,14fb5a6d,D,531d2880,E,2bd571e0,E,2bd571e0
+ops,50,A,a844ff35,B,eb027983,B,3abd7e5d,B,a954e4a5,B,72f1a2a3,B,72f1a2a3
+preset,0,A,7e6d82f6,B,726fc563,C,409b12a7,A,d59530e4,A,ef7ad377,A,ef7ad377
+speculative,15,A,b65ca46f,A,9c2a4e12,B,b3942830,A,399f651b,A,d763be37,A,d763be37

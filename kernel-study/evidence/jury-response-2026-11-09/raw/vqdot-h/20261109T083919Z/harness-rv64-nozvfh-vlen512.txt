@@ -1,0 +1,29 @@
+vector version is not specified, use the default value v1.0
+VLEN=512 slice rows=32 baseline build=nozvfh seed=0x19b4a73d
+fp16->fp32: all 65536 inputs, kernel vs reference vs ggml: identical
+fp16->fp32 in registers (FP16-scale kernels): all 65536 inputs, bitwise vs scalar: 0 differ (0 of them inf/NaN)
+supported(): model shapes accepted, rows % 64 != 0 rejected: ok
+quantizers (info): no 4x1 quantizer in this build (no repack path)
+results vs independent reference (bit-identical required for all vla_q8 kernels):
+  vla_q8 (new)       cases=228   outputs=328384    not bit-identical=0        max rel diff=0
+  vla_q8 blocked     cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  vla_q8 gemv m2     cases=228   outputs=328384    not bit-identical=0        max rel diff=0
+  vla_q8 sliceouter  cases=228   outputs=328384    not bit-identical=0        max rel diff=0
+  vla_q8 E4 base     cases=228   outputs=328384    not bit-identical=0        max rel diff=0
+  vla_q8 gemv pair   cases=552   outputs=134208    not bit-identical=0        max rel diff=0
+  (info) pair gemv on raw activations incl. -128 (precondition violated): 6272 of 44736 outputs differ
+  ggml 16x1 repack   skipped (not built or not selected by llama.cpp here)
+  ggml vec_dot       cases=228   outputs=328384    not bit-identical=0        max rel diff=0
+  vla Q4_0 blocked   cases=5472  outputs=7881216   not bit-identical=0        max rel diff=0
+  ggml vec_dot q4_0  cases=228   outputs=328384    not bit-identical=0        max rel diff=0
+  Q4_0 high-sum      cases=240   outputs=491520    not bit-identical=0        max rel diff=0
+  vec_dot q4 hi-sum  cases=10    outputs=20480     not bit-identical=0        max rel diff=0
+  (info) Q8_0 FP orders: reference (fma(sum, d_w*d_a)) vs unfused acc+sum*d differ in 92701, vs fma(sum*d_w, d_a) in 62270 of 328384 outputs (all Q8_0 cases)
+  blocked, FP16 sc.  cases=4104  outputs=5910912   not bit-identical=0        max rel diff=0
+  Q4_0, FP16 sc.     cases=5472  outputs=7881216   not bit-identical=0        max rel diff=0
+  Q4_0 hi-sum FP16   cases=240   outputs=491520    not bit-identical=0        max rel diff=0
+  (info) Q4_0 FP orders vec_dot vs 16x1, references differ: random data 0 of 10240, high-sum data 2210 of 10240 outputs
+  (info) upstream 16x1 q4_0 skipped (not built or not selected by llama.cpp here)
+  vla_q8 Zvqdotq     cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+  vla_q8 Zvqdotq h   cases=1368  outputs=1970304   not bit-identical=0        max rel diff=0
+PASS: 238 cases

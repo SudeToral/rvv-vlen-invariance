@@ -1,0 +1,5 @@
+model: /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf
+model sha256: 7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed
+input sha256: 3612a0fc10d2392a661c2dd700bde2eac1269c99e705f29cfff87818f7c641ac
+fork: 31385c9cebf9e5271a38e14c26e5df6dd93718b1, dirty files: 5
+qemu: /home/sudetoral.linux/src/qemu-plugins/qemu-8.2.2+ds/build/qemu-riscv64

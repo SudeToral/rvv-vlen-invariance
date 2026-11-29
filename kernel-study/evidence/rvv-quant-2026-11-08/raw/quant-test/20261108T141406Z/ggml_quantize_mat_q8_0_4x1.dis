@@ -1,0 +1,136 @@
+
+/home/sudetoral.linux/build/vla-int-nozvfh/quant-test:     file format elf64-littleriscv
+
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000064a66 <ggml_quantize_mat_q8_0_4x1>:
+   64a66:	srai	a5,a2,0x3f
+   64a6a:	andi	a5,a5,31
+   64a6c:	add	a5,a5,a2
+   64a6e:	srai	a5,a5,0x5
+   64a70:	sext.w	a4,a5
+   64a74:	frrm	a3
+   64a78:	blez	a4,64c36 <ggml_quantize_mat_q8_0_4x1+0x1d0>
+   64a7c:	addiw	a5,a5,-1
+   64a7e:	slli	a4,a5,0x20
+   64a82:	csrr	t0,vlenb
+   64a86:	srli	a4,a4,0x20
+   64a88:	slli	t1,t0,0x3
+   64a8c:	sub	sp,sp,t1
+   64a90:	li	a5,32
+   64a94:	slli	t1,a4,0x4
+   64a98:	add	t1,t1,a4
+   64a9a:	vsetvli	a5,a5,e8,m2,ta,ma
+   64a9e:	addi	a6,a1,144
+   64aa2:	slli	t3,a2,0x3
+   64aa6:	slli	t1,t1,0x3
+   64aa8:	vsetivli	zero,1,e32,m1,ta,ma
+   64aac:	auipc	a4,0x3d
+   64ab0:	flw	fa3,-172(a4) # a1a00 <_IO_stdin_used+0x20>
+   64ab4:	fmv.w.x	fa4,zero
+   64ab8:	auipc	a4,0x3d
+   64abc:	flw	ft1,-196(a4) # a19f4 <_IO_stdin_used+0x14>
+   64ac0:	vmv.s.x	v1,zero
+   64ac4:	add	t1,t1,a6
+   64ac6:	addi	a1,a1,8
+   64ac8:	add	a0,a0,t3
+   64aca:	slli	a2,a2,0x2
+   64acc:	j	64ad2 <ggml_quantize_mat_q8_0_4x1+0x6c>
+   64ace:	fsrm	a3
+   64ad2:	sub	a4,a0,t3
+   64ad6:	fmv.w.x	ft0,zero
+   64ada:	add	a7,a4,a2
+   64ade:	vsetvli	zero,a5,e32,m8,ta,ma
+   64ae2:	vle32.v	v16,(a4)
+   64ae6:	fmv.s	fa0,ft0
+   64aea:	fmv.s	fa1,ft0
+   64aee:	fmv.s	fa2,ft0
+   64af2:	add	a6,a2,a0
+   64af6:	vfabs.v	v8,v16
+   64afa:	vfredmax.vs	v8,v8,v1
+   64afe:	vfmv.f.s	fa5,v8
+   64b02:	fdiv.s	fa5,fa5,fa3
+   64b06:	fcvt.h.s	ft2,fa5
+   64b0a:	feq.s	a4,fa5,fa4
+   64b0e:	fsh	ft2,-8(a1)
+   64b12:	bnez	a4,64b18 <ggml_quantize_mat_q8_0_4x1+0xb2>
+   64b14:	fdiv.s	ft0,ft1,fa5
+   64b18:	vle32.v	v8,(a7)
+   64b1c:	vfmul.vf	v16,v16,ft0
+   64b20:	fsrmi	zero,4
+   64b24:	vfabs.v	v24,v8
+   64b28:	vfredmax.vs	v24,v24,v1
+   64b2c:	vfmv.f.s	fa5,v24
+   64b30:	vsetvli	zero,zero,e16,m4,ta,ma
+   64b34:	fdiv.s	fa5,fa5,fa3
+   64b38:	vfncvt.x.f.w	v16,v16
+   64b3c:	vsetvli	zero,zero,e8,m2,ta,ma
+   64b40:	fsrm	a3
+   64b44:	vncvt.x.x.w	v16,v16
+   64b48:	vmv2r.v	v24,v16
+   64b4c:	fcvt.h.s	ft0,fa5
+   64b50:	feq.s	a4,fa5,fa4
+   64b54:	fsh	ft0,-6(a1)
+   64b58:	bnez	a4,64b5e <ggml_quantize_mat_q8_0_4x1+0xf8>
+   64b5a:	fdiv.s	fa0,ft1,fa5
+   64b5e:	vsetvli	zero,zero,e32,m8,ta,ma
+   64b62:	vle32.v	v16,(a0)
+   64b66:	vfmul.vf	v8,v8,fa0
+   64b6a:	fsrmi	zero,4
+   64b6e:	addi	a0,a0,128
+   64b72:	vs8r.v	v16,(sp)
+   64b76:	vfabs.v	v16,v16
+   64b7a:	vfredmax.vs	v16,v16,v1
+   64b7e:	vfmv.f.s	fa5,v16
+   64b82:	vsetvli	zero,zero,e16,m4,ta,ma
+   64b86:	fdiv.s	fa5,fa5,fa3
+   64b8a:	vfncvt.x.f.w	v8,v8
+   64b8e:	vsetvli	zero,zero,e8,m2,ta,ma
+   64b92:	fsrm	a3
+   64b96:	vncvt.x.x.w	v8,v8
+   64b9a:	fcvt.h.s	fa0,fa5
+   64b9e:	feq.s	a4,fa5,fa4
+   64ba2:	fsh	fa0,-4(a1)
+   64ba6:	bnez	a4,64bac <ggml_quantize_mat_q8_0_4x1+0x146>
+   64ba8:	fdiv.s	fa1,ft1,fa5
+   64bac:	vsetvli	zero,zero,e32,m8,ta,ma
+   64bb0:	vle32.v	v16,(a6)
+   64bb4:	vmv2r.v	v26,v8
+   64bb8:	vfabs.v	v8,v16
+   64bbc:	vfredmax.vs	v8,v8,v1
+   64bc0:	vfmv.f.s	fa5,v8
+   64bc4:	vl8re32.v	v8,(sp)
+   64bc8:	fdiv.s	fa5,fa5,fa3
+   64bcc:	vfmul.vf	v8,v8,fa1
+   64bd0:	fsrmi	zero,4
+   64bd4:	vsetvli	zero,zero,e16,m4,ta,ma
+   64bd8:	fcvt.h.s	fa1,fa5
+   64bdc:	feq.s	a4,fa5,fa4
+   64be0:	fsh	fa1,-2(a1)
+   64be4:	vfncvt.x.f.w	v8,v8
+   64be8:	vsetvli	zero,zero,e8,m2,ta,ma
+   64bec:	fsrm	a3
+   64bf0:	vncvt.x.x.w	v8,v8
+   64bf4:	bnez	a4,64bfa <ggml_quantize_mat_q8_0_4x1+0x194>
+   64bf6:	fdiv.s	fa2,ft1,fa5
+   64bfa:	vsetvli	zero,zero,e32,m8,ta,ma
+   64bfe:	vfmul.vf	v16,v16,fa2
+   64c02:	fsrmi	zero,4
+   64c06:	vsetvli	zero,zero,e16,m4,ta,ma
+   64c0a:	vmv2r.v	v28,v8
+   64c0e:	vfncvt.x.f.w	v16,v16
+   64c12:	vsetvli	zero,zero,e8,m2,ta,ma
+   64c16:	vncvt.x.x.w	v30,v16
+   64c1a:	vsseg4e8.v	v24,(a1)
+   64c1e:	addi	a1,a1,136
+   64c22:	bne	a1,t1,64ace <ggml_quantize_mat_q8_0_4x1+0x68>
+   64c26:	fsrm	a3
+   64c2a:	csrr	t0,vlenb
+   64c2e:	slli	t1,t0,0x3
+   64c32:	add	sp,sp,t1
+   64c34:	ret
+   64c36:	fsrm	a3
+   64c3a:	ret

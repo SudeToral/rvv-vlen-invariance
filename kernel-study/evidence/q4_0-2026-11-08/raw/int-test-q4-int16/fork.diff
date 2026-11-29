@@ -1,0 +1,316 @@
+diff --git a/ggml/src/ggml-cpu/CMakeLists.txt b/ggml/src/ggml-cpu/CMakeLists.txt
+index 71f55b4..4f05722 100644
+--- a/ggml/src/ggml-cpu/CMakeLists.txt
++++ b/ggml/src/ggml-cpu/CMakeLists.txt
+@@ -482,6 +482,19 @@ function(ggml_add_cpu_backend_variant_impl tag_name)
+             ggml-cpu/arch/riscv/quants.c
+             ggml-cpu/arch/riscv/repack.cpp
+             )
++        # private integration (2026-11-07): VLEN-agnostic Q8_0 kernel from kernel-study/vla-kernel, built
++        # without Zfh/Zvfh (the kernel refuses them) and with a per-thread scratch buffer
++        set(GGML_VLA_Q8_DIR "" CACHE PATH "ggml: directory with vla_q8.c (empty = off)")
++        if (GGML_VLA_Q8_DIR)
++            set(VLA_Q8_SRC ${GGML_VLA_Q8_DIR}/vla_q8.c ${GGML_VLA_Q8_DIR}/vla_q8_ggml.c)
++            list(APPEND GGML_CPU_SOURCES ${VLA_Q8_SRC})
++            set_property(SOURCE ${VLA_Q8_SRC} TARGET_DIRECTORY ${GGML_CPU_NAME}
++                         APPEND PROPERTY COMPILE_OPTIONS -march=rv64gcv -mabi=lp64d)
++            set_property(SOURCE ${VLA_Q8_SRC} TARGET_DIRECTORY ${GGML_CPU_NAME}
++                         APPEND PROPERTY COMPILE_DEFINITIONS VLA_SCRATCH_TLS)
++            target_include_directories(${GGML_CPU_NAME} PRIVATE ${GGML_VLA_Q8_DIR})
++            target_compile_definitions(${GGML_CPU_NAME} PRIVATE GGML_VLA_Q8)
++        endif()
+         if (GGML_CPU_RISCV64_SPACEMIT)
+             include(ggml-cpu/cmake/FindSMTIME.cmake)
+             target_compile_definitions(${GGML_CPU_NAME} PRIVATE GGML_USE_CPU_RISCV64_SPACEMIT ${RISCV64_SPACEMIT_IME_SPEC})
+diff --git a/ggml/src/ggml-cpu/repack.cpp b/ggml/src/ggml-cpu/repack.cpp
+index d56db98..c210365 100644
+--- a/ggml/src/ggml-cpu/repack.cpp
++++ b/ggml/src/ggml-cpu/repack.cpp
+@@ -18,6 +18,10 @@
+ 
+ #include "repack.h"
+ 
++#if defined GGML_VLA_Q8
++#include "vla_q8_ggml.h"  // private integration of the VLEN-agnostic Q8_0 kernel (kernel-study/vla-kernel)
++#endif
++
+ #if defined(__GNUC__)
+ #pragma GCC diagnostic ignored "-Woverlength-strings"
+ #endif
+@@ -48,7 +52,7 @@ static inline int nearest_int(float fval) {
+ 
+ extern "C" {
+ 
+-#if defined __riscv_zvfh
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: 4x1 activation quantizer without Zvfh
+ void ggml_quantize_mat_q8_0_4x1_generic(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k) {
+     assert(QK8_0 == 32);
+     assert(k % QK8_0 == 0);
+@@ -339,7 +343,7 @@ template <> void ggml_quantize_mat_t<8, GGML_TYPE_Q8_K>(const float * GGML_RESTR
+     ggml_quantize_mat_q8_K_4x8(x, vy, n_per_row);
+ }
+ 
+-#if defined __riscv_zvfh
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: 4x1 activation quantizer without Zvfh
+ template <> void ggml_quantize_mat_t<1, GGML_TYPE_Q8_0>(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t nrow, int64_t n_per_row) {
+     assert(nrow == 4);
+     UNUSED(nrow);
+@@ -4315,6 +4319,48 @@ template <> int repack<block_q8_0, 8, 4>(struct ggml_tensor * t, const void * da
+     return repack_q8_0_to_q8_0_4_bl(t, 8, data, data_size);
+ }
+ 
++#if defined GGML_VLA_Q8
++// 64-row groups with FP32 scales (36 B per 32 values; the buffer type allocates the larger size)
++template <> int repack<block_q8_0, 1, 64>(struct ggml_tensor * t, const void * data, size_t data_size) {
++    GGML_ASSERT(t->type == GGML_TYPE_Q8_0);
++    const int64_t rows = t->ne[1], k = t->ne[0];
++    GGML_ASSERT(data_size == (size_t) (rows * (k / QK8_0)) * sizeof(block_q8_0));
++    if (ggml_n_dims(t) != 2 || !vla_q8_ggml_supported(rows, k)) {
++        return -1;
++    }
++    vla_q8_ggml_init();
++    vla_q8_ggml_repack(t->data, data, rows, k);
++    return 0;
++}
++
++// Q4_0 (2026-11-08): 64-row groups, FP32 scales (20 B per 32 values instead of 18), signed nibbles
++template <> int repack<block_q4_0, 1, 64>(struct ggml_tensor * t, const void * data, size_t data_size) {
++    GGML_ASSERT(t->type == GGML_TYPE_Q4_0);
++    const int64_t rows = t->ne[1], k = t->ne[0];
++    GGML_ASSERT(data_size == (size_t) (rows * (k / QK4_0)) * sizeof(block_q4_0));
++    if (ggml_n_dims(t) != 2 || !vla_q8_ggml_supported(rows, k)) {
++        return -1;
++    }
++    vla_q8_ggml_init();
++    vla_q4_ggml_repack(t->data, data, rows, k);
++    return 0;
++}
++
++// Zvqdotq variant (GGML_VLA_Q8=dot): same size, 4 consecutive values of a row per 32-bit lane
++template <> int repack<block_q8_0, 4, 64>(struct ggml_tensor * t, const void * data, size_t data_size) {
++    GGML_ASSERT(t->type == GGML_TYPE_Q8_0);
++    const int64_t rows = t->ne[1], k = t->ne[0];
++    GGML_ASSERT(data_size == (size_t) (rows * (k / QK8_0)) * sizeof(block_q8_0));
++    if (ggml_n_dims(t) != 2 || !vla_q8_ggml_supported(rows, k)) {
++        return -1;
++    }
++    vla_q8_ggml_init();
++    vla_q8_ggml_set_dot(1);
++    vla_q8_ggml_repack_dot(t->data, data, rows, k);
++    return 0;
++}
++#endif
++
+ #if defined __riscv_zvfh
+ template <> int repack<block_q4_0, 1, 16>(struct ggml_tensor * t, const void * data, size_t data_size) {
+     return repack_q4_0_to_q4_0_16_bl(t, 1, data, data_size);
+@@ -4547,6 +4593,58 @@ template <> void gemm<block_q2_K, 1, 16, GGML_TYPE_Q8_K>(int n, float * s, size_
+ }
+ #endif
+ 
++#if defined GGML_VLA_Q8
++template <> void gemv<block_q8_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemv_q8_0_q8_0_blocked(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemm<block_q8_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemm_q8_0_q8_0_blocked(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemv<block_q4_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemv_q4_0_q8_0_blocked(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemm<block_q4_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemm_q4_0_q8_0_blocked(n, s, bs, vx, vy, nr, nc);
++}
++
++// Zvqdotq: the blocked gemm runs its vqdot slices (vla_q8_ggml_set_dot at repack time; one mode per process)
++template <> void gemv<block_q8_0, 4, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemv_q8_0_q8_0_dot(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemm<block_q8_0, 4, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemm_q8_0_q8_0_blocked(n, s, bs, vx, vy, nr, nc);
++}
++#endif
++
++// byte offset of src0 row `row` in the repacked weights: the same as in the original tensor for every
++// layout that keeps the block size, not for the vla_q8 layout (FP32 scales)
++template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS>
++static size_t repack_row_offset(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(ne00);
++    return row * nb01;
++}
++
++#if defined GGML_VLA_Q8
++template <> size_t repack_row_offset<block_q8_0, 1, 64>(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(nb01);
++    return vla_q8_ggml_row_offset(row, ne00);
++}
++
++template <> size_t repack_row_offset<block_q8_0, 4, 64>(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(nb01);
++    return vla_q8_ggml_row_offset(row, ne00);
++}
++
++template <> size_t repack_row_offset<block_q4_0, 1, 64>(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(nb01);
++    return vla_q4_ggml_row_offset(row, ne00);
++}
++#endif
++
+ class tensor_traits_base : public ggml::cpu::tensor_traits {
+   public:
+     virtual int repack(struct ggml_tensor * t, const void * data, size_t data_size) = 0;
+@@ -4637,12 +4735,12 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS, ggml_type PAR
+         // If there are more than three rows in src1, use gemm; otherwise, use gemv.
+         if (nrows > 3) {
+             gemm<BLOC_TYPE, INTER_SIZE, NB_COLS, PARAM_TYPE>(ne00, (float *) (dst_ptr) + src0_start, nb1 / nb0,
+-                                                             src0_ptr + src0_start * nb01, src1_ptr,
++                                                             src0_ptr + repack_row_offset<BLOC_TYPE, INTER_SIZE, NB_COLS>(src0_start, nb01, ne00), src1_ptr,
+                                                              nrows - (nrows % 4), ncols);
+         }
+         for (int iter = nrows - (nrows % 4); iter < nrows; iter++) {
+             gemv<BLOC_TYPE, INTER_SIZE, NB_COLS, PARAM_TYPE>(ne00, (float *) (dst_ptr + (iter * nb1)) + src0_start,
+-                                                             ne01, src0_ptr + src0_start * nb01,
++                                                             ne01, src0_ptr + repack_row_offset<BLOC_TYPE, INTER_SIZE, NB_COLS>(src0_start, nb01, ne00),
+                                                              src1_ptr + (src1_col_stride * iter), 1 /* nrows */, ncols);
+         }
+     }
+@@ -4922,6 +5020,39 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS, ggml_type PAR
+ 
+ }  // namespace ggml::cpu::repack
+ 
++#if defined GGML_VLA_Q8
++// env GGML_VLA_Q8: unset or 1 = our kernel where upstream has no tiled Q8_0 kernel, force = also instead of
++// the 16x1 kernel (VLEN 256 + Zvfh), dot = the Zvqdotq variant everywhere (needs a CPU with the draft
++// extension), 0 = off (vec_dot, as upstream)
++static int vla_q8_mode() {
++    static const int mode = [] {
++        const char * e = getenv("GGML_VLA_Q8");
++        return !e ? 1 : strcmp(e, "0") == 0 ? 0 : strcmp(e, "force") == 0 ? 2 : strcmp(e, "dot") == 0 ? 3 : 1;
++    }();
++    return mode;
++}
++
++// Q4_0 (2026-11-08): same modes; "dot" has no Q4_0 variant and keeps the plain one
++static const ggml::cpu::tensor_traits * vla_q4_traits(const struct ggml_tensor * cur, int min_mode) {
++    static const ggml::cpu::repack::tensor_traits<block_q4_0, 1, 64, GGML_TYPE_Q8_0> q4_0_64x1_q8_0;
++    if (vla_q8_mode() >= min_mode && ggml_cpu_has_riscv_v() && ggml_n_dims(cur) == 2 &&
++        vla_q8_ggml_supported(cur->ne[1], cur->ne[0])) {
++        return &q4_0_64x1_q8_0;
++    }
++    return nullptr;
++}
++
++static const ggml::cpu::tensor_traits * vla_q8_traits(const struct ggml_tensor * cur, int min_mode) {
++    static const ggml::cpu::repack::tensor_traits<block_q8_0, 1, 64, GGML_TYPE_Q8_0> q8_0_64x1_q8_0;
++    static const ggml::cpu::repack::tensor_traits<block_q8_0, 4, 64, GGML_TYPE_Q8_0> q8_0_64x4_q8_0;
++    if (vla_q8_mode() >= min_mode && ggml_cpu_has_riscv_v() && ggml_n_dims(cur) == 2 &&
++        vla_q8_ggml_supported(cur->ne[1], cur->ne[0])) {
++        return vla_q8_mode() == 3 ? (const ggml::cpu::tensor_traits *) &q8_0_64x4_q8_0 : &q8_0_64x1_q8_0;
++    }
++    return nullptr;
++}
++#endif
++
+ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(const struct ggml_tensor * cur) {
+     // instance for Q1_0
+     static const ggml::cpu::repack::tensor_traits<block_q1_0, 4, 4, GGML_TYPE_Q8_0> q1_0_4x4_q8_0;
+@@ -4993,6 +5124,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+             }
+         }
+         if (ggml_cpu_has_riscv_v()) {
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q4_traits(cur, 2)) {
++                return t;
++            }
++#endif
+             #if defined __riscv_zvfh
+             switch (__riscv_vlenb() * 8) {
+                 case 128:  { break; } // TODO
+@@ -5002,6 +5138,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+                 default:   { return nullptr; }
+             }
+             #endif
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q4_traits(cur, 1)) {
++                return t;
++            }
++#endif
+         }
+     } else if (cur->type == GGML_TYPE_Q4_K) {
+         if (ggml_cpu_has_avx2()) {
+@@ -5114,6 +5255,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+             }
+         }
+         if (ggml_cpu_has_riscv_v()) {
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q8_traits(cur, 2)) {
++                return t;
++            }
++#endif
+             #if defined __riscv_zvfh
+             switch (__riscv_vlenb() * 8) {
+                 case 128:  { break; } // TODO
+@@ -5123,6 +5269,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+                 default:   { return nullptr; }
+             }
+             #endif
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q8_traits(cur, 1)) {
++                return t;
++            }
++#endif
+         }
+     } else if (cur->type == GGML_TYPE_Q1_0) {
+         if (ggml_cpu_has_neon() && ggml_cpu_has_matmul_int8()) {
+@@ -5180,6 +5331,22 @@ static ggml_backend_buffer_t ggml_backend_cpu_repack_buffer_type_alloc_buffer(gg
+     return buffer;
+ }
+ 
++#if defined GGML_VLA_Q8
++// the vla_q8 layout stores FP32 scales: 36 instead of 34 bytes per 32 weights
++static size_t ggml_backend_cpu_repack_buffer_type_get_alloc_size(ggml_backend_buffer_type_t buft, const struct ggml_tensor * tensor) {
++    const auto * t = ggml_repack_get_optimal_repack_type(tensor);
++    if (tensor->type == GGML_TYPE_Q8_0 && t && t == vla_q8_traits(tensor, 0)) {
++        return vla_q8_ggml_repacked_size(tensor->ne[1], tensor->ne[0]);
++    }
++    if (tensor->type == GGML_TYPE_Q4_0 && t && t == vla_q4_traits(tensor, 0)) {
++        return vla_q4_ggml_repacked_size(tensor->ne[1], tensor->ne[0]);
++    }
++    return ggml_nbytes(tensor);
++
++    GGML_UNUSED(buft);
++}
++#endif
++
+ static size_t ggml_backend_cpu_repack_buffer_type_get_alignment(ggml_backend_buffer_type_t buft) {
+     return TENSOR_ALIGNMENT;
+ 
+@@ -5242,7 +5409,11 @@ ggml_backend_buffer_type_t ggml_backend_cpu_repack_buffer_type(void) {
+                            /* .alloc_buffer     = */ ggml_backend_cpu_repack_buffer_type_alloc_buffer,
+                            /* .get_alignment    = */ ggml_backend_cpu_repack_buffer_type_get_alignment,
+                            /* .get_max_size     = */ nullptr,  // defaults to SIZE_MAX
++#if defined GGML_VLA_Q8
++                           /* .get_alloc_size   = */ ggml_backend_cpu_repack_buffer_type_get_alloc_size,
++#else
+                            /* .get_alloc_size   = */ nullptr,  // defaults to ggml_nbytes
++#endif
+                            /* .is_host          = */ nullptr,
+                            },
+         /* .device  = */ ggml_backend_reg_dev_get(ggml_backend_cpu_reg(), 0),
+diff --git a/ggml/src/ggml-cpu/repack.h b/ggml/src/ggml-cpu/repack.h
+index fc6715c..bf74ae0 100644
+--- a/ggml/src/ggml-cpu/repack.h
++++ b/ggml/src/ggml-cpu/repack.h
+@@ -182,7 +182,7 @@ void ggml_gemm_mxfp4_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const v
+ void ggml_gemm_mxfp4_8x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);
+ void ggml_gemm_q8_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);
+ void ggml_gemm_q8_0_4x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);
+-#if defined __riscv_zvfh
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: the 4x1 activation quantizer
+ void ggml_quantize_mat_q8_0_4x1(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k);
+ void ggml_quantize_mat_q8_K_4x1(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k);
+ void ggml_gemv_q4_0_16x1_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);

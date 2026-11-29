@@ -1,0 +1,826 @@
+diff --git a/ggml/src/ggml-cpu/CMakeLists.txt b/ggml/src/ggml-cpu/CMakeLists.txt
+index 71f55b490..4f0572246 100644
+--- a/ggml/src/ggml-cpu/CMakeLists.txt
++++ b/ggml/src/ggml-cpu/CMakeLists.txt
+@@ -482,6 +482,19 @@ function(ggml_add_cpu_backend_variant_impl tag_name)
+             ggml-cpu/arch/riscv/quants.c
+             ggml-cpu/arch/riscv/repack.cpp
+             )
++        # private integration (2026-11-07): VLEN-agnostic Q8_0 kernel from kernel-study/vla-kernel, built
++        # without Zfh/Zvfh (the kernel refuses them) and with a per-thread scratch buffer
++        set(GGML_VLA_Q8_DIR "" CACHE PATH "ggml: directory with vla_q8.c (empty = off)")
++        if (GGML_VLA_Q8_DIR)
++            set(VLA_Q8_SRC ${GGML_VLA_Q8_DIR}/vla_q8.c ${GGML_VLA_Q8_DIR}/vla_q8_ggml.c)
++            list(APPEND GGML_CPU_SOURCES ${VLA_Q8_SRC})
++            set_property(SOURCE ${VLA_Q8_SRC} TARGET_DIRECTORY ${GGML_CPU_NAME}
++                         APPEND PROPERTY COMPILE_OPTIONS -march=rv64gcv -mabi=lp64d)
++            set_property(SOURCE ${VLA_Q8_SRC} TARGET_DIRECTORY ${GGML_CPU_NAME}
++                         APPEND PROPERTY COMPILE_DEFINITIONS VLA_SCRATCH_TLS)
++            target_include_directories(${GGML_CPU_NAME} PRIVATE ${GGML_VLA_Q8_DIR})
++            target_compile_definitions(${GGML_CPU_NAME} PRIVATE GGML_VLA_Q8)
++        endif()
+         if (GGML_CPU_RISCV64_SPACEMIT)
+             include(ggml-cpu/cmake/FindSMTIME.cmake)
+             target_compile_definitions(${GGML_CPU_NAME} PRIVATE GGML_USE_CPU_RISCV64_SPACEMIT ${RISCV64_SPACEMIT_IME_SPEC})
+diff --git a/ggml/src/ggml-cpu/arch-fallback.h b/ggml/src/ggml-cpu/arch-fallback.h
+index e4882984a..4b2c27be6 100644
+--- a/ggml/src/ggml-cpu/arch-fallback.h
++++ b/ggml/src/ggml-cpu/arch-fallback.h
+@@ -224,8 +224,6 @@
+ #define ggml_vec_dot_nvfp4_q8_0_generic ggml_vec_dot_nvfp4_q8_0
+ #define ggml_vec_dot_q2_0_q8_0_generic ggml_vec_dot_q2_0_q8_0
+ // repack.cpp
+-#define ggml_quantize_mat_q8_0_4x1_generic ggml_quantize_mat_q8_0_4x1
+-#define ggml_quantize_mat_q8_0_4x4_generic ggml_quantize_mat_q8_0_4x4
+ #define ggml_quantize_mat_q8_K_4x1_generic ggml_quantize_mat_q8_K_4x1
+ #define ggml_quantize_mat_q8_K_4x4_generic ggml_quantize_mat_q8_K_4x4
+ #define ggml_quantize_mat_q8_K_4x8_generic ggml_quantize_mat_q8_K_4x8
+diff --git a/ggml/src/ggml-cpu/arch/riscv/quants.c b/ggml/src/ggml-cpu/arch/riscv/quants.c
+index 47e9180bf..f1506f7e5 100644
+--- a/ggml/src/ggml-cpu/arch/riscv/quants.c
++++ b/ggml/src/ggml-cpu/arch/riscv/quants.c
+@@ -56,9 +56,14 @@ void quantize_row_q8_0(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, i
+ 
+         vfloat32m8_t x0 = __riscv_vfmul_vf_f32m8(v_x, id, vl);
+ 
+-        // convert to integer
++        // convert to integer (GGML_RVV_DET: ties away from zero, as the 4x1 repack quantizer and the reference)
++        vint8m2_t vs;
++        if (ggml_rvv_det) {
++            vs = ggml_rvv_roundf_i8m2(x0, vl);
++        } else {
+         vint16m4_t   vi = __riscv_vfncvt_x_f_w_i16m4(x0, vl);
+-        vint8m2_t    vs = __riscv_vncvt_x_x_w_i8m2(vi, vl);
++        vs = __riscv_vncvt_x_x_w_i8m2(vi, vl);
++        }
+ 
+         // store result
+         __riscv_vse8_v_i8m2(y[i].qs , vs, vl);
+diff --git a/ggml/src/ggml-cpu/arch/riscv/repack.cpp b/ggml/src/ggml-cpu/arch/riscv/repack.cpp
+index c37488cae..4ef905b26 100644
+--- a/ggml/src/ggml-cpu/arch/riscv/repack.cpp
++++ b/ggml/src/ggml-cpu/arch/riscv/repack.cpp
+@@ -111,6 +111,71 @@ void ggml_quantize_mat_q8_0_4x8(const float * GGML_RESTRICT x, void * GGML_RESTR
+ #endif
+ }
+ 
++#if defined(__riscv_v_intrinsic)
++// one row of one block, as the generic code: roundf done as truncate + fix-up, so it does not depend on frm
++// (a static rounding mode let GCC 14 move the FP16 scale conversion into the changed-frm window)
++static inline vint8m2_t quantize_block_q8_0_rvv(const float * GGML_RESTRICT x, ggml_half * GGML_RESTRICT d_out) {
++    const size_t vl = __riscv_vsetvl_e32m8(QK8_0);
++    const vfloat32m8_t v_src = __riscv_vle32_v_f32m8(x, vl);
++    const vfloat32m1_t v_max = __riscv_vfredmax_vs_f32m8_f32m1(__riscv_vfabs_v_f32m8(v_src, vl), __riscv_vfmv_s_f_f32m1(0.0f, 1), vl);
++    const float amax = __riscv_vfmv_f_s_f32m1_f32(v_max);
++    const float d = amax / 127.0f;
++    *d_out = GGML_CPU_FP32_TO_FP16(d);
++    const float id = d ? 1.0f / d : 0.0f;
++    const vfloat32m8_t v = __riscv_vfmul_vf_f32m8(v_src, id, vl);
++    // |v| <= 127.00003; inf/NaN (id = inf for tiny amax) are kept as the generic
++    return ggml_rvv_roundf_i8m2(v, vl);
++}
++#endif
++
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: 4x1 activation quantizer without Zvfh
++void ggml_quantize_mat_q8_0_4x1(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k) {
++    assert(QK8_0 == 32);
++    assert(k % QK8_0 == 0);
++    const int nb = k / QK8_0;
++
++#if defined(__riscv_v_intrinsic)
++    block_q8_0x4 * GGML_RESTRICT y = (block_q8_0x4 *) vy;
++    for (int i = 0; i < nb; i++) {
++        const float * xb = x + i * QK8_0;
++        const vint8m2_t q0 = quantize_block_q8_0_rvv(xb + 0 * k, &y[i].d[0]);
++        const vint8m2_t q1 = quantize_block_q8_0_rvv(xb + 1 * k, &y[i].d[1]);
++        const vint8m2_t q2 = quantize_block_q8_0_rvv(xb + 2 * k, &y[i].d[2]);
++        const vint8m2_t q3 = quantize_block_q8_0_rvv(xb + 3 * k, &y[i].d[3]);
++        // qs[j*4 + r] = value j of row r
++        __riscv_vsseg4e8_v_i8m2x4(y[i].qs, __riscv_vcreate_v_i8m2x4(q0, q1, q2, q3), __riscv_vsetvl_e8m2(QK8_0));
++    }
++#else
++    UNUSED(nb);
++    ggml_quantize_mat_q8_0_4x1_generic(x, vy, k);
++#endif
++}
++#endif
++
++void ggml_quantize_mat_q8_0_4x4(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k) {
++    assert(QK8_0 == 32);
++    assert(k % QK8_0 == 0);
++    const int nb = k / QK8_0;
++
++#if defined(__riscv_v_intrinsic)
++    block_q8_0x4 * GGML_RESTRICT y = (block_q8_0x4 *) vy;
++    for (int i = 0; i < nb; i++) {
++        const float * xb = x + i * QK8_0;
++        const vint8m2_t q0 = quantize_block_q8_0_rvv(xb + 0 * k, &y[i].d[0]);
++        const vint8m2_t q1 = quantize_block_q8_0_rvv(xb + 1 * k, &y[i].d[1]);
++        const vint8m2_t q2 = quantize_block_q8_0_rvv(xb + 2 * k, &y[i].d[2]);
++        const vint8m2_t q3 = quantize_block_q8_0_rvv(xb + 3 * k, &y[i].d[3]);
++        // qs[g*16 + r*4 + j] = value 4g+j of row r
++        const vint32m2x4_t t = __riscv_vcreate_v_i32m2x4(__riscv_vreinterpret_v_i8m2_i32m2(q0), __riscv_vreinterpret_v_i8m2_i32m2(q1),
++                                                         __riscv_vreinterpret_v_i8m2_i32m2(q2), __riscv_vreinterpret_v_i8m2_i32m2(q3));
++        __riscv_vsseg4e32_v_i32m2x4((int32_t *) y[i].qs, t, __riscv_vsetvl_e32m2(QK8_0 / 4));
++    }
++#else
++    UNUSED(nb);
++    ggml_quantize_mat_q8_0_4x4_generic(x, vy, k);
++#endif
++}
++
+ void ggml_gemv_q4_0_8x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+     const int qk = QK8_0;
+     const int nb = n / qk;
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index 24c47569c..68bdd305b 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -3850,6 +3850,10 @@ int ggml_cpu_has_sme2(void) {
+ #endif
+ }
+ 
++#if defined(__riscv_v_intrinsic)
++int ggml_rvv_det = 0;  // rvv-det.h: GGML_RVV_DET=1 -> VLEN- and implementation-invariant FP reductions
++#endif
++
+ void ggml_cpu_init(void) {
+     // needed to initialize ggml_time
+     {
+@@ -3863,6 +3867,12 @@ void ggml_cpu_init(void) {
+     static bool is_first_call = true;
+ 
+     if (is_first_call) {
++#if defined(__riscv_v_intrinsic)
++        {
++            const char * e = getenv("GGML_RVV_DET");
++            ggml_rvv_det = e && atoi(e) != 0;
++        }
++#endif
+         // initialize GELU, Quick GELU, SILU and EXP F32 tables
+         {
+             const uint64_t t_start = ggml_time_us(); UNUSED(t_start);
+diff --git a/ggml/src/ggml-cpu/llamafile/sgemm.cpp b/ggml/src/ggml-cpu/llamafile/sgemm.cpp
+index 258bc9e2e..2921fc714 100644
+--- a/ggml/src/ggml-cpu/llamafile/sgemm.cpp
++++ b/ggml/src/ggml-cpu/llamafile/sgemm.cpp
+@@ -182,46 +182,46 @@ inline float32x4_t madd(float32x4_t a, float32x4_t b, float32x4_t c) {
+ 
+ #if defined(__riscv_v_intrinsic)
+ template <> inline vfloat32m1_t madd(vfloat32m1_t a, vfloat32m1_t b, vfloat32m1_t c) {
+-    return __riscv_vfmacc_vv_f32m1(c, a, b, __riscv_vsetvlmax_e32m1());
++    return __riscv_vfmacc_vv_f32m1(c, a, b, ggml_rvv_vlmax_e32m1());
+ }
+ template <> inline vfloat32m2_t madd(vfloat32m2_t a, vfloat32m2_t b, vfloat32m2_t c) {
+-    return __riscv_vfmacc_vv_f32m2(c, a, b, __riscv_vsetvlmax_e32m2());
++    return __riscv_vfmacc_vv_f32m2(c, a, b, ggml_rvv_vlmax_e32m2());
+ }
+ template <> inline vfloat32m4_t madd(vfloat32m4_t a, vfloat32m4_t b, vfloat32m4_t c) {
+-    return __riscv_vfmacc_vv_f32m4(c, a, b, __riscv_vsetvlmax_e32m4());
++    return __riscv_vfmacc_vv_f32m4(c, a, b, ggml_rvv_vlmax_e32m4());
+ }
+ template <> inline vfloat32m8_t madd(vfloat32m8_t a, vfloat32m8_t b, vfloat32m8_t c) {
+-    return __riscv_vfmacc_vv_f32m8(c, a, b, __riscv_vsetvlmax_e32m8());
++    return __riscv_vfmacc_vv_f32m8(c, a, b, ggml_rvv_vlmax_e32m8());
+ }
+ #endif
+ 
+ #if defined(__riscv_zvfh)
+ template <> inline vfloat32m1_t madd(vfloat16mf2_t a, vfloat16mf2_t b, vfloat32m1_t c) {
+-    return __riscv_vfwmacc_vv_f32m1(c, a, b, __riscv_vsetvlmax_e32m1());
++    return __riscv_vfwmacc_vv_f32m1(c, a, b, ggml_rvv_vlmax_e32m1());
+ }
+ template <> inline vfloat32m2_t madd(vfloat16m1_t a, vfloat16m1_t b, vfloat32m2_t c) {
+-    return __riscv_vfwmacc_vv_f32m2(c, a, b, __riscv_vsetvlmax_e32m2());
++    return __riscv_vfwmacc_vv_f32m2(c, a, b, ggml_rvv_vlmax_e32m2());
+ }
+ template <> inline vfloat32m4_t madd(vfloat16m2_t a, vfloat16m2_t b, vfloat32m4_t c) {
+-    return __riscv_vfwmacc_vv_f32m4(c, a, b, __riscv_vsetvlmax_e32m4());
++    return __riscv_vfwmacc_vv_f32m4(c, a, b, ggml_rvv_vlmax_e32m4());
+ }
+ template <> inline vfloat32m8_t madd(vfloat16m4_t a, vfloat16m4_t b, vfloat32m8_t c) {
+-    return __riscv_vfwmacc_vv_f32m8(c, a, b, __riscv_vsetvlmax_e32m8());
++    return __riscv_vfwmacc_vv_f32m8(c, a, b, ggml_rvv_vlmax_e32m8());
+ }
+ #endif
+ 
+ #if defined(__riscv_zvfbfwma)
+ template <> inline vfloat32m1_t madd(vbfloat16mf2_t a, vbfloat16mf2_t b, vfloat32m1_t c) {
+-    return __riscv_vfwmaccbf16_vv_f32m1(c, a, b, __riscv_vsetvlmax_e32m1());
++    return __riscv_vfwmaccbf16_vv_f32m1(c, a, b, ggml_rvv_vlmax_e32m1());
+ }
+ template <> inline vfloat32m2_t madd(vbfloat16m1_t a, vbfloat16m1_t b, vfloat32m2_t c) {
+-    return __riscv_vfwmaccbf16_vv_f32m2(c, a, b, __riscv_vsetvlmax_e32m2());
++    return __riscv_vfwmaccbf16_vv_f32m2(c, a, b, ggml_rvv_vlmax_e32m2());
+ }
+ template <> inline vfloat32m4_t madd(vbfloat16m2_t a, vbfloat16m2_t b, vfloat32m4_t c) {
+-    return __riscv_vfwmaccbf16_vv_f32m4(c, a, b, __riscv_vsetvlmax_e32m4());
++    return __riscv_vfwmaccbf16_vv_f32m4(c, a, b, ggml_rvv_vlmax_e32m4());
+ }
+ template <> inline vfloat32m8_t madd(vbfloat16m4_t a, vbfloat16m4_t b, vfloat32m8_t c) {
+-    return __riscv_vfwmaccbf16_vv_f32m8(c, a, b, __riscv_vsetvlmax_e32m8());
++    return __riscv_vfwmaccbf16_vv_f32m8(c, a, b, ggml_rvv_vlmax_e32m8());
+ }
+ #endif
+ 
+@@ -280,19 +280,19 @@ inline float hsum(__m512 x) {
+ #if defined(__riscv_v_intrinsic)
+ inline float hsum(vfloat32m1_t x) {
+     return __riscv_vfmv_f_s_f32m1_f32(
+-        __riscv_vfredusum_vs_f32m1_f32m1(x, __riscv_vfmv_v_f_f32m1(0, 1), __riscv_vsetvlmax_e32m1()));
++        ggml_rvv_redsum_f32m1(x, __riscv_vfmv_v_f_f32m1(0, 1), ggml_rvv_vlmax_e32m1()));
+ }
+ inline float hsum(vfloat32m2_t x) {
+     return __riscv_vfmv_f_s_f32m1_f32(
+-        __riscv_vfredusum_vs_f32m2_f32m1(x, __riscv_vfmv_v_f_f32m1(0, 1), __riscv_vsetvlmax_e32m2()));
++        ggml_rvv_redsum_f32m2(x, __riscv_vfmv_v_f_f32m1(0, 1), ggml_rvv_vlmax_e32m2()));
+ }
+ inline float hsum(vfloat32m4_t x) {
+     return __riscv_vfmv_f_s_f32m1_f32(
+-        __riscv_vfredusum_vs_f32m4_f32m1(x, __riscv_vfmv_v_f_f32m1(0, 1), __riscv_vsetvlmax_e32m4()));
++        ggml_rvv_redsum_f32m4(x, __riscv_vfmv_v_f_f32m1(0, 1), ggml_rvv_vlmax_e32m4()));
+ }
+ inline float hsum(vfloat32m8_t x) {
+     return __riscv_vfmv_f_s_f32m1_f32(
+-        __riscv_vfredusum_vs_f32m8_f32m1(x, __riscv_vfmv_v_f_f32m1(0, 1), __riscv_vsetvlmax_e32m8()));
++        ggml_rvv_redsum_f32m8(x, __riscv_vfmv_v_f_f32m1(0, 1), ggml_rvv_vlmax_e32m8()));
+ }
+ #endif
+ 
+@@ -386,46 +386,46 @@ template <> inline __m256bh load(const float *p) {
+ 
+ #if defined(__riscv_v_intrinsic)
+ template <> inline vfloat32m1_t load(const float *p) {
+-    return __riscv_vle32_v_f32m1(p, __riscv_vsetvlmax_e32m1());
++    return __riscv_vle32_v_f32m1(p, ggml_rvv_vlmax_e32m1());
+ }
+ template <> inline vfloat32m2_t load(const float *p) {
+-    return __riscv_vle32_v_f32m2(p, __riscv_vsetvlmax_e32m2());
++    return __riscv_vle32_v_f32m2(p, ggml_rvv_vlmax_e32m2());
+ }
+ template <> inline vfloat32m4_t load(const float *p) {
+-    return __riscv_vle32_v_f32m4(p, __riscv_vsetvlmax_e32m4());
++    return __riscv_vle32_v_f32m4(p, ggml_rvv_vlmax_e32m4());
+ }
+ template <> inline vfloat32m8_t load(const float *p) {
+-    return __riscv_vle32_v_f32m8(p, __riscv_vsetvlmax_e32m8());
++    return __riscv_vle32_v_f32m8(p, ggml_rvv_vlmax_e32m8());
+ }
+ #endif
+ 
+ #if defined(__riscv_zvfh)
+ template <> inline vfloat16mf2_t load(const ggml_fp16_t *p) {
+-    return __riscv_vle16_v_f16mf2(reinterpret_cast<const _Float16 *>(p), __riscv_vsetvlmax_e16mf2());
++    return __riscv_vle16_v_f16mf2(reinterpret_cast<const _Float16 *>(p), ggml_rvv_vlmax_e16mf2());
+ }
+ template <> inline vfloat16m1_t load(const ggml_fp16_t *p) {
+-    return __riscv_vle16_v_f16m1(reinterpret_cast<const _Float16 *>(p), __riscv_vsetvlmax_e16m1());
++    return __riscv_vle16_v_f16m1(reinterpret_cast<const _Float16 *>(p), ggml_rvv_vlmax_e16m1());
+ }
+ template <> inline vfloat16m2_t load(const ggml_fp16_t *p) {
+-    return __riscv_vle16_v_f16m2(reinterpret_cast<const _Float16 *>(p), __riscv_vsetvlmax_e16m2());
++    return __riscv_vle16_v_f16m2(reinterpret_cast<const _Float16 *>(p), ggml_rvv_vlmax_e16m2());
+ }
+ template <> inline vfloat16m4_t load(const ggml_fp16_t *p) {
+-    return __riscv_vle16_v_f16m4(reinterpret_cast<const _Float16 *>(p), __riscv_vsetvlmax_e16m4());
++    return __riscv_vle16_v_f16m4(reinterpret_cast<const _Float16 *>(p), ggml_rvv_vlmax_e16m4());
+ }
+ #endif
+ 
+ #if defined(__riscv_zvfbfwma)
+ template <> inline vbfloat16mf2_t load(const ggml_bf16_t *p) {
+-    return __riscv_vle16_v_bf16mf2(reinterpret_cast<const __bf16*>(p), __riscv_vsetvlmax_e16mf2());
++    return __riscv_vle16_v_bf16mf2(reinterpret_cast<const __bf16*>(p), ggml_rvv_vlmax_e16mf2());
+ }
+ template <> inline vbfloat16m1_t load(const ggml_bf16_t *p) {
+-    return __riscv_vle16_v_bf16m1(reinterpret_cast<const __bf16*>(p), __riscv_vsetvlmax_e16m1());
++    return __riscv_vle16_v_bf16m1(reinterpret_cast<const __bf16*>(p), ggml_rvv_vlmax_e16m1());
+ }
+ template <> inline vbfloat16m2_t load(const ggml_bf16_t *p) {
+-    return __riscv_vle16_v_bf16m2(reinterpret_cast<const __bf16*>(p), __riscv_vsetvlmax_e16m2());
++    return __riscv_vle16_v_bf16m2(reinterpret_cast<const __bf16*>(p), ggml_rvv_vlmax_e16m2());
+ }
+ template <> inline vbfloat16m4_t load(const ggml_bf16_t *p) {
+-    return __riscv_vle16_v_bf16m4(reinterpret_cast<const __bf16*>(p), __riscv_vsetvlmax_e16m4());
++    return __riscv_vle16_v_bf16m4(reinterpret_cast<const __bf16*>(p), ggml_rvv_vlmax_e16m4());
+ }
+ #endif
+ 
+@@ -433,36 +433,36 @@ template <> inline vbfloat16m4_t load(const ggml_bf16_t *p) {
+ template <typename T> T set_zero();
+ 
+ template <> inline vfloat32m1_t set_zero() {
+-    return __riscv_vfmv_v_f_f32m1(0.0f, __riscv_vsetvlmax_e32m1());
++    return __riscv_vfmv_v_f_f32m1(0.0f, ggml_rvv_vlmax_e32m1());
+ }
+ template <> inline vfloat32m2_t set_zero() {
+-    return __riscv_vfmv_v_f_f32m2(0, __riscv_vsetvlmax_e32m2());
++    return __riscv_vfmv_v_f_f32m2(0, ggml_rvv_vlmax_e32m2());
+ }
+ template <> inline vfloat32m4_t set_zero() {
+-    return __riscv_vfmv_v_f_f32m4(0, __riscv_vsetvlmax_e32m4());
++    return __riscv_vfmv_v_f_f32m4(0, ggml_rvv_vlmax_e32m4());
+ }
+ template <> inline vfloat32m8_t set_zero() {
+-    return __riscv_vfmv_v_f_f32m8(0, __riscv_vsetvlmax_e32m8());
++    return __riscv_vfmv_v_f_f32m8(0, ggml_rvv_vlmax_e32m8());
+ }
+ #endif
+ 
+ #if defined(__riscv_v_intrinsic)
+ template <typename T> size_t vlmax() {
+-    if constexpr (std::is_same_v<T, vfloat32m1_t>) { return  __riscv_vsetvlmax_e32m1(); }
+-    else if constexpr (std::is_same_v<T, vfloat32m2_t>) { return  __riscv_vsetvlmax_e32m2(); }
+-    else if constexpr (std::is_same_v<T, vfloat32m4_t>) { return  __riscv_vsetvlmax_e32m4(); }
+-    else if constexpr (std::is_same_v<T, vfloat32m8_t>) { return  __riscv_vsetvlmax_e32m8(); }
++    if constexpr (std::is_same_v<T, vfloat32m1_t>) { return  ggml_rvv_vlmax_e32m1(); }
++    else if constexpr (std::is_same_v<T, vfloat32m2_t>) { return  ggml_rvv_vlmax_e32m2(); }
++    else if constexpr (std::is_same_v<T, vfloat32m4_t>) { return  ggml_rvv_vlmax_e32m4(); }
++    else if constexpr (std::is_same_v<T, vfloat32m8_t>) { return  ggml_rvv_vlmax_e32m8(); }
+     #if defined (__riscv_zvfh)
+-    else if constexpr (std::is_same_v<T, vfloat16mf2_t>) { return  __riscv_vsetvlmax_e16mf2(); }
+-    else if constexpr (std::is_same_v<T, vfloat16m1_t>) { return  __riscv_vsetvlmax_e16m1(); }
+-    else if constexpr (std::is_same_v<T, vfloat16m2_t>) { return  __riscv_vsetvlmax_e16m2(); }
+-    else if constexpr (std::is_same_v<T, vfloat16m4_t>) { return  __riscv_vsetvlmax_e16m4(); }
++    else if constexpr (std::is_same_v<T, vfloat16mf2_t>) { return  ggml_rvv_vlmax_e16mf2(); }
++    else if constexpr (std::is_same_v<T, vfloat16m1_t>) { return  ggml_rvv_vlmax_e16m1(); }
++    else if constexpr (std::is_same_v<T, vfloat16m2_t>) { return  ggml_rvv_vlmax_e16m2(); }
++    else if constexpr (std::is_same_v<T, vfloat16m4_t>) { return  ggml_rvv_vlmax_e16m4(); }
+     #endif
+     #if defined (__riscv_zvfbfwma)
+-    else if constexpr (std::is_same_v<T, vbfloat16mf2_t>) { return  __riscv_vsetvlmax_e16mf2(); }
+-    else if constexpr (std::is_same_v<T, vbfloat16m1_t>) { return  __riscv_vsetvlmax_e16m1(); }
+-    else if constexpr (std::is_same_v<T, vbfloat16m2_t>) { return  __riscv_vsetvlmax_e16m2(); }
+-    else if constexpr (std::is_same_v<T, vbfloat16m4_t>) { return  __riscv_vsetvlmax_e16m4(); }
++    else if constexpr (std::is_same_v<T, vbfloat16mf2_t>) { return  ggml_rvv_vlmax_e16mf2(); }
++    else if constexpr (std::is_same_v<T, vbfloat16m1_t>) { return  ggml_rvv_vlmax_e16m1(); }
++    else if constexpr (std::is_same_v<T, vbfloat16m2_t>) { return  ggml_rvv_vlmax_e16m2(); }
++    else if constexpr (std::is_same_v<T, vbfloat16m4_t>) { return  ggml_rvv_vlmax_e16m4(); }
+     #endif
+     return 0;
+ }
+diff --git a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
+index a07e1f963..ff92f569e 100644
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -9255,7 +9255,12 @@ static void ggml_compute_forward_flash_attn_ext_f16(
+     const int nth = params->nth;
+ 
+     // When use_ref is set, force the vec-only reference implementation (no tiling, no KV-chunking)
++#if defined(__riscv_v_intrinsic)
++    // GGML_RVV_DET: the same per-query path for every batch size and thread count
++    const bool use_ref = params->use_ref || ggml_rvv_det;
++#else
+     const bool use_ref = params->use_ref;
++#endif
+ 
+     const bool kv_is_f32_or_f16 = (k->type == GGML_TYPE_F32 || k->type == GGML_TYPE_F16);
+     const bool use_split_kv_path = !use_ref && (neq1 == 1 && neq3 == 1) && kv_is_f32_or_f16 && (k->type == v->type) && q->type == GGML_TYPE_F32 && nek1 >= 512;
+diff --git a/ggml/src/ggml-cpu/repack.cpp b/ggml/src/ggml-cpu/repack.cpp
+index d56db9802..6b97dfa2c 100644
+--- a/ggml/src/ggml-cpu/repack.cpp
++++ b/ggml/src/ggml-cpu/repack.cpp
+@@ -18,6 +18,10 @@
+ 
+ #include "repack.h"
+ 
++#if defined GGML_VLA_Q8
++#include "vla_q8_ggml.h"  // private integration of the VLEN-agnostic Q8_0 kernel (kernel-study/vla-kernel)
++#endif
++
+ #if defined(__GNUC__)
+ #pragma GCC diagnostic ignored "-Woverlength-strings"
+ #endif
+@@ -48,7 +52,7 @@ static inline int nearest_int(float fval) {
+ 
+ extern "C" {
+ 
+-#if defined __riscv_zvfh
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: 4x1 activation quantizer without Zvfh
+ void ggml_quantize_mat_q8_0_4x1_generic(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k) {
+     assert(QK8_0 == 32);
+     assert(k % QK8_0 == 0);
+@@ -339,7 +343,7 @@ template <> void ggml_quantize_mat_t<8, GGML_TYPE_Q8_K>(const float * GGML_RESTR
+     ggml_quantize_mat_q8_K_4x8(x, vy, n_per_row);
+ }
+ 
+-#if defined __riscv_zvfh
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: 4x1 activation quantizer without Zvfh
+ template <> void ggml_quantize_mat_t<1, GGML_TYPE_Q8_0>(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t nrow, int64_t n_per_row) {
+     assert(nrow == 4);
+     UNUSED(nrow);
+@@ -4315,6 +4319,48 @@ template <> int repack<block_q8_0, 8, 4>(struct ggml_tensor * t, const void * da
+     return repack_q8_0_to_q8_0_4_bl(t, 8, data, data_size);
+ }
+ 
++#if defined GGML_VLA_Q8
++// 64-row groups with FP16 scales (34 B per 32 values, 2026-11-08) or FP32 scales (36 B, VLA_Q8_SCALES=fp32 or dot mode)
++template <> int repack<block_q8_0, 1, 64>(struct ggml_tensor * t, const void * data, size_t data_size) {
++    GGML_ASSERT(t->type == GGML_TYPE_Q8_0);
++    const int64_t rows = t->ne[1], k = t->ne[0];
++    GGML_ASSERT(data_size == (size_t) (rows * (k / QK8_0)) * sizeof(block_q8_0));
++    if (ggml_n_dims(t) != 2 || !vla_q8_ggml_supported(rows, k)) {
++        return -1;
++    }
++    vla_q8_ggml_init();
++    vla_q8_ggml_repack(t->data, data, rows, k);
++    return 0;
++}
++
++// Q4_0 (2026-11-08): 64-row groups, FP16 scales (18 B per 32 values) or FP32 (20 B, VLA_Q8_SCALES=fp32), signed nibbles
++template <> int repack<block_q4_0, 1, 64>(struct ggml_tensor * t, const void * data, size_t data_size) {
++    GGML_ASSERT(t->type == GGML_TYPE_Q4_0);
++    const int64_t rows = t->ne[1], k = t->ne[0];
++    GGML_ASSERT(data_size == (size_t) (rows * (k / QK4_0)) * sizeof(block_q4_0));
++    if (ggml_n_dims(t) != 2 || !vla_q8_ggml_supported(rows, k)) {
++        return -1;
++    }
++    vla_q8_ggml_init();
++    vla_q4_ggml_repack(t->data, data, rows, k);
++    return 0;
++}
++
++// Zvqdotq variant (GGML_VLA_Q8=dot): same size, 4 consecutive values of a row per 32-bit lane
++template <> int repack<block_q8_0, 4, 64>(struct ggml_tensor * t, const void * data, size_t data_size) {
++    GGML_ASSERT(t->type == GGML_TYPE_Q8_0);
++    const int64_t rows = t->ne[1], k = t->ne[0];
++    GGML_ASSERT(data_size == (size_t) (rows * (k / QK8_0)) * sizeof(block_q8_0));
++    if (ggml_n_dims(t) != 2 || !vla_q8_ggml_supported(rows, k)) {
++        return -1;
++    }
++    vla_q8_ggml_init();
++    vla_q8_ggml_set_dot(1);
++    vla_q8_ggml_repack_dot(t->data, data, rows, k);
++    return 0;
++}
++#endif
++
+ #if defined __riscv_zvfh
+ template <> int repack<block_q4_0, 1, 16>(struct ggml_tensor * t, const void * data, size_t data_size) {
+     return repack_q4_0_to_q4_0_16_bl(t, 1, data, data_size);
+@@ -4547,6 +4593,58 @@ template <> void gemm<block_q2_K, 1, 16, GGML_TYPE_Q8_K>(int n, float * s, size_
+ }
+ #endif
+ 
++#if defined GGML_VLA_Q8
++template <> void gemv<block_q8_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_q8_ggml_gemv(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemm<block_q8_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_q8_ggml_gemm(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemv<block_q4_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_q4_ggml_gemv(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemm<block_q4_0, 1, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_q4_ggml_gemm(n, s, bs, vx, vy, nr, nc);
++}
++
++// Zvqdotq: the blocked gemm runs its vqdot slices (vla_q8_ggml_set_dot at repack time; one mode per process)
++template <> void gemv<block_q8_0, 4, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemv_q8_0_q8_0_dot(n, s, bs, vx, vy, nr, nc);
++}
++
++template <> void gemm<block_q8_0, 4, 64, GGML_TYPE_Q8_0>(int n, float * s, size_t bs, const void * vx, const void * vy, int nr, int nc) {
++    vla_gemm_q8_0_q8_0_blocked(n, s, bs, vx, vy, nr, nc);
++}
++#endif
++
++// byte offset of src0 row `row` in the repacked weights: the same as in the original tensor for every
++// layout that keeps the block size, not for the vla_q8 layout (FP32 scales)
++template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS>
++static size_t repack_row_offset(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(ne00);
++    return row * nb01;
++}
++
++#if defined GGML_VLA_Q8
++template <> size_t repack_row_offset<block_q8_0, 1, 64>(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(nb01);
++    return vla_q8_ggml_row_offset(row, ne00);
++}
++
++template <> size_t repack_row_offset<block_q8_0, 4, 64>(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(nb01);
++    return vla_q8_ggml_row_offset(row, ne00);
++}
++
++template <> size_t repack_row_offset<block_q4_0, 1, 64>(int64_t row, size_t nb01, int64_t ne00) {
++    GGML_UNUSED(nb01);
++    return vla_q4_ggml_row_offset(row, ne00);
++}
++#endif
++
+ class tensor_traits_base : public ggml::cpu::tensor_traits {
+   public:
+     virtual int repack(struct ggml_tensor * t, const void * data, size_t data_size) = 0;
+@@ -4637,12 +4735,12 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS, ggml_type PAR
+         // If there are more than three rows in src1, use gemm; otherwise, use gemv.
+         if (nrows > 3) {
+             gemm<BLOC_TYPE, INTER_SIZE, NB_COLS, PARAM_TYPE>(ne00, (float *) (dst_ptr) + src0_start, nb1 / nb0,
+-                                                             src0_ptr + src0_start * nb01, src1_ptr,
++                                                             src0_ptr + repack_row_offset<BLOC_TYPE, INTER_SIZE, NB_COLS>(src0_start, nb01, ne00), src1_ptr,
+                                                              nrows - (nrows % 4), ncols);
+         }
+         for (int iter = nrows - (nrows % 4); iter < nrows; iter++) {
+             gemv<BLOC_TYPE, INTER_SIZE, NB_COLS, PARAM_TYPE>(ne00, (float *) (dst_ptr + (iter * nb1)) + src0_start,
+-                                                             ne01, src0_ptr + src0_start * nb01,
++                                                             ne01, src0_ptr + repack_row_offset<BLOC_TYPE, INTER_SIZE, NB_COLS>(src0_start, nb01, ne00),
+                                                              src1_ptr + (src1_col_stride * iter), 1 /* nrows */, ncols);
+         }
+     }
+@@ -4922,6 +5020,39 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS, ggml_type PAR
+ 
+ }  // namespace ggml::cpu::repack
+ 
++#if defined GGML_VLA_Q8
++// env GGML_VLA_Q8: unset or 1 = our kernel where upstream has no tiled Q8_0 kernel, force = also instead of
++// the 16x1 kernel (VLEN 256 + Zvfh), dot = the Zvqdotq variant everywhere (needs a CPU with the draft
++// extension), 0 = off (vec_dot, as upstream)
++static int vla_q8_mode() {
++    static const int mode = [] {
++        const char * e = getenv("GGML_VLA_Q8");
++        return !e ? 1 : strcmp(e, "0") == 0 ? 0 : strcmp(e, "force") == 0 ? 2 : strcmp(e, "dot") == 0 ? 3 : 1;
++    }();
++    return mode;
++}
++
++// Q4_0 (2026-11-08): same modes; "dot" has no Q4_0 variant and keeps the plain one
++static const ggml::cpu::tensor_traits * vla_q4_traits(const struct ggml_tensor * cur, int min_mode) {
++    static const ggml::cpu::repack::tensor_traits<block_q4_0, 1, 64, GGML_TYPE_Q8_0> q4_0_64x1_q8_0;
++    if (vla_q8_mode() >= min_mode && ggml_cpu_has_riscv_v() && ggml_n_dims(cur) == 2 &&
++        vla_q8_ggml_supported(cur->ne[1], cur->ne[0])) {
++        return &q4_0_64x1_q8_0;
++    }
++    return nullptr;
++}
++
++static const ggml::cpu::tensor_traits * vla_q8_traits(const struct ggml_tensor * cur, int min_mode) {
++    static const ggml::cpu::repack::tensor_traits<block_q8_0, 1, 64, GGML_TYPE_Q8_0> q8_0_64x1_q8_0;
++    static const ggml::cpu::repack::tensor_traits<block_q8_0, 4, 64, GGML_TYPE_Q8_0> q8_0_64x4_q8_0;
++    if (vla_q8_mode() >= min_mode && ggml_cpu_has_riscv_v() && ggml_n_dims(cur) == 2 &&
++        vla_q8_ggml_supported(cur->ne[1], cur->ne[0])) {
++        return vla_q8_mode() == 3 ? (const ggml::cpu::tensor_traits *) &q8_0_64x4_q8_0 : &q8_0_64x1_q8_0;
++    }
++    return nullptr;
++}
++#endif
++
+ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(const struct ggml_tensor * cur) {
+     // instance for Q1_0
+     static const ggml::cpu::repack::tensor_traits<block_q1_0, 4, 4, GGML_TYPE_Q8_0> q1_0_4x4_q8_0;
+@@ -4993,6 +5124,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+             }
+         }
+         if (ggml_cpu_has_riscv_v()) {
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q4_traits(cur, 2)) {
++                return t;
++            }
++#endif
+             #if defined __riscv_zvfh
+             switch (__riscv_vlenb() * 8) {
+                 case 128:  { break; } // TODO
+@@ -5002,6 +5138,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+                 default:   { return nullptr; }
+             }
+             #endif
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q4_traits(cur, 1)) {
++                return t;
++            }
++#endif
+         }
+     } else if (cur->type == GGML_TYPE_Q4_K) {
+         if (ggml_cpu_has_avx2()) {
+@@ -5114,6 +5255,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+             }
+         }
+         if (ggml_cpu_has_riscv_v()) {
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q8_traits(cur, 2)) {
++                return t;
++            }
++#endif
+             #if defined __riscv_zvfh
+             switch (__riscv_vlenb() * 8) {
+                 case 128:  { break; } // TODO
+@@ -5123,6 +5269,11 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
+                 default:   { return nullptr; }
+             }
+             #endif
++#if defined GGML_VLA_Q8
++            if (const auto * t = vla_q8_traits(cur, 1)) {
++                return t;
++            }
++#endif
+         }
+     } else if (cur->type == GGML_TYPE_Q1_0) {
+         if (ggml_cpu_has_neon() && ggml_cpu_has_matmul_int8()) {
+@@ -5180,6 +5331,22 @@ static ggml_backend_buffer_t ggml_backend_cpu_repack_buffer_type_alloc_buffer(gg
+     return buffer;
+ }
+ 
++#if defined GGML_VLA_Q8
++// the vla_q8 layouts with FP32 scales take 36 / 20 instead of 34 / 18 bytes per 32 weights (FP16 scales: the same)
++static size_t ggml_backend_cpu_repack_buffer_type_get_alloc_size(ggml_backend_buffer_type_t buft, const struct ggml_tensor * tensor) {
++    const auto * t = ggml_repack_get_optimal_repack_type(tensor);
++    if (tensor->type == GGML_TYPE_Q8_0 && t && t == vla_q8_traits(tensor, 0)) {
++        return vla_q8_ggml_repacked_size(tensor->ne[1], tensor->ne[0]);
++    }
++    if (tensor->type == GGML_TYPE_Q4_0 && t && t == vla_q4_traits(tensor, 0)) {
++        return vla_q4_ggml_repacked_size(tensor->ne[1], tensor->ne[0]);
++    }
++    return ggml_nbytes(tensor);
++
++    GGML_UNUSED(buft);
++}
++#endif
++
+ static size_t ggml_backend_cpu_repack_buffer_type_get_alignment(ggml_backend_buffer_type_t buft) {
+     return TENSOR_ALIGNMENT;
+ 
+@@ -5242,7 +5409,11 @@ ggml_backend_buffer_type_t ggml_backend_cpu_repack_buffer_type(void) {
+                            /* .alloc_buffer     = */ ggml_backend_cpu_repack_buffer_type_alloc_buffer,
+                            /* .get_alignment    = */ ggml_backend_cpu_repack_buffer_type_get_alignment,
+                            /* .get_max_size     = */ nullptr,  // defaults to SIZE_MAX
++#if defined GGML_VLA_Q8
++                           /* .get_alloc_size   = */ ggml_backend_cpu_repack_buffer_type_get_alloc_size,
++#else
+                            /* .get_alloc_size   = */ nullptr,  // defaults to ggml_nbytes
++#endif
+                            /* .is_host          = */ nullptr,
+                            },
+         /* .device  = */ ggml_backend_reg_dev_get(ggml_backend_cpu_reg(), 0),
+diff --git a/ggml/src/ggml-cpu/repack.h b/ggml/src/ggml-cpu/repack.h
+index fc6715c39..bf74ae0eb 100644
+--- a/ggml/src/ggml-cpu/repack.h
++++ b/ggml/src/ggml-cpu/repack.h
+@@ -182,7 +182,7 @@ void ggml_gemm_mxfp4_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const v
+ void ggml_gemm_mxfp4_8x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);
+ void ggml_gemm_q8_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);
+ void ggml_gemm_q8_0_4x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);
+-#if defined __riscv_zvfh
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: the 4x1 activation quantizer
+ void ggml_quantize_mat_q8_0_4x1(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k);
+ void ggml_quantize_mat_q8_K_4x1(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k);
+ void ggml_gemv_q4_0_16x1_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc);
+diff --git a/ggml/src/ggml-cpu/simd-mappings.h b/ggml/src/ggml-cpu/simd-mappings.h
+index 10ce4bfc5..3f59fe22a 100644
+--- a/ggml/src/ggml-cpu/simd-mappings.h
++++ b/ggml/src/ggml-cpu/simd-mappings.h
+@@ -1279,6 +1279,8 @@ static inline void __lzs_f16cx4_store(ggml_fp16_t * x, float32x4_t v_y) {
+ 
+ // compatible with vlen >= 128
+ 
++#include "rvv-det.h"
++
+ #define GGML_SIMD
+ 
+ // F32
+diff --git a/ggml/src/ggml-cpu/vec.cpp b/ggml/src/ggml-cpu/vec.cpp
+index ff2b636df..20286ba30 100644
+--- a/ggml/src/ggml-cpu/vec.cpp
++++ b/ggml/src/ggml-cpu/vec.cpp
+@@ -85,6 +85,20 @@ void ggml_vec_dot_f32(int n, float * GGML_RESTRICT s, size_t bs, const float * G
+         // reduce sum1,sum2 to sum1
+         GGML_F32_VEC_REDUCE(sumf, sum1, sum2, sum3, sum4, sum5, sum6, sum7, sum8);
+     #elif defined(__riscv_v_intrinsic)
++        if (ggml_rvv_det) {
++            // canonical dot shape shared with llamafile sgemm (LMUL 4): 16 lanes, element j in lane j % 16
++            size_t vl = ggml_rvv_vlmax_e32m4();
++            vfloat32m4_t vsum = __riscv_vfmv_v_f_f32m4(0.0f, vl);
++            vfloat32m4_t ax, ay;
++            for (int i = 0; i < n; i += vl) {
++                vl = ggml_rvv_vsetvl_e32m4(n - i);
++                ax = __riscv_vle32_v_f32m4_tu(ax, &x[i], vl);
++                ay = __riscv_vle32_v_f32m4_tu(ay, &y[i], vl);
++                vsum = __riscv_vfmacc_vv_f32m4_tu(vsum, ax, ay, vl);
++            }
++            sumf += __riscv_vfmv_f_s_f32m1_f32(
++                ggml_rvv_redsum_f32m4(vsum, __riscv_vfmv_v_f_f32m1(0.0f, 1), ggml_rvv_vlmax_e32m4()));
++        } else {
+         int vl = __riscv_vsetvlmax_e32m8();
+         vfloat32m1_t vs = __riscv_vfmv_v_f_f32m1(0.0f, 1);
+         vfloat32m8_t vsum;
+@@ -100,6 +114,7 @@ void ggml_vec_dot_f32(int n, float * GGML_RESTRICT s, size_t bs, const float * G
+         vl = __riscv_vsetvlmax_e32m8();
+         vs = __riscv_vfredusum_vs_f32m8_f32m1(vsum, vs, vl);
+         sumf += __riscv_vfmv_f_s_f32m1_f32(vs);
++        }
+     #else
+         const int np = (n & ~(GGML_F32_STEP - 1));
+ 
+@@ -320,14 +335,29 @@ void ggml_vec_dot_f16(int n, float * GGML_RESTRICT s, size_t bs, ggml_fp16_t * G
+         sumf = ggml_sve_sum_f32x2(sum1_lo, sum1_hi);
+     #elif defined(__riscv_v_intrinsic)
+         #if defined(__riscv_zvfh)
+-            int vl = __riscv_vsetvlmax_e32m2();
++          if (ggml_rvv_det) {
++            // canonical dot shape shared with llamafile sgemm (LMUL 4): 16 partial sums, element j in lane j % 16,
++            // lanes added in order; so the decode path (n == 1, no sgemm) gives the bits of the prompt path
++            size_t vl = ggml_rvv_vlmax_e32m4();
++            vfloat32m4_t vsum = __riscv_vfmv_v_f_f32m4(0.0f, vl);
++            vfloat16m2_t ax, ay;
++            for (int i = 0; i < n; i += vl) {
++                vl = ggml_rvv_vsetvl_e16m2(n - i);
++                ax = __riscv_vle16_v_f16m2_tu(ax, (const _Float16 *)&x[i], vl);
++                ay = __riscv_vle16_v_f16m2_tu(ay, (const _Float16 *)&y[i], vl);
++                vsum = __riscv_vfwmacc_vv_f32m4_tu(vsum, ax, ay, vl);
++            }
++            sumf += __riscv_vfmv_f_s_f32m1_f32(
++                ggml_rvv_redsum_f32m4(vsum, __riscv_vfmv_v_f_f32m1(0.0f, 1), ggml_rvv_vlmax_e32m4()));
++          } else {
++            int vl = ggml_rvv_vlmax_e32m2();
+             vfloat32m1_t vs = __riscv_vfmv_v_f_f32m1(0.0f, 1);
+             vfloat32m2_t vsum;
+             vfloat16m1_t ax;
+             vfloat16m1_t ay;
+             vsum = __riscv_vreinterpret_v_u32m2_f32m2(__riscv_vmv_v_x_u32m2(0, vl));
+             for (int i = 0; i < n; i += vl) {
+-                vl = __riscv_vsetvl_e16m1(n - i);
++                vl = ggml_rvv_vsetvl_e16m1(n - i);
+                 ax = __riscv_vle16_v_f16m1_tu(ax, (const _Float16 *)&x[i], vl);
+                 ay = __riscv_vle16_v_f16m1_tu(ay, (const _Float16 *)&y[i], vl);
+                 vsum = __riscv_vfwmacc_vv_f32m2_tu(vsum, ax, ay, vl);
+@@ -336,6 +366,7 @@ void ggml_vec_dot_f16(int n, float * GGML_RESTRICT s, size_t bs, ggml_fp16_t * G
+             vfloat32m1_t ac0 = __riscv_vfadd_vv_f32m1(__riscv_vget_v_f32m2_f32m1(vsum, 0), __riscv_vget_v_f32m2_f32m1(vsum, 1), vl);
+             vs = __riscv_vfredusum_vs_f32m1_f32m1(ac0, vs, vl);
+             sumf += __riscv_vfmv_f_s_f32m1_f32(vs);
++          }
+         #else
+             for (int i = 0; i < n; ++i) {
+                 sumf += (ggml_float)(GGML_CPU_FP16_TO_FP32(x[i])*GGML_CPU_FP16_TO_FP32(y[i]));
+@@ -515,7 +546,7 @@ ggml_float ggml_vec_cvar_f32(const int n, float * y, const float * x, const floa
+         vfloat32m2_t val = __riscv_vfsub_vf_f32m2(__riscv_vle32_v_f32m2(&x[i], vl), mean, vl);
+         __riscv_vse32_v_f32m2(&y[i], val, vl);
+         val = __riscv_vfmul_vv_f32m2(val, val, vl);
+-        vsum = __riscv_vfwredusum_vs_f32m2_f64m1(val, vsum, vl);
++        vsum = ggml_rvv_wredsum_f32m2(val, vsum, vl);
+     }
+     sum = (ggml_float)__riscv_vfmv_f_s_f64m1_f64(vsum);
+ #endif
+@@ -587,7 +618,7 @@ ggml_float ggml_vec_soft_max_f32(const int n, float * y, const float * x, float
+         avl = __riscv_vsetvl_e32m2(n - i);
+         vfloat32m2_t val = ggml_v_expf_m2(__riscv_vfsub_vf_f32m2(__riscv_vle32_v_f32m2(&x[i], avl), max, avl), avl);
+         __riscv_vse32_v_f32m2(&y[i], val, avl);
+-        vsum = __riscv_vfwredusum_vs_f32m2_f64m1(val, vsum, avl);
++        vsum = ggml_rvv_wredsum_f32m2(val, vsum, avl);
+     }
+     return (ggml_float)__riscv_vfmv_f_s_f64m1_f64(vsum);
+ #endif
+diff --git a/ggml/src/ggml-cpu/vec.h b/ggml/src/ggml-cpu/vec.h
+index 5de9cb5b7..ab61d453a 100644
+--- a/ggml/src/ggml-cpu/vec.h
++++ b/ggml/src/ggml-cpu/vec.h
+@@ -209,7 +209,7 @@ inline static void ggml_vec_dot_f16_unroll(const int n, const int xs, float * GG
+         np = n;
+     #elif defined(__riscv_v_intrinsic)
+         #if defined(__riscv_zvfh)
+-            size_t vl = __riscv_vsetvlmax_e32m4();
++            size_t vl = ggml_rvv_vlmax_e32m4();
+ 
+             // initialize accumulators to all zeroes
+             vfloat32m4_t vsum0_0 = __riscv_vfmv_v_f_f32m4(0.0f, vl);
+@@ -218,7 +218,7 @@ inline static void ggml_vec_dot_f16_unroll(const int n, const int xs, float * GG
+             vfloat32m4_t vsum1_1 = __riscv_vfmv_v_f_f32m4(0.0f, vl);
+ 
+             // calculate step size
+-            const size_t epr = __riscv_vsetvlmax_e16m2();
++            const size_t epr = ggml_rvv_vlmax_e16m2();
+             const size_t step = epr * 2;
+             int np = (n & ~(step - 1));
+ 
+@@ -242,7 +242,7 @@ inline static void ggml_vec_dot_f16_unroll(const int n, const int xs, float * GG
+ 
+             // leftovers
+             for (int i = np; i < n; i += vl) {
+-                vl = __riscv_vsetvl_e16m2(n - i);
++                vl = ggml_rvv_vsetvl_e16m2(n - i);
+                 vfloat16m2_t ay = __riscv_vle16_v_f16m2((const _Float16 *)(y + i), vl);
+                 vfloat16m2_t ax0 = __riscv_vle16_v_f16m2((const _Float16 *)(x[0] + i), vl);
+                 vfloat16m2_t ax1 = __riscv_vle16_v_f16m2((const _Float16 *)(x[1] + i), vl);
+@@ -252,6 +252,12 @@ inline static void ggml_vec_dot_f16_unroll(const int n, const int xs, float * GG
+             }
+ 
+             // reduce
++            if (ggml_rvv_det) {
++                // the 16 partial sums (VLEN-128 shape) in lane order
++                const vfloat32m1_t z = __riscv_vfmv_v_f_f32m1(0.0f, 1);
++                sumf[0] = __riscv_vfmv_f_s_f32m1_f32(ggml_rvv_redsum_f32m4(vsum0, z, ggml_rvv_vlmax_e32m4()));
++                sumf[1] = __riscv_vfmv_f_s_f32m1_f32(ggml_rvv_redsum_f32m4(vsum1, z, ggml_rvv_vlmax_e32m4()));
++            } else {
+             vl = __riscv_vsetvlmax_e32m2();
+             vfloat32m2_t acc0_0 = __riscv_vfadd_vv_f32m2(__riscv_vget_v_f32m4_f32m2(vsum0, 0),
+                                         __riscv_vget_v_f32m4_f32m2(vsum0, 1), vl);
+@@ -271,6 +277,7 @@ inline static void ggml_vec_dot_f16_unroll(const int n, const int xs, float * GG
+                                         acc1_1, __riscv_vfmv_v_f_f32m1(0.0f, 1), vl);
+             sumf[0] = __riscv_vfmv_f_s_f32m1_f32(redsum0);
+             sumf[1] = __riscv_vfmv_f_s_f32m1_f32(redsum1);
++            }
+             np = n;
+         #else
+             const int np = 0;

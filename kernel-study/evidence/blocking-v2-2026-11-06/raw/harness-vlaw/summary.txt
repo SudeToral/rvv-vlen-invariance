@@ -1,0 +1,8 @@
+PASS  VLEN=128   rv64-default   vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0
+PASS  VLEN=128   rv64-nozvfh    vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0
+PASS  VLEN=256   rv64-default   vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0
+PASS  VLEN=256   rv64-nozvfh    vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0
+PASS  VLEN=512   rv64-default   vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0
+PASS  VLEN=512   rv64-nozvfh    vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0
+PASS  VLEN=1024  rv64-default   vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0
+PASS  VLEN=1024  rv64-nozvfh    vla_q8 (new) cases=228 outputs=328384 not bit-identical=0 max rel diff=0

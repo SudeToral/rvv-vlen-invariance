@@ -1,0 +1,10 @@
+PASS: 210/210 cases
+80
+MODE=1
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on, wide slices on
+1.59.756.300 I Final estimate: PPL = 2.4324 +/- 0.49202
+MODE=0
+9.00.284.219 I Final estimate: PPL = 2.4179 +/- 0.48564
+results: /Users/sudetoral/Projects/riscv-study/kernel-study/vla-kernel/../results/vla-int/20261108T101837Z
+
+[exited with code 0]

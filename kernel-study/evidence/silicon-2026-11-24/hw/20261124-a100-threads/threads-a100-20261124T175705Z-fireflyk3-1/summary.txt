@@ -1,0 +1,54 @@
+modeforce-ub128-t4-det1-fa0: logits sha256 34a04862ab2a7be1
+mode0-ub128-t4-det0-fa0: logits sha256 39bbcdb871003716
+== out/threads-a100-20261124T175705Z-fireflyk3-1/mode0-ub128-t4-det0-fa0/threads.txt
+    267 8
+    255 9
+    255 14
+    255 15
+== out/threads-a100-20261124T175705Z-fireflyk3-1/modeforce-ub128-t4-det1-fa0/threads.txt
+     69 8
+     22 9
+     22 14
+     22 15
+--- tprobe without wrapper
+thread 1 round 0 cpu 3 vlen 256
+thread 3 round 0 cpu 7 vlen 256
+thread 2 round 0 cpu 1 vlen 256
+thread 0 round 0 cpu 4 vlen 256
+thread 1 round 1 cpu 3 vlen 256
+thread 3 round 1 cpu 7 vlen 256
+thread 2 round 1 cpu 1 vlen 256
+thread 0 round 1 cpu 4 vlen 256
+thread 1 round 2 cpu 3 vlen 256
+thread 3 round 2 cpu 7 vlen 256
+thread 2 round 2 cpu 1 vlen 256
+thread 0 round 2 cpu 4 vlen 256
+thread 1 round 3 cpu 3 vlen 256
+thread 3 round 3 cpu 7 vlen 256
+thread 2 round 3 cpu 1 vlen 256
+thread 0 round 3 cpu 4 vlen 256
+thread 1 round 4 cpu 3 vlen 256
+thread 3 round 4 cpu 7 vlen 256
+thread 2 round 4 cpu 1 vlen 256
+thread 0 round 4 cpu 4 vlen 256
+--- tprobe with run_on_ai.sh
+thread 0 round 0 cpu 15 vlen 1024
+thread 2 round 0 cpu 14 vlen 1024
+thread 1 round 0 cpu 9 vlen 1024
+thread 3 round 0 cpu 10 vlen 1024
+thread 0 round 1 cpu 15 vlen 1024
+thread 2 round 1 cpu 14 vlen 1024
+thread 1 round 1 cpu 9 vlen 1024
+thread 3 round 1 cpu 10 vlen 1024
+thread 0 round 2 cpu 15 vlen 1024
+thread 2 round 2 cpu 14 vlen 1024
+thread 1 round 2 cpu 9 vlen 1024
+thread 3 round 2 cpu 10 vlen 1024
+thread 0 round 3 cpu 15 vlen 1024
+thread 2 round 3 cpu 14 vlen 1024
+thread 1 round 3 cpu 9 vlen 1024
+thread 3 round 3 cpu 10 vlen 1024
+thread 0 round 4 cpu 15 vlen 1024
+thread 2 round 4 cpu 14 vlen 1024
+thread 1 round 4 cpu 9 vlen 1024
+thread 3 round 4 cpu 10 vlen 1024

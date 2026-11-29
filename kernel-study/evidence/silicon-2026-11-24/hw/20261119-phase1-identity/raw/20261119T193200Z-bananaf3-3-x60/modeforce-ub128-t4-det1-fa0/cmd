@@ -1,0 +1,1 @@
+env GGML_VLA_Q8=force GGML_RVV_DET=1 FA=0 HASH=0 /home/storal/hw-bundle/logit-dump /home/storal/hw-bundle/qwen2.5-0.5b-instruct-q8_0.gguf /home/storal/hw-bundle/out/20261119T193200Z-bananaf3-3-x60/prompt.txt /home/storal/hw-bundle/out/20261119T193200Z-bananaf3-3-x60/modeforce-ub128-t4-det1-fa0 128 4 8 

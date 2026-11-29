@@ -1,0 +1,1 @@
+Zvdot4a8i spec: riscv/riscv-isa-manual PR #2576 (draft, open), head nibrunieAtSi5/riscv-isa-manual@df736009d09ccf8f7dfebf8eabefa7de9261efdf, src/unpriv/vector-dot.adoc (Version 0.7 Draft), fetched 2026-11-09. IREE: arXiv 2508.14899 v1 PDF.

@@ -1,0 +1,6 @@
+qcount mode=vecdot k=896 tokens=128 values=114688 checksum=0fa949f90134ad56
+kcount sym=ggml_quantize_mat_q8_0_4x1 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_quantize_mat_q8_0_4x4 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=quantize_row_q8_0 total=77952 scalar=38272 vsetvl=10880 vmem=7168 vother=21632
+kcount sym=roundf total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=__roundf total=0 scalar=0 vsetvl=0 vmem=0 vother=0

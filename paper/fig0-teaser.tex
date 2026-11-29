@@ -1,0 +1,37 @@
+% Trial teaser figure (Section I). Data: paper/data/teaser.csv, made by
+% kernel-study/determinism/teaser_data.py from results/determinism/20261112T*-pr-* (q14 run).
+% Letters: identical 64-token greedy text within one prompt <=> same letter.
+% Needs \usepackage{tikz}.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=0.6cm, y=0.29cm,
+  tA/.style={fill=blue!22}, tB/.style={fill=orange!38}, tC/.style={fill=green!28},
+  tD/.style={fill=purple!25}, tE/.style={fill=red!22}]
+\newcommand{\tc}[3]{\node[draw=white, line width=0.6pt, minimum width=0.6cm, minimum height=0.27cm, inner sep=0pt, t#3] at (#1,-#2) {#3};}
+% headers
+\node[font=\scriptsize\bfseries] at (2.5,1.0) {Upstream};
+\node[font=\scriptsize\bfseries] at (5.55,1.0) {Contract};
+\foreach \x/\v in {1/128,2/256,3/512,4/1024,5/128,6/1024} \node at (\x,0.15) {\v};
+\node[anchor=east] at (0.4,0.15) {VLEN};
+\node[align=center] at (7.45,0.55) {first\\split};
+\draw[gray!70] (4.5,0.5) -- (4.5,-10.5);
+% rows: prompt, upstream 128/256/512/1024, contract 128/1024, first divergence step
+\foreach \r/\p/\a/\b/\c/\d/\e/\f/\s in {
+  1/android/A/B/C/D/E/E/6,
+  2/multimodal/A/B/C/D/E/E/0,
+  3/autoparser/A/B/A/C/C/C/2,
+  4/build-s390x/A/A/B/C/D/D/1,
+  5/multi-gpu/A/B/C/A/D/D/8,
+  6/preset/A/B/C/A/A/A/0,
+  7/ops/A/B/B/B/B/B/50,
+  8/speculative/A/A/B/A/A/A/15,
+  9/function-calling/A/A/A/A/B/B/--,
+  10/docker/A/A/A/A/A/A/--} {
+  \node[anchor=east] at (0.4,-\r) {\p};
+  \tc{1}{\r}{\a}\tc{2}{\r}{\b}\tc{3}{\r}{\c}\tc{4}{\r}{\d}\tc{5}{\r}{\e}\tc{6}{\r}{\f}
+  \node at (7.45,-\r) {\s};
+}
+\end{tikzpicture}
+\caption{Greedy text over 64 tokens for ten prompts (QEMU, Qwen2.5-0.5B Q8\_0, FA off, 4 threads), one static binary per build. Equal letters in a row mean identical text. Upstream also produced four logit files per prompt; the contract produced one. \emph{First split}: first step at which upstream texts differ.}
+\label{fig:teaser}
+\end{figure}

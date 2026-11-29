@@ -1,0 +1,25 @@
+# Phase 1 (bit identity) on BSC HCA silicon, 2026-11-19. Transcribed from the terminal output the user pasted; the raw
+# out/ dirs are still on the cluster at ~/hw-bundle/out/ (to be copied back).
+# Same bundle on both: logit-dump sha256 bad9a33ddad116c2e40ac850499c4715985cdf5da57c6a5dabb5287a88a542be (static, GCC 14 cross),
+# model ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e, prompt 02c6d746d5d1de97adc46448b9db3d97c7b4bc7c60f0dabe12500a672c8d6af1, N_GEN=8.
+# Times are single wall-clock runs, not benchmarks.
+node,cpu,vlen,kernel,slurm_job,cell,ms,logits_sha256_16
+bananaf3-3,SpacemiT X60,256,6.6.87+,337752,modeforce-ub128-t1-det1-fa0,43092,34a04862ab2a7be1
+bananaf3-3,SpacemiT X60,256,6.6.87+,337752,modeforce-ub128-t4-det1-fa0,15940,34a04862ab2a7be1
+bananaf3-3,SpacemiT X60,256,6.6.87+,337752,modeforce-ub1-t4-det1-fa0,26986,34a04862ab2a7be1
+bananaf3-3,SpacemiT X60,256,6.6.87+,337752,modeforce-ub7-t4-det1-fa0,17730,34a04862ab2a7be1
+bananaf3-3,SpacemiT X60,256,6.6.87+,337752,modeforce-ub128-t4-det1-fa1,15386,cc37083cca94f213
+bananaf3-3,SpacemiT X60,256,6.6.87+,337752,mode0-ub128-t1-det0-fa0,79945,1f0dec9868b61d76
+bananaf3-3,SpacemiT X60,256,6.6.87+,337752,mode0-ub128-t4-det0-fa0,20356,1f0dec9868b61d76
+fireflyk3-1,SpacemiT X100,256,6.18.3,337757,modeforce-ub128-t1-det1-fa0,11783,34a04862ab2a7be1
+fireflyk3-1,SpacemiT X100,256,6.18.3,337757,modeforce-ub128-t4-det1-fa0,6820,34a04862ab2a7be1
+fireflyk3-1,SpacemiT X100,256,6.18.3,337757,modeforce-ub1-t4-det1-fa0,12105,34a04862ab2a7be1
+fireflyk3-1,SpacemiT X100,256,6.18.3,337757,modeforce-ub7-t4-det1-fa0,7431,34a04862ab2a7be1
+fireflyk3-1,SpacemiT X100,256,6.18.3,337757,modeforce-ub128-t4-det1-fa1,6973,cc37083cca94f213
+fireflyk3-1,SpacemiT X100,256,6.18.3,337757,mode0-ub128-t1-det0-fa0,18602,1f0dec9868b61d76
+fireflyk3-1,SpacemiT X100,256,6.18.3,337757,mode0-ub128-t4-det0-fa0,7896,1f0dec9868b61d76
+# Cross-check (2026-11-19, after the silicon runs): upstream mode0/det0 at VLEN 256 in QEMU, same binary/model/prompt:
+#   stock QEMU 8.2.2 (sequential vfredusum):  ee6bb7cc807addf0 (t1 and t4)  results/conformance/20261119T194325Z-model-stock-vlen256-upstream
+#   tree QEMU (qemu-fuzz, fuzzing off):        b9c87d5ddada0fcb               results/determinism/20261112T182525Z-fz-base-fa0
+#   SpacemiT X60 and X100 silicon:             1f0dec9868b61d76
+# => three different upstream files at the same VLEN 256; the contract gives 34a04862ab2a7be1 on all of them.

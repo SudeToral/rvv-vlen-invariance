@@ -1,0 +1,15 @@
+# Two-model silicon identity run (models2.sbatch, no timing), 2026-11-20 21:29-21:33Z.
+# Binary: logit-dump abl build (bad9a33d...), N_GEN 8, prompt 02c6d746. Predictions: hw/expected.txt (written before the run).
+# Raw outputs copied to raw/ (1.3 GB) 2026-11-21; all 16 logits.f32 re-hashed on the Mac, identical to the BSC summaries.
+model,cell,x60,x100,qemu_ref,match
+qwen-q4_0,modeforce-ub128-t4-det1-fa0,debace8829e781b6,debace8829e781b6,debace8829e781b6,yes
+qwen-q4_0,modeforce-ub1-t4-det1-fa0,debace8829e781b6,debace8829e781b6,debace8829e781b6,yes
+qwen-q4_0,modeforce-ub128-t4-det1-fa1,667cce30ffbeb2bb,667cce30ffbeb2bb,667cce30ffbeb2bb,yes
+qwen-q4_0,mode0-ub128-t4-det0-fa0,96296eff62ed8234,96296eff62ed8234,31be88a9c0c1bcae(stock QEMU VLEN256),no
+llama-3.2-1b-q8_0,modeforce-ub128-t4-det1-fa0,5dc742a1eaffeeaa,5dc742a1eaffeeaa,5dc742a1eaffeeaa,yes
+llama-3.2-1b-q8_0,modeforce-ub1-t4-det1-fa0,5dc742a1eaffeeaa,5dc742a1eaffeeaa,5dc742a1eaffeeaa,yes
+llama-3.2-1b-q8_0,modeforce-ub128-t4-det1-fa1,c6e096ce85d42b78,c6e096ce85d42b78,c6e096ce85d42b78,yes
+llama-3.2-1b-q8_0,mode0-ub128-t4-det0-fa0,aa6fb1342334edf0,aa6fb1342334edf0,bee1011f22b15c81(stock QEMU VLEN256),no
+# Contract: 6/6 cells per board equal the pre-registered QEMU hashes (12/12 total), incl. batch invariance ub1 vs ub128.
+# Upstream: X60 == X100 (same vendor), but both differ from stock QEMU at the same VLEN -> same pattern as Qwen Q8_0.
+# QEMU refs: results/conformance/20261120T190102Z-model-stock-vlen256-upstream-{q4,llama}.

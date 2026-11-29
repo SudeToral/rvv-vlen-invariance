@@ -1,0 +1,213 @@
+--- a/ggml/src/ggml-cpu/arch/riscv/quants.c
++++ b/ggml/src/ggml-cpu/arch/riscv/quants.c
+@@ -219,7 +219,7 @@
+ 
+ //===================================== Dot products =================================
+ 
+-void ggml_vec_dot_q4_0_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
++static NOINLINE void ggml_vec_dot_q4_0_q8_0_scheduled_vl128(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+ #if defined(__riscv_v)
+     const int qk = QK8_0;
+     const int nb = n / qk;
+@@ -239,6 +239,63 @@
+ 
+     size_t vl = qk / 2;
+ 
++    for (; ib + 1 < nb; ib += 2) {
++        // load elements
++        vuint8m1_t tx_a = __riscv_vle8_v_u8m1(x[ib].qs, vl);
++
++        vint8m1_t y0_a = __riscv_vle8_v_i8m1(y[ib].qs, vl);
++        vint8m1_t y1_a = __riscv_vle8_v_i8m1(y[ib].qs+16, vl);
++
++        // mask and store lower part of x, and then upper part
++        vuint8m1_t x_a_a = __riscv_vand_vx_u8m1(tx_a, 0x0F, vl);
++        vuint8m1_t x_l_a = __riscv_vsrl_vx_u8m1(tx_a, 0x04, vl);
++
++        vint8m1_t x_ai_a = __riscv_vreinterpret_v_u8m1_i8m1(x_a_a);
++        vint8m1_t x_li_a = __riscv_vreinterpret_v_u8m1_i8m1(x_l_a);
++
++        // subtract offset
++        vint8m1_t v0_a = __riscv_vsub_vx_i8m1(x_ai_a, 8, vl);
++        vint8m1_t v1_a = __riscv_vsub_vx_i8m1(x_li_a, 8, vl);
++
++        vint16m2_t vec_mul1_a = __riscv_vwmul_vv_i16m2(v0_a, y0_a, vl);
++        vint16m2_t vec_mul2_a = __riscv_vwmacc_vv_i16m2(vec_mul1_a, v1_a, y1_a, vl);
++
++        vint32m1_t vec_zero_a = __riscv_vmv_v_x_i32m1(0, vl);
++        vint32m1_t vs2_a = __riscv_vwredsum_vs_i16m2_i32m1(vec_mul2_a, vec_zero_a, vl);
++
++        // load elements
++        vuint8m1_t tx_b = __riscv_vle8_v_u8m1(x[ib + 1].qs, vl);
++
++        vint8m1_t y0_b = __riscv_vle8_v_i8m1(y[ib + 1].qs, vl);
++        vint8m1_t y1_b = __riscv_vle8_v_i8m1(y[ib + 1].qs+16, vl);
++
++        // mask and store lower part of x, and then upper part
++        vuint8m1_t x_a_b = __riscv_vand_vx_u8m1(tx_b, 0x0F, vl);
++        vuint8m1_t x_l_b = __riscv_vsrl_vx_u8m1(tx_b, 0x04, vl);
++
++        vint8m1_t x_ai_b = __riscv_vreinterpret_v_u8m1_i8m1(x_a_b);
++        vint8m1_t x_li_b = __riscv_vreinterpret_v_u8m1_i8m1(x_l_b);
++
++        // subtract offset
++        vint8m1_t v0_b = __riscv_vsub_vx_i8m1(x_ai_b, 8, vl);
++        vint8m1_t v1_b = __riscv_vsub_vx_i8m1(x_li_b, 8, vl);
++
++        vint16m2_t vec_mul1_b = __riscv_vwmul_vv_i16m2(v0_b, y0_b, vl);
++        vint16m2_t vec_mul2_b = __riscv_vwmacc_vv_i16m2(vec_mul1_b, v1_b, y1_b, vl);
++
++        vint32m1_t vec_zero_b = __riscv_vmv_v_x_i32m1(0, vl);
++        vint32m1_t vs2_b = __riscv_vwredsum_vs_i16m2_i32m1(vec_mul2_b, vec_zero_b, vl);
++
++        // Keep both reductions ahead of either scalar extraction.
++        // Register dependencies only: no instruction or memory barrier.
++        __asm__("" : "+vr"(vs2_a), "+vr"(vs2_b));
++        int sumi_a = __riscv_vmv_x_s_i32m1_i32(vs2_a);
++
++        int sumi_b = __riscv_vmv_x_s_i32m1_i32(vs2_b);
++
++        sumf += sumi_a*GGML_CPU_FP16_TO_FP32(x[ib].d)*GGML_CPU_FP16_TO_FP32(y[ib].d);
++        sumf += sumi_b*GGML_CPU_FP16_TO_FP32(x[ib + 1].d)*GGML_CPU_FP16_TO_FP32(y[ib + 1].d);
++    }
+     for (; ib < nb; ++ib) {
+         // load elements
+         vuint8m1_t tx = __riscv_vle8_v_u8m1(x[ib].qs, vl);
+@@ -267,8 +324,136 @@
+ 
+         sumf += sumi*GGML_CPU_FP16_TO_FP32(x[ib].d)*GGML_CPU_FP16_TO_FP32(y[ib].d);
+     }
+-
+     *s = sumf;
++#else
++    ggml_vec_dot_q4_0_q8_0_generic(n, s, bs, vx, bx, vy, by, nrc);
++#endif
++}
++
++static NOINLINE void ggml_vec_dot_q4_0_q8_0_scheduled_vl256(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
++#if defined(__riscv_v)
++    const int qk = QK8_0;
++    const int nb = n / qk;
++
++    assert(n % qk == 0);
++    assert(nrc == 1);
++    UNUSED(nrc);
++    UNUSED(bx);
++    UNUSED(by);
++    UNUSED(bs);
++
++    const block_q4_0 * GGML_RESTRICT x = vx;
++    const block_q8_0 * GGML_RESTRICT y = vy;
++
++    int ib = 0;
++    float sumf = 0;
++
++    size_t vl = qk / 2;
++
++    for (; ib + 1 < nb; ib += 2) {
++        // load elements
++        vuint8mf2_t tx_a = __riscv_vle8_v_u8mf2(x[ib].qs, vl);
++
++        vint8mf2_t y0_a = __riscv_vle8_v_i8mf2(y[ib].qs, vl);
++        vint8mf2_t y1_a = __riscv_vle8_v_i8mf2(y[ib].qs+16, vl);
++
++        // mask and store lower part of x, and then upper part
++        vuint8mf2_t x_a_a = __riscv_vand_vx_u8mf2(tx_a, 0x0F, vl);
++        vuint8mf2_t x_l_a = __riscv_vsrl_vx_u8mf2(tx_a, 0x04, vl);
++
++        vint8mf2_t x_ai_a = __riscv_vreinterpret_v_u8mf2_i8mf2(x_a_a);
++        vint8mf2_t x_li_a = __riscv_vreinterpret_v_u8mf2_i8mf2(x_l_a);
++
++        // subtract offset
++        vint8mf2_t v0_a = __riscv_vsub_vx_i8mf2(x_ai_a, 8, vl);
++        vint8mf2_t v1_a = __riscv_vsub_vx_i8mf2(x_li_a, 8, vl);
++
++        vint16m1_t vec_mul1_a = __riscv_vwmul_vv_i16m1(v0_a, y0_a, vl);
++        vint16m1_t vec_mul2_a = __riscv_vwmacc_vv_i16m1(vec_mul1_a, v1_a, y1_a, vl);
++
++        vint32m1_t vec_zero_a = __riscv_vmv_v_x_i32m1(0, vl);
++        vint32m1_t vs2_a = __riscv_vwredsum_vs_i16m1_i32m1(vec_mul2_a, vec_zero_a, vl);
++
++        // load elements
++        vuint8mf2_t tx_b = __riscv_vle8_v_u8mf2(x[ib + 1].qs, vl);
++
++        vint8mf2_t y0_b = __riscv_vle8_v_i8mf2(y[ib + 1].qs, vl);
++        vint8mf2_t y1_b = __riscv_vle8_v_i8mf2(y[ib + 1].qs+16, vl);
++
++        // mask and store lower part of x, and then upper part
++        vuint8mf2_t x_a_b = __riscv_vand_vx_u8mf2(tx_b, 0x0F, vl);
++        vuint8mf2_t x_l_b = __riscv_vsrl_vx_u8mf2(tx_b, 0x04, vl);
++
++        vint8mf2_t x_ai_b = __riscv_vreinterpret_v_u8mf2_i8mf2(x_a_b);
++        vint8mf2_t x_li_b = __riscv_vreinterpret_v_u8mf2_i8mf2(x_l_b);
++
++        // subtract offset
++        vint8mf2_t v0_b = __riscv_vsub_vx_i8mf2(x_ai_b, 8, vl);
++        vint8mf2_t v1_b = __riscv_vsub_vx_i8mf2(x_li_b, 8, vl);
++
++        vint16m1_t vec_mul1_b = __riscv_vwmul_vv_i16m1(v0_b, y0_b, vl);
++        vint16m1_t vec_mul2_b = __riscv_vwmacc_vv_i16m1(vec_mul1_b, v1_b, y1_b, vl);
++
++        vint32m1_t vec_zero_b = __riscv_vmv_v_x_i32m1(0, vl);
++        vint32m1_t vs2_b = __riscv_vwredsum_vs_i16m1_i32m1(vec_mul2_b, vec_zero_b, vl);
++
++        // Keep both reductions ahead of either scalar extraction.
++        // Register dependencies only: no instruction or memory barrier.
++        __asm__("" : "+vr"(vs2_a), "+vr"(vs2_b));
++        int sumi_a = __riscv_vmv_x_s_i32m1_i32(vs2_a);
++
++        int sumi_b = __riscv_vmv_x_s_i32m1_i32(vs2_b);
++
++        sumf += sumi_a*GGML_CPU_FP16_TO_FP32(x[ib].d)*GGML_CPU_FP16_TO_FP32(y[ib].d);
++        sumf += sumi_b*GGML_CPU_FP16_TO_FP32(x[ib + 1].d)*GGML_CPU_FP16_TO_FP32(y[ib + 1].d);
++    }
++    for (; ib < nb; ++ib) {
++        // load elements
++        vuint8mf2_t tx = __riscv_vle8_v_u8mf2(x[ib].qs, vl);
++
++        vint8mf2_t y0 = __riscv_vle8_v_i8mf2(y[ib].qs, vl);
++        vint8mf2_t y1 = __riscv_vle8_v_i8mf2(y[ib].qs+16, vl);
++
++        // mask and store lower part of x, and then upper part
++        vuint8mf2_t x_a = __riscv_vand_vx_u8mf2(tx, 0x0F, vl);
++        vuint8mf2_t x_l = __riscv_vsrl_vx_u8mf2(tx, 0x04, vl);
++
++        vint8mf2_t x_ai = __riscv_vreinterpret_v_u8mf2_i8mf2(x_a);
++        vint8mf2_t x_li = __riscv_vreinterpret_v_u8mf2_i8mf2(x_l);
++
++        // subtract offset
++        vint8mf2_t v0 = __riscv_vsub_vx_i8mf2(x_ai, 8, vl);
++        vint8mf2_t v1 = __riscv_vsub_vx_i8mf2(x_li, 8, vl);
++
++        vint16m1_t vec_mul1 = __riscv_vwmul_vv_i16m1(v0, y0, vl);
++        vint16m1_t vec_mul2 = __riscv_vwmacc_vv_i16m1(vec_mul1, v1, y1, vl);
++
++        vint32m1_t vec_zero = __riscv_vmv_v_x_i32m1(0, vl);
++        vint32m1_t vs2 = __riscv_vwredsum_vs_i16m1_i32m1(vec_mul2, vec_zero, vl);
++
++        int sumi = __riscv_vmv_x_s_i32m1_i32(vs2);
++
++        sumf += sumi*GGML_CPU_FP16_TO_FP32(x[ib].d)*GGML_CPU_FP16_TO_FP32(y[ib].d);
++    }
++    *s = sumf;
++#else
++    ggml_vec_dot_q4_0_q8_0_generic(n, s, bs, vx, bx, vy, by, nrc);
++#endif
++}
++
++#if defined(__riscv_v)
++typedef __typeof__(&ggml_vec_dot_q4_0_q8_0_scheduled_vl128) q4_row_dot_fn;
++static q4_row_dot_fn q4_row_dot_selected;
++
++__attribute__((constructor))
++static void select_q4_row_dot(void) {
++    q4_row_dot_selected = ggml_vec_dot_q4_0_q8_0_scheduled_vl128;
++}
++#endif
++
++void ggml_vec_dot_q4_0_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
++#if defined(__riscv_v)
++    q4_row_dot_selected(n, s, bs, vx, bx, vy, by, nrc);
+ #else
+     ggml_vec_dot_q4_0_q8_0_generic(n, s, bs, vx, bx, vy, by, nrc);
+ #endif

@@ -1,0 +1,16 @@
+v128-det1 output sha256: f54ad258d64265a9
+v128-det1: rvvaudit summary vlen=128 unordered=1144 ordered=948743 ordered_over_L=0 (vfredusum=1144 vfwredusum=0 vfredosum=694439 vfwredosum=254304) vsetvl=23006951 vsetvl_window=350867
+v128-det0 output sha256: 2580bb27c139a33c
+v128-det0: rvvaudit summary vlen=128 unordered=2042531 ordered=0 ordered_over_L=0 (vfredusum=1423515 vfwredusum=619016 vfredosum=0 vfwredosum=0) vsetvl=34284204 vsetvl_window=1469750
+v256-det1 output sha256: f54ad258d64265a9
+v256-det1: rvvaudit summary vlen=256 unordered=1144 ordered=821751 ordered_over_L=126992 (vfredusum=1144 vfwredusum=0 vfredosum=694439 vfwredosum=127312) vsetvl=14854730 vsetvl_window=299821
+v256-det0 output sha256: d9c817e4c52125e6
+v256-det0: rvvaudit summary vlen=256 unordered=1733183 ordered=0 ordered_over_L=0 (vfredusum=1423515 vfwredusum=309668 vfredosum=0 vfwredosum=0) vsetvl=20764718 vsetvl_window=1300791
+v512-det1 output sha256: f54ad258d64265a9
+v512-det1: rvvaudit summary vlen=512 unordered=1144 ordered=758287 ordered_over_L=63592 (vfredusum=1144 vfwredusum=0 vfredosum=694439 vfwredosum=63848) vsetvl=10959398 vsetvl_window=397751
+v512-det0 output sha256: 1661bbee07629d10
+v512-det0: rvvaudit summary vlen=512 unordered=1578541 ordered=0 ordered_over_L=0 (vfredusum=1423515 vfwredusum=155026 vfredosum=0 vfwredosum=0) vsetvl=21190426 vsetvl_window=893154
+v1024-det1 output sha256: f54ad258d64265a9
+v1024-det1: rvvaudit summary vlen=1024 unordered=1144 ordered=726571 ordered_over_L=31972 (vfredusum=1144 vfwredusum=0 vfredosum=694439 vfwredosum=32132) vsetvl=8885803 vsetvl_window=206826
+v1024-det0 output sha256: 5808a82a0e6969af
+v1024-det0: rvvaudit summary vlen=1024 unordered=1501236 ordered=0 ordered_over_L=0 (vfredusum=1423515 vfwredusum=77721 vfredosum=0 vfwredosum=0) vsetvl=18934430 vsetvl_window=476081

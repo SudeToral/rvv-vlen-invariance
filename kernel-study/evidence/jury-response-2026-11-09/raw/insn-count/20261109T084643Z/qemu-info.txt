@@ -1,0 +1,5 @@
+qemu: /home/sudetoral.linux/src/qemu-zvq/build/qemu-riscv64
+qemu-riscv64 version 8.2.2
+qemu_sha256: 5c3c5de8f19f2d46cd83ed5ae3fc32329b5d0daedd51d56f24e33b2856a87e3b
+extra_cpu: x-zvqdotq=true
+apply-qemu.py_sha256: 11aa98e796ccbeea7f297420794402fbd8cca991c98a252d09dcb4c4090f4985

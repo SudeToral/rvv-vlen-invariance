@@ -1,0 +1,1 @@
+driver kernel=vlaw vlen=256 rows=1536 k=8960 tokens=128 nth=4 macs=293601280 checksum=-1244.35

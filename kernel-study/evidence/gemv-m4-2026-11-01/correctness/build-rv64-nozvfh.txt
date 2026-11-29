@@ -1,0 +1,8 @@
+date_utc: 2026-11-01T19:50:17Z
+llama_build: rv64-nozvfh (212cda60b62d311b37221c145bec56ad532a02a1e015c44cd1fb1e3a434ee8c5 libggml-cpu.a)
+source: 31385c9cebf9e5271a38e14c26e5df6dd93718b1
+compiler: riscv64-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+kernel_flags: -O2 -g -march=rv64gcv -mabi=lp64d
+harness_flags: -O2 -g -march=rv64gcv_zfh -mabi=lp64d 
+harness_sha256: 5fdbbcc4c027f350e7db0b327e14bfd36270111ce50724152beb339d051be89b
+vla_q8_o_sha256: d50e23af199786750a2b7a14d8a66e5b6ec9d07a409a5d0acd35844ca2a6e42f

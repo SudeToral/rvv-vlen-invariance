@@ -1,0 +1,18 @@
+
+UTC 2026-11-26T06:45:32Z
+bananaf3-1
+Linux bananaf3-1 6.6.87+ #1 SMP PREEMPT_DYNAMIC Fri Jun 19 01:09:01 CEST 2026 riscv64 riscv64 riscv64 GNU/Linux
+pid 2662593's current affinity list: 0-7
+CPU SOCKET CORE L1d:L1i:L2 ONLINE    MAXMHZ   MINMHZ       MHZ
+  0      0    0 0:0:0         yes 1600.0000 614.4000 1600.0000
+  1      0    1 1:1:0         yes 1600.0000 614.4000 1600.0000
+  2      0    2 2:2:0         yes 1600.0000 614.4000 1600.0000
+  3      0    3 3:3:0         yes 1600.0000 614.4000 1600.0000
+  4      0    4 4:4:1         yes 1600.0000 614.4000 1600.0000
+  5      0    5 5:5:1         yes 1600.0000 614.4000 1600.0000
+  6      0    6 6:6:1         yes 1600.0000 614.4000 1600.0000
+  7      0    7 7:7:1         yes 1600.0000 614.4000 1600.0000
+/sys/devices/system/cpu/cpu0/topology/cluster_id 0
+/sys/devices/system/cpu/cpu0/topology/cluster_cpus_list 0-3
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 1600000

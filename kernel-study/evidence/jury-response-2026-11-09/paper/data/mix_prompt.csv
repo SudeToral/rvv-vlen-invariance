@@ -1,0 +1,99 @@
+kernel,vlen,group,instr_per_mac,source
+q4ih,128,scalar,0.0940750553494408,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,128,vsetvl,0.004405537430120975,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,128,vload/store,0.012339066485969387,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,128,int mul/add,0.06494140625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,128,unpack,0.02490234375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,128,fp fold,0.00634765625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,128,other vector,0.004416537122661565,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,256,scalar,0.0474407705319982,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,256,vsetvl,0.002202770336955583,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,256,vload/store,0.006169533242984694,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,256,int mul/add,0.032470703125,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,256,unpack,0.012451171875,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,256,fp fold,0.003173828125,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,256,other vector,0.0022082685613307824,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,1024,scalar,0.023652889290634468,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,1024,vsetvl,0.0006158562744555831,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,1024,vload/store,0.0020861982488307824,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,1024,int mul/add,0.0162353515625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,1024,unpack,0.0062255859375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,1024,fp fold,0.0015869140625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4ih,1024,other vector,0.0011151372169961734,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,128,scalar,0.38345025510204084,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,128,vsetvl,0.09445418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,128,vload/store,0.09375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,128,int mul/add,0.15625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,128,unpack,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,128,fp fold,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,128,other vector,0.03195418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,256,scalar,0.38345025510204084,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,256,vsetvl,0.09445418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,256,vload/store,0.09375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,256,int mul/add,0.15625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,256,unpack,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,256,fp fold,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,256,other vector,0.03195418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,1024,scalar,0.38345025510204084,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,1024,vsetvl,0.09445418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,1024,vload/store,0.09375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,1024,int mul/add,0.15625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,1024,unpack,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,1024,fp fold,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4vd,1024,other vector,0.03195418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4x16,256,scalar,0.09142131545916707,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4x16,256,vsetvl,0.0014648534813705757,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4x16,256,vload/store,0.00834479299532313,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4x16,256,int mul/add,0.064453125,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4x16,256,unpack,0.0234375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4x16,256,fp fold,0.005859375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+q4x16,256,other vector,0.003950268232903513,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,128,scalar,0.35290444302721086,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,128,vsetvl,0.09445418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,128,vload/store,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,128,int mul/add,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,128,unpack,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,128,fp fold,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,128,other vector,0.03195418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,256,scalar,0.35290444302721086,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,256,vsetvl,0.09445418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,256,vload/store,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,256,int mul/add,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,256,unpack,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,256,fp fold,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,256,other vector,0.03195418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,1024,scalar,0.35290444302721086,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,1024,vsetvl,0.09445418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,1024,vload/store,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,1024,int mul/add,0.0625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,1024,unpack,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,1024,fp fold,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vecdot,1024,other vector,0.03195418792517007,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,128,scalar,0.1236119878535368,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,128,vsetvl,0.0020374424603520607,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,128,vload/store,0.021314140890731293,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,128,int mul/add,0.06298828125,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,128,unpack,0.01708984375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,128,fp fold,0.00634765625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,128,other vector,0.002536073022959184,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,256,scalar,0.06335876669202532,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,256,vsetvl,0.00101904804203786,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,256,vload/store,0.010657070445365647,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,256,int mul/add,0.031494140625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,256,unpack,0.008544921875,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,256,fp fold,0.003173828125,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,256,other vector,0.001268036511479592,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,1024,scalar,0.031458373783397026,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,1024,vsetvl,0.0005098508328807598,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,1024,vload/store,0.00418464504942602,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,1024,int mul/add,0.0157470703125,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,1024,unpack,0.0042724609375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,1024,fp fold,0.0015869140625,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+vlaxh,1024,other vector,0.0006422704579878827,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+x16,256,scalar,0.1153689922929621,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+x16,256,vsetvl,0.03271485023758038,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+x16,256,vload/store,0.01615729299532313,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+x16,256,int mul/add,0.125,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+x16,256,unpack,0.0,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+x16,256,fp fold,0.005859375,kernel-study/results/insn-count/20261109T083413Z/mix.csv
+x16,256,other vector,0.06449714323290351,kernel-study/results/insn-count/20261109T083413Z/mix.csv

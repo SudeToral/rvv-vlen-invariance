@@ -1,0 +1,4 @@
+VLEN=128
+  Q4_0 high-sum      cases=1344  outputs=221184    not bit-identical=0        max rel diff=0
+  Q4_0 hi-sum FP16   cases=1344  outputs=221184    not bit-identical=0        max rel diff=0
+  vec_dot q4 hi-sum  cases=56    outputs=9216      not bit-identical=0        max rel diff=0

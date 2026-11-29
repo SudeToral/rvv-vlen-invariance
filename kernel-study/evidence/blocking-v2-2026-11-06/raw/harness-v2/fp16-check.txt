@@ -1,0 +1,1 @@
+no scalar FP16 or FP16<->FP32 vector conversion instructions in vla_q8.o

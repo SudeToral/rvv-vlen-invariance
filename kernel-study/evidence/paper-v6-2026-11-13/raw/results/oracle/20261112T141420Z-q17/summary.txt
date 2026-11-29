@@ -1,0 +1,10 @@
+vlen256-mode0-det0-fa0: 1584 s, logits sha256 723ed38a1c213dae, dump 57M
+vlen128-mode0-det0-fa0: 7560 s, logits sha256 02c7ffd48511f758, dump 143M
+vlen512-mode0-det0-fa0: 7987 s, logits sha256 330f04e1f17fc3ee, dump 143M
+vlen128-modeforce-det1-fa0: 1322 s, logits sha256 e31f76ba0ee53a6a, dump 57M
+vlen1024-mode0-det0-fa0: 5536 s, logits sha256 e4e4c1dd76695697, dump 143M
+vlen256-mode0-det0-fa1: 1843 s, logits sha256 2eafede76caf3d46, dump 32M
+vlen128-mode0-det0-fa1: 4554 s, logits sha256 d45b03e64593cb89, dump 118M
+vlen512-mode0-det0-fa1: 1663 s, logits sha256 313f89899f89f0f9, dump 118M
+vlen128-modeforce-det1-fa1: 379 s, logits sha256 0078165da242751a, dump 32M
+vlen1024-mode0-det0-fa1: 1533 s, logits sha256 320f642b4238ac4c, dump 118M

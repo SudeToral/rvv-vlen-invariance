@@ -1,0 +1,3 @@
+fireflyk3-1
+pid 3027575's current affinity list: 0-7
+Linux fireflyk3-1 6.18.3 #6 SMP PREEMPT_DYNAMIC Fri Jul 31 00:42:00 CST 2026 riscv64 GNU/Linux

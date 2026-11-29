@@ -1,0 +1,7 @@
+scalar: add addi addiw addw and andi auipc beq beqz bge bgeu bgtz blez blt bltu bne bnez divu divw fcvt.s.h fcvt.s.w fld flh flw fmadd.s fmul.s fmv.w.x fsd fsw j jal jalr lb lbu ld lhu li lui lw mul mulhu mulw mv or ret sd sext.w slli slliw sltiu sraiw srli srliw sub subw sw xor
+vsetvl: vsetivli vsetvli
+vload/store: vle16.v vle32.v vle8.v vse32.v
+int mul/add: vadd.vi vwadd.vv vwadd.wv vwmacc.vv vwmacc.vx vwmul.vv vwmul.vx vwredsum.vs
+unpack: vand.vi vand.vx vor.vx vsext.vf2 vsll.vi vsra.vi vsrl.vi
+fp fold: vfcvt.f.x.v vfmacc.vf vfmacc.vv vfmul.vf vfmul.vv vfwmul.vf
+other vector: vmseq.vx vmv.v.i vmv.x.s vmv1r.v vmv2r.v vmv4r.v

@@ -1,0 +1,262 @@
+repack: repack tensor  with q8_0_64x1
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+PASS rows=128   k=896   tokens=1    nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=1    nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=2    nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=2    nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=3    nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=3    nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=4    nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=4    nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=5    nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=5    nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=9    nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=9    nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=64   nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=64   nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=130  nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=128   k=896   tokens=130  nth=4  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=1    nth=1  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=1    nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=2    nth=1  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=2    nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=3    nth=1  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=3    nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=4    nth=1  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=4    nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=5    nth=1  buffer 903168 (want >= 903168)  mismatches=889 (tie tokens 1, unexplained 0) max rel 0.353
+PASS rows=896   k=896   tokens=5    nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=9    nth=1  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=9    nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=64   nth=1  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=64   nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=130  nth=1  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=896   tokens=130  nth=4  buffer 903168 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+rel 0
+PASS rows=4864  k=896   tokens=1    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=1    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=2    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=2    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=3    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=3    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=4    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=4    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=5    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=5    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=9    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=9    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=64   nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=64   nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=130  nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=4864  k=896   tokens=130  nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=1    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=1    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=2    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=2    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=3    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=3    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=4    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=4    nth=4  buffer 4902912 (want >= 4902912)  mismatches=890 (tie tokens 1, unexplained 0) max rel 0.0489
+PASS rows=896   k=4864  tokens=5    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=5    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=9    nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=9    nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=64   nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=64   nth=4  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=130  nth=1  buffer 4902912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=896   k=4864  tokens=130  nth=4  buffer 490repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+2912 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=1    nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=1    nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=2    nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=2    nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=3    nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=3    nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=4    nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=4    nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=5    nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=5    nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=9    nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=9    nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=64   nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=64   nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=130  nth=1  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=1536  k=1536  tokens=130  nth=4  buffer 2654208 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=1    nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=1    nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=2    nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=2    nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=3    nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=3    nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=4    nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=4    nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=5    nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=5    nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=9    nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=9    nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=64   nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=64   nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1536  tokens=130  nth=1  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=256   k=1repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+536  tokens=130  nth=4  buffer 442368 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=1    nth=1  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=1    nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=2    nth=1  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=2    nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=3    nth=1  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=3    nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=4    nth=1  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=4    nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=5    nth=1  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=5    nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=9    nth=1  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=9    nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=64   nth=1  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=64   nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=2048  tokens=130  nth=1  buffer 4718592 (want >= 4718592)  mismatches=2038 (tie tokens 1, unexplained 0) max rel 261
+PASS rows=2048  k=2048  tokens=130  nth=4  buffer 4718592 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=1    nth=1  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=1    nth=4  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=2    nth=1  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=2    nth=4  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=3    nth=1  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=3    nth=4  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=4    nth=1  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=4    nth=4  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=5    nth=1  buffer 18874368 (want >= 18874368)  mismatches=2034 (tie tokens 1, unexplained 0) max rel 0.136
+PASS rows=2048  k=8192  tokens=5    nth=4  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=9    nth=1  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=9    nth=4  buffer 18874368 (want >= 18874368)  mismatches=2031 (tie tokens 1, unexplained 0) max rel 1.95
+PASS rows=2048  k=8192  tokens=64   nth=1  buffer 18874368 (want >= 18874368)  mismatches=2035 (tie tokens 1, unexplained 0) max rel 0.503
+PASS rows=2048  k=8192  tokens=64   nth=4  buffer 18874368 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS rows=2048  k=8192  tokens=130repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+  nth=1  buffer 18874368 (want >= 18874368)  mismatches=2031 (tie tokens 1, unexplained 0) max rel 2
+PASS rows=2048  k=8192  tokens=130  nth=4  buffer 18874368 (want >= 18874368)  mismatches=6098 (tie tokens 3, unexplained 0) max rel 1.69
+PASS rows=896   k=896   tokens=512  nth=4  buffer 903168 (want >= 903168)  mismatches=889 (tie tokens 1, unexplained 0) max rel 0.115
+PASS rows=1536  k=8960  tokens=132  nth=4  buffer 15482880 (want >= 15482880)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0
+PASS: 130/130 cases

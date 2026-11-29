@@ -1,0 +1,6 @@
+vlen256-zvfh1-mode0-ub128-t4-h0-det0: 915 s, logits sha256 fcddbf6105572abf
+vlen128-zvfh1-mode0-ub128-t4-h0-det0: 1545 s, logits sha256 a1f5e68aab698fd8
+vlen512-zvfh1-mode0-ub128-t4-h0-det0: 1554 s, logits sha256 a7457a80e99e66aa
+vlen1024-zvfh1-mode0-ub128-t4-h0-det0: 1555 s, logits sha256 69702a26c7d225f6
+vlen128-zvfh1-modeforce-ub128-t4-h0-det1: 692 s, logits sha256 edfb6f815e70dc17
+vlen1024-zvfh1-modeforce-ub128-t4-h0-det1: 203 s, logits sha256 edfb6f815e70dc17

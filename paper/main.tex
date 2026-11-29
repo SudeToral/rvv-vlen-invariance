@@ -1,0 +1,360 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+\title{From Batch Invariance to Vector-Length Invariance:\\
+Bit-Reproducible LLM Inference on\\
+RISC-V Vectors}
+\author{
+\IEEEauthorblockN{Sude Toral}
+\IEEEauthorblockA{Izmir Institute of Technology\\
+\.{I}zmir, T\"{u}rkiye\\
+\href{mailto:sudetoral@std.iyte.edu.tr}{sudetoral@std.iyte.edu.tr}}
+\and
+\IEEEauthorblockN{Duygu Ba\c{s}e\u{g}mez}
+\IEEEauthorblockA{Izmir Institute of Technology\\
+\.{I}zmir, T\"{u}rkiye\\
+\href{mailto:duygubasegmez@std.iyte.edu.tr}{duygubasegmez@std.iyte.edu.tr}}
+\and
+\IEEEauthorblockN{\.{I}lker Uluseri}
+\IEEEauthorblockA{Izmir Institute of Technology\\
+\.{I}zmir, T\"{u}rkiye\\
+\href{mailto:ilkeruluseri@std.iyte.edu.tr}{ilkeruluseri@std.iyte.edu.tr}}
+}
+\maketitle
+\begin{abstract}
+A statically linked RISC-V vector binary can run on cores with different vector widths (VLEN). With FP16 vector support enabled, upstream llama.cpp produced different next-token scores at each of four tested VLENs and different greedy text for eight of ten prompts. We trace these differences to floating-point addition order, activation rounding, and kernel selection. An opt-in contract fixes each output's arithmetic order while wider vectors compute more independent outputs at once. The same binary then produced bit-identical score files across VLEN 128--1024 in QEMU, batch sizes, thread counts, kernels, and reduction trees, with one reference per flash-attention setting, and three SpacemiT cores reproduced them. On two models without lane-capped reductions, the ordering rules added at most 0.015\% dynamic instructions on the same kernel paths. On X100, the contract build had 46--48\% lower prefill latency than upstream, mostly from our tiled weight kernel, and 7--11\% higher four-thread decode latency. With both Zvfh and the contract disabled, rescheduling exact integer work cut single-thread Q4\_0 decode latency by 8.0\% (tiled kernel) and 20.8\% (upstream row dot) and matched the baseline logits in our identity checks. We state the scope, including a signed-zero exception.
+\end{abstract}
+
+\begin{IEEEkeywords}
+RISC-V, vector-length-agnostic computing, bitwise reproducibility, LLM inference
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+A large language model (LLM) computes a score, or \textbf{logit}, for each possible next token. Exact logits are useful for regression testing and debugging across machines. Even a small score change can alter a greedy choice when two scores are close, and that choice changes the input to every later decode step.
+
+The RISC-V Vector extension (RVV) lets one binary run on cores with different vector-register widths, called \textbf{VLEN}. This portability creates a reproducibility problem. A wider vector may change which floating-point terms are added together first. For example, in FP32, $(10^{20} - 10^{20}) + 1$ gives 1, while $10^{20} + (-10^{20} + 1)$ gives 0. In the second expression, the 1 is lost when the inner sum is rounded. Batch size can similarly select a different routine with a different arithmetic order.
+
+\input{fig0-teaser.tex}
+
+We study this effect in llama.cpp \cite{llamacpp} on RVV 1.0 \cite{rvvspec}. With FP16 vector arithmetic (Zvfh), the upstream binary produced different logits across VLENs and often different text (Fig.~\ref{fig:teaser}), and a second legal reduction implementation changed the logits at the same VLEN. These differences complicate the use of an emulator output as the expected result for a board. Earlier discussions in llama.cpp focused on GPU determinism \cite{pr16016}, while the Arm SVE work described the arithmetic issue for scalable vectors \cite{sve}.
+
+Our goal is one reference logit file per model and input that every RVV 1.0 core reproduces, without giving up vector parallelism. Our design adapts batch invariance from GPU inference \cite{tml} to scalable vectors. Give each output a fixed arithmetic order. Where many outputs are independent, put different outputs in different lanes, so wider vectors process more outputs per instruction. Where a single output requires work across lanes, use fixed lane grouping and a specified final order.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item We locate the first upstream divergence and trace it to arithmetic order, quantization, or kernel selection.
+\item We design an opt-in RVV reproducibility contract and validate it at the kernel and model levels, including across physical cores.
+\item We measure the instruction cost of the ordering rules separately from the cost of selecting common paths, and measure latency on silicon.
+\item We build a portable tiled weight kernel and show with paired silicon ablations that scheduling exact integer work can speed up decode while preserving logit bits.
+\end{enumerate}
+
+\section{Background}
+
+\textbf{Vector length.} A program selects an element width (SEW) and a register grouping multiplier (LMUL). A vector instruction can process at most $\mathrm{VLMAX}=\mathrm{LMUL}\cdot\mathrm{VLEN}/\mathrm{SEW}$ elements. The program requests an application vector length (AVL), and the implementation supplies the active lane count \texttt{vl}. It equals AVL when AVL \ensuremath{\leq} VLMAX and VLMAX when AVL \ensuremath{\geq} 2 VLMAX. In between, the implementation may choose any integer from $\lceil \mathrm{AVL}/2 \rceil$ to VLMAX, consistently for the same configuration \cite{rvvspec}.
+
+\textbf{Reductions.} A reduction combines vector lanes to produce one output, such as a sum. RVV's \texttt{vfredosum} adds its inputs in a specified order. The unordered \texttt{vfredusum} permits an implementation-chosen reduction tree and wider intermediate precision under the specification's constraints \cite{rvvspec}.
+
+\textbf{llama.cpp.} Q8\_0 weights store 32 signed 8-bit values and one FP16 scale per block. Q4\_0 uses 4-bit values. The CPU quantizes the input activations to Q8\_0 and computes either tiled matrix products or a separate \texttt{vec\_dot} for each output. The integer product sum within a block can be exact. Converting, scaling, and accumulating block results in floating point introduces an order to preserve. Attention also contains FP16 matrix products and softmax reductions. We use \textbf{prefill} for processing the prompt and \textbf{decode} for generating new tokens.
+
+\section{Where upstream output diverges}
+
+We pinned llama.cpp revision \texttt{31385c9c}. A driver ran a 152-token documentation prompt and eight greedy decode steps on Qwen2.5-0.5B-Instruct Q8\_0. It wrote the 160 \ensuremath{\times} 151,936 FP32 logits and optionally hashed intermediate graph nodes. We compared complete files bit for bit and located the first differing node.
+
+With Zvfh, VLEN 128, 256, 512, and 1024 produced four different logit files (97--100\% of logits differed in the reported comparisons). Comparing hashed intermediate nodes between VLENs, the first differing node was layer 0's attention product $Q K^T$ at VLEN 128, 512, and 1024. At VLEN 256 it was the first weight multiplication, where upstream selects its 16x1 repack kernel with a different activation quantizer. A one-token batch can also select different code from a 128-token batch. We evaluate the pinned upstream path here and compare a later per-VLEN repack proposal \cite{pr20723} in Fig.~\ref{fig:kernel-cost}. In the tested build without Zvfh, upstream was VLEN-invariant under stock QEMU, with scalar FP16 dots and FP64 accumulation in the remaining unordered softmax and variance reductions.
+
+We also built a QEMU variant that uses a legal pairwise tree for unordered reductions. Relative to stock QEMU's sum order, it changed upstream's logits at the same VLEN (128 and 256), with unchanged greedy text over the eight generated tokens. These changes are allowed by RVV. Table I connects the observed sources to the design rules.
+
+\begin{table}[!t]
+\caption{Sources of output variation and corresponding rules}
+\label{tab:i}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\hsize=0.92375\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.19648\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.87977\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\hline
+\textbf{Source} & \textbf{Why outputs can differ} & \textbf{Rule} \\
+\hline
+Lane-local FP sums & A different lane count changes which terms each lane adds. & R1. Fixed lane grouping \\
+Unordered FP reduction & The implementation chooses the combination tree. & R2. Ordered combine \\
+FP16 attention products & Batch and VLEN change the reduction path. & R3. Fixed sum per output \\
+Activation quantization & Quantizers round ties differently. & R4. Common rounding \\
+Flash-attention dispatch & Batch and threads select different algorithms. & R5. Common path \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Design}
+
+\subsection{Keep each output's arithmetic fixed}
+
+Fig.~\ref{fig:lanes} shows the distinction. If lanes share a sum, changing the lane count can change the parentheses. If lanes own separate outputs, changing the lane count changes the number of simultaneous outputs and leaves their arithmetic unchanged. We use the second arrangement for matrix products and attention wherever independent outputs are plentiful. For operations such as normalization of a single row, we keep the work across lanes and pin how terms are grouped.
+
+\input{fig1-lanes.tex}
+
+\subsection{The reproducibility contract}
+
+\textbf{R1. Canonical lane grouping.} For remaining floating-point reductions across lanes, cap the active lane count at the capacity for VLEN 128. Term $j$ then lands in lane $j$ modulo the fixed lane count. This path covers F32 dots and normalization where applicable. The evaluated models did not execute a lane-capped loop.
+
+\textbf{R2. Ordered combination.} Use \texttt{vfredosum} to combine lane-local partial sums in order. Softmax and variance use the widening ordered form with FP64 sums. Only the final combination of lane-local partial sums is ordered by this instruction.
+
+\textbf{R3. Fixed sum per FP16 attention output.} For $Q K^T$ and the product of softmax weights with $V$, use one widening fused multiply-add (FMA) chain per output, iterating over the summed dimension in order. The FP16 product is exact in FP32. Lanes work across output rows, or across columns when the output block has too few rows to fill a vector. Batch size and lane count can change which outputs share a vector.
+
+\textbf{R4. Common activation rounding.} The RVV activation quantizers round ties away from zero, matching llama.cpp's scalar reference, independently of the floating-point rounding-mode register. With the same quantized activations and the same floating-point block folds, matrix-kernel selection can change performance while preserving output bits.
+
+\textbf{R5. Common flash-attention path.} Upstream can select a tiled, per-query, or split-KV path. The contract uses the tiled path for supported configurations and processes the valid query rows even in one-token decode. Its 64-query \ensuremath{\times} 64-key tiles keep a fixed key-tile size. Its matrix operations run across independent outputs, and online softmax uses a scalar maximum and an ordered FP64 sum carried across chunks. Quantized key/value caches and value head sizes not divisible by four take a fixed per-query path.
+
+\textbf{Scope.} \texttt{GGML\_RVV\_DET=1} targets bitwise repeatability for a fixed statically linked executable, model, inputs, and flash-attention setting, on the covered RVV 1.0 paths with VLEN \ensuremath{\geq} 128 and default rounding. The attention argument assumes finite keys and values. A constructed tiled-attention probe can produce either sign of an exact zero as batch or thread count changes, so the guarantee excludes that case. The reported model runs matched byte for byte, and we have no end-to-end evidence establishing whether the probe's sign difference can propagate to logits. BF16 dots, K-quants, and the separate SpacemiT kernels are outside the contract.
+
+\subsection{Portable quantized weight tiles}
+
+Weight tiling groups matrix rows by output. At model load, we pack groups of 64 weight rows block by block, placing the 64 FP16 scales together and storing the value for each position side by side across rows. All VLENs use this same layout and storage size. At run time, one vector load supplies weights for a slice of output rows. In the prompt kernel, that load serves four tokens. The software chooses a slice of VLEN/8 rows up to 512 bits, and VLEN/16 at 1024 bits, where 64 rows cap the slice. Fig.~\ref{fig:tile-sched}a shows one block of this layout. Because the contract fixes only floating-point order, neighboring blocks' exact integer work can be interleaved (Fig.~\ref{fig:tile-sched}b, Section~\ref{sec:q4sched}).
+
+\input{fig3-tiles-schedule.tex}
+
+
+For Q8\_0, the per-block integer sums are exact in 32 bits. Each output folds its block sums into FP32 in the same order as \texttt{vec\_dot}, using the same fused update and scaling. Q4\_0 unpacks signed 4-bit values before doing the corresponding integer work. The default Q4\_0 decode kernel holds two 16-term partial sums per block in signed 16-bit lanes, then combines them in 32 bits before scaling. With magnitudes bounded by 8 and 128 for weights and activations, each 16-term partial sum is bounded in magnitude by 16,384. Seeded tests found no differing result in 4,104 Q8\_0 and 5,472 Q4\_0 cases, each across eight configurations. The scale conversion also works without Zvfh. Integer widening and masking followed by exact FP32 scaling reproduce the scalar FP16 conversion for all 65,536 input patterns tested.
+
+\section{Evaluation}
+
+We used GCC 14 at \texttt{-O2} with RVV and optional Zvfh, pinned llama.cpp and fork snapshots, and QEMU 8.2.2 user mode at VLEN 128--1024. The reduction audit used QEMU 10.1.2. Result folders record model, prompt, and binary SHA-256 hashes. Single-thread QEMU instruction counts are deterministic for a fixed run. Silicon timings are reported separately.
+
+\subsection{Output invariance and numerical accuracy}
+
+For the main Qwen2.5-0.5B Q8\_0 model, 12 contract cells with flash attention off produced one file, and seven cells with it on produced another. The cells varied VLEN, batch size (1, 7, 128), thread count (1, 4), matrix kernel, and reduction tree. With flash attention on, VLEN 128 and 1024 also matched at a 4,042-token prompt. Reduced matrices for Llama-3.2-1B Q8\_0 and Qwen2.5-0.5B Q4\_0 (four cells per model and attention setting) gave one contract file each. Upstream gave three files per model at VLEN 128, 256, and 1024 with FA off.
+
+\begin{table}[!t]
+\caption{Distinct Qwen2.5-0.5B Q8\_0 logit files}
+\label{tab:ii}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\hsize=1.69761\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.72149\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.75332\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.82759\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\hline
+\textbf{Varied axis} & \textbf{Upstream} & \textbf{Fork off} & \textbf{Contract} \\
+\hline
+VLEN 128--1024 & 4 & 4 & 1 \\
+Batch 1, 7, 128 & 2 & 2 & 1 \\
+Matrix kernel & --- & 2 & 1 \\
+Second reduction tree & Changes & Changes & Same \\
+FA on, batch 1 vs. 128 & 2\textsuperscript{1} & --- & 1 \\
+FA on, VLEN, threads, kernel & --- & --- & 1 \\
+\hline
+\end{tabularx}
+\par\smallskip\begin{minipage}{\columnwidth}\raggedright Default rows use flash attention (FA) off. ``Changes'' means that the alternate-tree QEMU output differs at the same VLEN. ``Fork off'' retains the fork's matrix kernel with determinism rules disabled. Counts are within each column. \textsuperscript{1} Upstream FA on was compared at VLEN 128.\end{minipage}
+\end{table}
+
+\begin{table}[!t]
+\caption{Validation beyond the model hash comparisons}
+\label{tab:iii}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\hsize=0.75472\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.24528\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\hline
+\textbf{Check} & \textbf{Result} \\
+\hline
+Alternate-tree and fuzzing QEMU & Contract reproduced the canonical file in pairwise tests at VLEN 128--1024 and in 39 fuzzing cells. Upstream produced distinct files across the tested trees and seeds. \\
+Executed reductions & Upstream used 17.4 million unordered FP reductions at VLEN 1024 in the main run (FA off). The contract model runs used zero. \\
+Kernel conformance & 10 kernels, 1,624 shapes, four VLENs and 12 QEMU modes. All 77,952 case runs matched the C reference. Each of 22 one-rule mutants was detected. \\
+NumPy specification & 84 matrix products dumped from model execution, with 10.9 million values matching bit for bit. Upstream matched all Q8\_0 products only at VLEN 256. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Fig.~\ref{fig:teaser} shows ten additional documentation prompts. Upstream texts first diverged at step 0--50 (median 4), where the two leading scores differed by 0.001--0.049.
+
+We recomputed selected matrix products, softmax, and flash-attention nodes from their own inputs in FP64 (layers 0, 11, and 23, during prefill and the second decode step). With flash attention off, normwise relative errors $\|\hat{y}-y\|_2/\|y\|_2$ were comparable to upstream (0.54--1.23\ensuremath{\times} upstream's error per product), dominated by weight quantization or FP16 rounding. With flash attention on, prefill errors matched. In decode, the contract's FP32 tiled attention gave errors \ensuremath{\leq} 4 \ensuremath{\times} \ensuremath{10^{-6}}, versus 5 \ensuremath{\times} \ensuremath{10^{-4}} to 3 \ensuremath{\times} \ensuremath{10^{-3}} from upstream's single-query path with FP16 accumulation. These operation-level comparisons do not measure end-task quality.
+
+\subsection{Validation beyond logit hashes}
+
+We challenged the contract with a legal pairwise-tree QEMU and a fuzzing QEMU. The latter can select a random unordered tree consistently for each seed and vector configuration or draw a new tree at every execution as a stronger stress test. It can also use the shortest legal \texttt{vl}, fill inactive lanes, and widen reduction-tree intermediates. The end-to-end workloads rarely exercise the legal \texttt{vl} choice window in FP loops, so a separate kernel suite covers odd sizes, tails, subnormals, and rounding ties. The scalar C and NumPy references encode our own rules. Tests with deliberately broken rules check that those references can detect violations. Across eight kernels, upstream's exact-match rate against the scalar contract reference ranged from 10\% to 82\%. Variance and RMSNorm matched in 98\% and 100\% of cases, respectively.
+
+
+\subsection{Instruction cost and choice of paths}
+
+We use four configurations. \textbf{Upstream} is the pinned llama.cpp build. \textbf{Fork off} uses our weight kernel with the contract disabled. \textbf{Paths only} enables R3 and R5 while leaving R1, R2, and R4 disabled. \textbf{Contract} enables all applicable rules. Comparing contract to paths only estimates the instruction cost of R1, R2, and R4 on the chosen paths. Comparing paths only to fork off captures the effect of R3 and R5, which change both kernel choice and arithmetic.
+
+Whole-run QEMU counts use one thread, a 4,096-token context, and llama.cpp documentation prefixes. On Qwen2.5-0.5B Q8\_0, the rule-only difference was at most 0.011\% across six paired settings at VLEN 1024. It reached 0.015\% on Llama-3.2-1B Q8\_0. The rules changed logits in five of the six Qwen pairs even though the instruction-count difference was small. R2 acts on softmax's sum and R4 on activation quantization in these models. Where R1 does run, capping lane use can be expensive. At VLEN 1024 an 896-element F32 dot took 14\ensuremath{\times} upstream's instructions and a 4,864-element dot took 21\ensuremath{\times}. The F32 matrix product took 5.5\ensuremath{\times} at VLEN 1024 and 0.9\ensuremath{\times} at VLEN 128.
+
+\begin{table}[!t]
+\caption{Dynamic instructions (billions), Qwen2.5-0.5B Q8\_0, one thread}
+\label{tab:iv}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\hsize=1.57248\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.83538\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.88452\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.87224\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.83538\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\hline
+\multicolumn{5}{@{}l@{}}{\textbf{Prompt runs, fixed startup cost subtracted}} \\
+\textbf{Prompt tokens} & \textbf{505} & \textbf{2,015} & \textbf{4,042} & \textbf{4,042\textsuperscript{1}} \\
+\hline
+FA off, fork off & 17.17 & 108.08 & 326.0 & 739.4 \\
+FA off, contract & 13.28 & 64.50 & 163.1 & 510.7 \\
+FA on, fork off & 13.44 & 68.34 & 178.95 & 527.2 \\
+FA on, contract & 13.50 & 68.19 & 178.17 & 529.0 \\
+\hline
+\multicolumn{5}{@{}l@{}}{\textbf{Decode-heavy run, 2,015-token prompt + 128 generated tokens}} \\
+\textbf{Setting} & \textbf{Fork off} & \textbf{Paths only} & \textbf{Contract} & \textbf{Rules\textsuperscript{2}} \\
+\hline
+FA on & 95.24 & 97.89 & 97.90 & +0.01\% \\
+FA off & 130.93 & 82.22 & 82.23 & +0.01\% \\
+\hline
+\end{tabularx}
+\par\smallskip\begin{minipage}{\columnwidth}\raggedright \textsuperscript{1} VLEN 128. All other cells use VLEN 1024. \textsuperscript{2} Contract relative to paths only. Prompt rows include seven decode tokens after subtracting a short startup run. A matched subtraction with eight generated tokens changes each relative percentage by at most 0.5 points.\end{minipage}
+\end{table}
+
+\textbf{Prefill.} With flash attention off, the contract used 23--50\% fewer instructions than fork off at VLEN 1024 and 31\% fewer at VLEN 128 for 4,042 tokens. R3 replaces the existing FP16 attention path. At VLEN 1024, the 64-wide attention head also misses the width restriction on the upstream tiled FP16 path, forcing a dot-product fallback. With flash attention on, prompt counts stayed within about 0.4\% of fork off. Earlier designs cost more at VLEN 1024 and 4,042 tokens: capping attention at VLEN-128 lanes (+47\% over fork off, FA off) and always taking the per-query route (+238\%, FA on).
+
+\textbf{Decode.} A prompt-and-decode total includes the fixed cost of the prompt. Comparing runs with 128 and eight generated tokens after a 2,015-token prompt, the contract adds 14\% instructions per generated token on Qwen with flash attention on (0.195 versus 0.171 billion). The corresponding increase for Llama is 7.9\%. With flash attention off, Qwen decode uses 31\% fewer instructions per token without the FP16 fallback.
+
+\subsection{Matrix-kernel throughput}
+
+Our weight kernel executes the same instructions with or without the contract in the measured matrix operations. At 152 prompt tokens, \texttt{vec\_dot} uses 2.5\ensuremath{\times} as many matrix instructions at VLEN 128 and 9.9\ensuremath{\times} at VLEN 1024. The 128-token measurements in Fig.~\ref{fig:kernel-cost} use instructions per multiply-accumulate (MAC) to compare kernel overhead. Each \texttt{vec\_dot} vector covers one block and its count stays flat. The tiled kernel can increase the number of independent rows per vector through VLEN 512, where the 64-row group becomes the limit. At VLEN 128, the tiled kernel uses 2.56\ensuremath{\times} fewer Q8\_0 and 3.89\ensuremath{\times} fewer Q4\_0 prompt instructions than \texttt{vec\_dot}. At VLEN 256, it uses 3.0\ensuremath{\times} and 1.88\ensuremath{\times} fewer, respectively, than the pinned 16x1 path. For one-token Q8\_0 decode, the tiled kernel executes 13\% fewer instructions but 37\% more estimated vector datapath work (active lanes times element width, per MAC). We make no Q8\_0 decode speed claim from this instruction count alone.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{instructions-per-mac.pdf}
+\caption{Instructions per MAC for a 128-token prompt, kernel only. GCC 14, log scale. The pinned upstream 16x1 path runs at VLEN 256 only. PR \#20723 adds per-VLEN kernels that require Zvfh~\cite{pr20723}.}
+\label{fig:kernel-cost}
+\end{figure}
+
+\subsection{Silicon reproducibility and latency}
+\label{sec:silicon-identity}
+
+We ran the same static logit-dump binary, model, and prompt on SpacemiT X60 (1.6 GHz) and X100 (2.2 GHz) at VLEN 256 and on SpacemiT A100 at VLEN 1024. All 14 main-model contract cells (5/5/4 on X60/X100/A100) reproduced the QEMU reference for their flash-attention setting. Three cells per core for each additional model also matched. The upstream files matched between X60 and X100 for each model and differed on A100, whose VLEN-gated dispatch skips the 16x1 kernel. None of those upstream files matched stock QEMU at the corresponding width.
+
+\begin{table}[!t]
+\caption{X100 throughput (tokens/s), Qwen2.5-0.5B Q8\_0}
+\label{tab:v}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\hsize=1.21429\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92857\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.91667\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.86905\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.07143\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\hline
+\textbf{Run} & \textbf{Threads, FA} & \textbf{Upstream} & \textbf{Fork off} & \textbf{Contract} \\
+\hline
+Prompt 512 & 1, off & 15.6 & 28.5 & 30.1 \\
+ & 4, off & 53.5 & 97.8 & 103.0 \\
+ & 4, on & 54.1 & 99.9 & 101.1 \\
+Decode 64 & 1, off & 6.49 & 7.97 & 7.91 \\
+ & 4, off & 18.2 & 17.3 & 16.9 \\
+ & 4, on & 18.9 & 18.0 & 17.0 \\
+\hline
+\end{tabularx}
+\par\smallskip\begin{minipage}{\columnwidth}\raggedright Mean of five interleaved repetitions. FA = flash attention. Compare inverse throughput to obtain time per token.\end{minipage}
+\end{table}
+
+On X100, the fork's tiled weight kernel accounted for most of the prefill gain. The contract build retained that gain (Table V), with 46--48\% lower prefill latency versus upstream. Four-thread decode took 7--11\% longer, and one-thread decode with flash attention off took 18\% less time. In the contract-versus-paths-only comparison, the measured rules added at most 0.02\% for prompts and 0.35\% for decode. On X60 the measured difference from those rules stayed within \ensuremath{\pm}0.8\%. On X60, upstream's 16x1 decode speed changed 3.2\ensuremath{\times} with the context size (period 16 tokens) while our kernel stayed within 3\%; lacking a profiler there, we omit X60 decode speed.
+
+\subsection{Identity-preserving Q4\_0 scheduling}
+\label{sec:q4sched}
+
+We interleave the integer work for neighboring 32-weight blocks using the two-block structure of VectorWeaver's Q8\_0 kernel (Algorithm~1)~\cite{vectorweaver}. We apply the scales and fold the two block results into FP32 in the original order (Fig.~\ref{fig:tile-sched}b). In tiled decode, this doubles the independent accumulator chains in the 64-row layout, with a single-block cleanup at chunk ends.
+
+The \emph{row dot} is upstream's Q4\_0 $\times$ Q8\_0 \texttt{vec\_dot}, which computes one output at a time. At VLEN \ensuremath{\geq} 256 the full patch also halves LMUL (8-bit loads at 1/2, 16-bit products at 1), since a block's 16 byte lanes fit in half a register; \emph{LMUL only} applies just this change and \emph{schedule only} just the pairing. We built all row-dot candidates and their baseline with Zvfh disabled. In the pinned build, Zvfh at VLEN~256 would route this workload to the 16x1 path, bypassing \texttt{vec\_dot}.
+
+On X100, we timed single-thread decode of 64 tokens from an empty context, with flash attention off. Each result in Table VI uses 12 alternating AB/BA pairs; changes and 95\% confidence intervals (rounded outward) come from paired log latency ratios. Each variant is compared with its original binary in the same allocation.
+
+\begin{table}[!t]
+\caption{Q4\_0 decode latency on X100, paired change}
+\label{tab:vi}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\hsize=1.07006\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.71656\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.21338\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\hline
+\textbf{Variant} & \textbf{Change} & \textbf{Paired 95\% CI} \\
+\hline
+Row dot, LMUL only & \ensuremath{-}3.2\% & \ensuremath{-}3.3\% to \ensuremath{-}3.1\% \\
+Row dot, schedule only & \ensuremath{-}15.1\% & \ensuremath{-}15.2\% to \ensuremath{-}15.1\% \\
+Row dot, full patch & \ensuremath{-}20.8\% & \ensuremath{-}20.8\% to \ensuremath{-}20.7\% \\
+Tiled GEMV, paired & \ensuremath{-}8.0\% & \ensuremath{-}8.2\% to \ensuremath{-}7.9\% \\
+\hline
+\end{tabularx}
+\end{table}
+
+The full upstream row-dot patch reproduced the tested baseline logits on X60 and X100. Two earlier X100 sessions also measured about 20.8\% lower latency. Both repeats of each row-dot variant in the X100 ablation also matched. With Zvfh off, baseline and full-patch QEMU runs at VLEN 128, 256, 512, and 1024 all reproduced the silicon reference (8/8). The full patch retired only 3.9\% fewer instructions (in a separate decode window), so instruction counts alone miss its scheduling effect. A plausible mechanism is that the second block gives the core independent work while the first block's vector reduction and scalar transfer complete.
+
+On X60, the same binaries and protocol reduced latency by 14.9\% for the full patch (paired 95\% CI, 14.6--15.2\% lower) and 6.4\% for schedule-only (6.1--6.8\% lower). Both gains carried over to a second VLEN-256 core and were smaller under its test conditions.
+% X60 row-dot timing: Slurm job 339162, 12 AB/BA pairs per comparison, CPU 0, performance governor at 1.6 GHz.
+% Exact paired changes and intervals: full -14.888 [-15.141,-14.633]; schedule -6.447 [-6.706,-6.187].
+% Raw data and check: kernel-study/evidence/q4-coauthor-2026-11-25/x60-339162 (VERIFY.txt); followup/REPORT.md.
+
+We applied the paired GEMV patch to the \texttt{-O2}, Zvfh-enabled contract configuration used for the main silicon identity tests (Section~\ref{sec:silicon-identity}). The end-to-end check matched that configuration's reference logit files in 11/11 QEMU cells across VLEN 128, 256, 512, and 1024, and in 12/12 X100 cells across the unpatched baseline and two repeats of the patched build. Matching those reference files checks that the new integer schedule preserves the contract outputs.
+
+The 8.0\% tiled latency result comes from a separate static Release \texttt{-O3} build with both Zvfh and the contract disabled. In that build, the timed binaries gave identical logits in both tested cells, and with the contract enabled in all four X100 cells. Focused QEMU kernel checks matched at all four VLENs.
+% Artifact provenance (paper-v7-silicon a92afda):
+% kernel-study/evidence/q4-coauthor-2026-11-25/our-side/{qemu-pr1-contract,x100-pr1-identity-339113,qemu-rowdot-vlen}.
+% Verified the committed SHA-256 records: QEMU PR #1, 11/11; X100 339113, four baseline and eight patched cells; row dot QEMU 8/8.
+% Patched golden logit-dump bca18776, original bad9a33d. Raw logits were rehashed by the experimenter before freezing the manifests.
+% Other silicon runs: row-dot identity 338883/338898; timing 338895/338899; instructions 338905; ablation 339090.
+% Tiled Q4_0 timing 338903; same-build DET=1 diagnostic 339103. See the verified follow-up REPORT.md for full precision and hashes.
+
+\section{Related work}
+
+He and Thinking Machines Lab trace serving differences to batch-dependent arithmetic and propose batch-invariant GPU kernels \cite{tml}. llama.cpp has explored a deterministic CUDA mode \cite{pr16016}. LLM-42 replays decoded tokens under a fixed reduction schedule and motivates that approach by the overhead of batch-invariant kernels~\cite{llm42}. Zhang et al. use a fixed tree across tensor-parallel sizes \cite{tbik}. RepOps uses sequential sums across independent outputs for reproducible GPU execution \cite{verde}. Precision and platform choices affect repeatability \cite{yuan}.
+
+Arm SVE documents that VLEN can change floating-point results and specifies a strictly ordered sum \cite{sve}. oneMKL can select a consistent code branch among x86 instruction sets \cite{cnr}. ReproBLAS and ExBLAS offer order-independent sums~\cite{reproblas,exblas}, a stronger guarantee than a fixed order. Our fixed order targets an LLM on RVV and keeps vector parallelism across independent outputs. To our knowledge, previous work did not evaluate vector-length invariance for both matrix multiplication and attention in an LLM on a vector-length-agnostic ISA.
+
+XNNPACK provides RVV int8 matrix kernels with per-channel scales and VLEN-dependent packing \cite{xnnpack}. VectorWeaver generates RVV kernels for llama.cpp and explores unrolling and related optimizations \cite{vectorweaver}. Upstream has explored additional per-VLEN repack kernels \cite{pr20723}. Titopoulos et al. vectorize flash attention for RVV \cite{vfa}. KleidiAI provides Arm block-quantized kernels with vector-length-dependent layouts \cite{kleidiai}, and RISE RP014 targets VLA GGML kernels \cite{rp014}.
+
+\section{Limitations and conclusion}
+
+The full comparison uses one model and one prompt, with smaller test matrices for two further model and weight-format configurations. The longer text runs still draw prompts from one documentation corpus. The silicon evidence covers three cores from one vendor, two VLENs, and latency on X100, with an X60 follow-up for the row-dot workload. VLEN 128 and 512 rely on QEMU. The kernel suite, rather than the model runs, exercises variation in legal FP loop lane counts. Numerical agreement with the canonical path does not imply identical text to every upstream configuration. In one-token decode the tiled flash-attention path parallelizes over attention heads (14 here). The upstream split-KV path can also parallelize over the key/value sequence. Both Q4 scheduling speedups in Table VI use Zvfh-off builds. The paired intervals quantify run-to-run variation. They do not capture systematic effects of code placement across binaries.
+
+Keeping each output's arithmetic fixed eliminated the observed model-output differences under the tested contract. Vectorizing across outputs preserved useful parallelism. The cost varied mainly with the chosen kernel paths in the models without lane-capped reductions. On X100, the tiled kernel gave most of the prefill gain and four-thread decode took 7--11\% longer. The same QEMU reference matched the tested physical cores, which makes it useful for regression testing and debugging on those configurations. Comparing with the contract's reference logit files verifies that a faster schedule of exact integer work preserves its outputs.
+
+\textbf{Acknowledgment.} We thank Filippo Mantovani and Teresa Cervero (Barcelona Supercomputing Center) for help accessing its RISC-V cluster, and our advisor Isil Oz for guidance.
+
+% \IEEEtriggeratref{5}  % trial: removed, column break no longer fits the new layout
+\begin{thebibliography}{99}
+\bibitem{llamacpp} The ggml authors, ``llama.cpp,'' GitHub repository, \url{https://github.com/ggml-org/llama.cpp}, commit 31385c9c (Sep.~29, 2026).
+
+\bibitem{rvvspec} RISC-V International, ``RISC-V `V' Vector Extension,'' version 1.0, \url{https://github.com/riscvarchive/riscv-v-spec}.
+
+\bibitem{pr16016} creatorrr, ``Deterministic inference mode (CUDA): RMSNorm, MatMul, Attention, KV-cache,'' ggml-org/llama.cpp pull request \#16016 (draft), 2025, \url{https://github.com/ggml-org/llama.cpp/pull/16016}.
+
+\bibitem{sve} N.~Stephens \emph{et~al.}, ``The ARM scalable vector extension,'' \emph{IEEE Micro}, vol.~37, no.~2, pp.~26--39, Mar.~2017, doi:10.1109/MM.2017.35.
+
+\bibitem{tml} H.~He and Thinking Machines Lab, ``Defeating nondeterminism in LLM inference,'' \emph{Thinking Machines Lab: Connectionism}, Sep.~2025, doi:10.64434/tml.20250910.
+
+\bibitem{pr20723} ggml-org/llama.cpp pull request \#20723, ``ggml-cpu: extend RVV repack GEMM and GEMV to other VLENs,'' 2026, \url{https://github.com/ggml-org/llama.cpp/pull/20723}.
+
+\bibitem{vectorweaver} P.~Yang, H.~Zeng, W.~Hou, M.~Wang, W.~Ji, T.~Zheng, and H.~Li, ``VectorWeaver: A stage-aware automated optimization framework for LLM inference on edge platform,'' \emph{ACM Trans. Archit. Code Optim.}, vol.~23, no.~1, Art.~35, 2026, doi:10.1145/3799719.
+
+\bibitem{llm42} R.~Gond, A.~K. Kamath, R.~Ramjee, and A.~Panwar, ``LLM-42: Enabling determinism in LLM inference with verified speculation,'' in \emph{Proc. SOSP}, 2026, pp.~916--931, doi:10.1145/3830418.3843901.
+
+\bibitem{tbik} Z.~Zhang, X.~Ding, J.~Yuan, R.~Liu, H.~Mao, J.~Xing, and Z.~Liu, ``Deterministic inference across tensor parallel sizes that eliminates training-inference mismatch,'' in \emph{Proc. ICML}, PMLR vol.~306, 2026, pp.~155026--155042, arXiv:2511.17826.
+
+\bibitem{verde} A.~Arun, A.~St.~Arnaud, A.~Titov, B.~Wilcox, V.~Kolobaric, M.~Brinkmann, O.~Ersoy, B.~Fielding, and J.~Bonneau, ``Verde: Verification via refereed delegation for machine learning programs,'' arXiv:2502.19405, 2025, \url{https://arxiv.org/abs/2502.19405}.
+
+\bibitem{yuan} J.~Yuan, H.~Li, X.~Ding, W.~Xie, Y.-J. Li, W.~Zhao, K.~Wan, J.~Shi, X.~Hu, and Z.~Liu, ``Understanding and mitigating numerical sources of nondeterminism in LLM inference,'' in \emph{Proc. NeurIPS}, vol.~38, 2025, pp.~188045--188077, doi:10.52202/085713-5653.
+
+\bibitem{cnr} Intel, ``Specifying code branches (Conditional Numerical Reproducibility),'' oneMKL Developer Guide for Linux 2025.1, accessed Nov.~2026.
+
+\bibitem{reproblas} J.~Demmel, W.~Ahrens, and H.~D. Nguyen, ``Efficient reproducible floating point summation and BLAS,'' UC Berkeley, Tech. Rep. UCB/EECS-2016-121, 2016.
+
+\bibitem{exblas} C.~Collange, D.~Defour, S.~Graillat, and R.~Iakymchuk, ``Numerical reproducibility for the parallel reduction on multi- and many-core architectures,'' \emph{Parallel Computing}, vol.~49, pp.~83--97, 2015, doi:10.1016/j.parco.2015.09.001.
+
+\bibitem{xnnpack} Google, ``XNNPACK,'' commit 163fab0d, 2026, \url{https://github.com/google/XNNPACK}.
+
+\bibitem{vfa} V.~Titopoulos, K.~Alexandridis, and G.~Dimitrakopoulos, ``Vectorized FlashAttention with low-cost exponential computation in RISC-V vector processors,'' \emph{J. Supercomput.}, vol.~82, no.~4, Art.~189, 2026, doi:10.1007/s11227-026-08322-x.
+
+\bibitem{kleidiai} Arm, ``KleidiAI,'' \url{https://gitlab.arm.com/kleidi/kleidiai}, accessed Nov.~2026.
+
+\bibitem{rp014} LF RISE, ``Project RP014: Optimizing Llama.cpp and GGML for RVV,'' \url{https://lf-rise.atlassian.net/wiki/spaces/HOME/pages/628817924}, accessed Nov.~2026.
+\end{thebibliography}
+\end{document}

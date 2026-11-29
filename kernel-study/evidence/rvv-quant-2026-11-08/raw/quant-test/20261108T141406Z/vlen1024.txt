@@ -1,0 +1,5 @@
+qemu_cpu: rv64,v=true,vlen=1024,zfh=true,x-zvfh=false,x-zvfhmin=false
+blocks=73200 (random 10460, ties(d=1) 10468, ties(d=1/2) 10460, zero 10456, subnormal 10456, signed-zero 10452, one-big 10448)
+4x1 RVV vs generic: 0 of 2488800 bytes differ
+4x4 RVV vs generic: 0 of 2488800 bytes differ
+PASS

@@ -1,0 +1,8 @@
+qemu_cpu: rv64,v=true,vlen=128,zfh=true,x-zvfh=false,x-zvfhmin=false
+blocks=73200 (random 9148, ties(d=1) 9156, ties(d=1/2) 9160, zero 9164, subnormal 9152, signed-zero 9144, one-big 9140, fp16-tie-d 9136)
+4x1 RVV vs generic (run before and after): 0 of 4977600 byte comparisons differ
+4x4 RVV vs generic: 0 of 2488800 bytes differ
+negative control (4x1 with round-half-even): 214262 bytes differ (must be > 0)
+frm changed by a call: 0 times (must be 0)
+(info) first fork version (rm 4 intrinsic, this compile): 3670 bytes differ
+PASS

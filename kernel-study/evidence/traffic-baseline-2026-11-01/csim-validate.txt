@@ -1,0 +1,14 @@
+# known answers: L1 4 KiB 4-way, L2 64 KiB 8-way, buffer warmed by memset
+# expected l1/l2 miss lines: load 2 10 -> 0/0; load 32 10 -> 5120/0; load 256 4 -> 16384/16384; store 256 2 -> 8192/8192
+map=virt load 2 10: csim kernel accesses=20480 load_bytes=20480 store_bytes=0 csim cache=t l1_miss_lines=0 l2_miss_lines=0 mem_wb_lines=0 
+map=virt load 32 10: csim kernel accesses=327680 load_bytes=327680 store_bytes=0 csim cache=t l1_miss_lines=5120 l2_miss_lines=0 mem_wb_lines=0 
+map=virt load 256 4: csim kernel accesses=1048576 load_bytes=1048576 store_bytes=0 csim cache=t l1_miss_lines=16384 l2_miss_lines=16384 mem_wb_lines=1020 
+map=virt store 256 2: csim kernel accesses=65536 load_bytes=0 store_bytes=524288 csim cache=t l1_miss_lines=8192 l2_miss_lines=8192 mem_wb_lines=8188 
+map=hash load 2 10: csim kernel accesses=20480 load_bytes=20480 store_bytes=0 csim cache=t l1_miss_lines=0 l2_miss_lines=0 mem_wb_lines=0 
+map=hash load 32 10: csim kernel accesses=327680 load_bytes=327680 store_bytes=0 csim cache=t l1_miss_lines=5120 l2_miss_lines=0 mem_wb_lines=0 
+map=hash load 256 4: csim kernel accesses=1048576 load_bytes=1048576 store_bytes=0 csim cache=t l1_miss_lines=16384 l2_miss_lines=16384 mem_wb_lines=1020 
+map=hash store 256 2: csim kernel accesses=65536 load_bytes=0 store_bytes=524288 csim cache=t l1_miss_lines=8192 l2_miss_lines=8192 mem_wb_lines=8188 
+# cross-check vs contrib cache.c (same config, map=virt): stream_* L1 misses must be equal
+load 32 40: cache.c=20480 csim=20480 MATCH
+load 256 20: cache.c=81920 csim=81920 MATCH
+store 256 20: cache.c=81920 csim=81920 MATCH

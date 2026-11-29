@@ -1,0 +1,10 @@
+qemu_cpu: rv64,v=true,vlen=128,zfh=true,x-zvfh=false,x-zvfhmin=false
+VLEN=128 slice rows=8 baseline build=nozvfh seed=0x19b4a73d
+fp16->fp32: all 65536 inputs, kernel vs reference vs ggml: identical
+supported(): model shapes accepted, rows % 64 != 0 rejected: ok
+quantizers (info): no 4x1 quantizer in this build (no repack path)
+results vs independent reference (bit-identical required for vla_q8):
+  vla_q8 (new)       cases=225   outputs=298688    not bit-identical=0        max rel diff=0
+  ggml 16x1 repack   skipped (not built or not selected by llama.cpp here)
+  ggml vec_dot       cases=225   outputs=298688    not bit-identical=0        max rel diff=0
+PASS: 225 cases

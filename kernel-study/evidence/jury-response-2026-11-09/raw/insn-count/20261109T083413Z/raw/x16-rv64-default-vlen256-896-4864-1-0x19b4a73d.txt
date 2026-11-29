@@ -1,0 +1,92 @@
+driver kernel=x16 vlen=256 rows=896 k=4864 tokens=1 nth=1 macs=4358144 checksum=649.41
+kcount sym=vla_gemm_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_slices_m4 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_dot total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_m2 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_pair total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_sliceouter total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_base total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_base total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_vec_dot_q8_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemm_q8_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemv_q8_0_16x1_q8_0 total=2877585 scalar=1175069 vsetvl=570306 vmem=280952 vother=851258
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=fef610e3 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=9e80b157 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=5e003557 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=9e20b257 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0c707057 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=8082 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=861a n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=d640a157 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=4501 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0e96 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=9ea0b357 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=b2411357 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=9376 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=2505 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=02258593 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=43fd n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=40465f1b n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=07f3dc63 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=88ae n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=8542 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=de060793 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=01b7d79b n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=e217d257 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=cd187057 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=00481e93 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=01055563 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=4057d81b n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=48bd n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=a019 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=01f787bb n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=04088893 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0106063b n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0705 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=01c6561b n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=cc787057 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=872e n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=4e01 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=00228593 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=ee46e0d7 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=22060613 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=2e05 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0aa8d963 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=41ffd79b n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0207d087 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=41f8561b n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=4a219157 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=02078207 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=5e003457 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0208e327 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=9ec2 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=8faa n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0c807057 n=280896
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=f7ee4ce3 n=56
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=0d107057 n=17024
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=82ba n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=bf69 n=8456
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=22068313 n=1
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=e0060793 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=00074683 n=272384
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=ffe59787 n=8512
+kmix sym=ggml_gemv_q8_0_16x1_q8_0 op=07c1 n=272384
+kcount sym=vla_gemm_q4_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q4_0_q8_0_blocked total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices_m2 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices_m4 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m2 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m4 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_vec_dot_q4_0_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemm_q4_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=ggml_gemv_q4_0_16x1_q8_0 total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q8_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q8_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_slices_m4_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemm_q4_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_gemv_q4_0_q8_0_blocked_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m2_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0
+kcount sym=vla_q4_slices16_m4_h total=0 scalar=0 vsetvl=0 vmem=0 vother=0

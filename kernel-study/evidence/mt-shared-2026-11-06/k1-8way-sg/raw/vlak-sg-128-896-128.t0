@@ -1,0 +1,1 @@
+driver kernel=vlak vlen=256 rows=128 k=896 tokens=128 nth=4 macs=7340032 checksum=296.905

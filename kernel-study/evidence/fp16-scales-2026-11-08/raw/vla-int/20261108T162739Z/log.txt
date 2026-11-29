@@ -1,0 +1,422 @@
+repack: repack tensor  with q8_0_64x1
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on, wide slices on, q4_0 int16 sums on, weight scales fp16
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+FAIL q8_0 rows=128   k=896   tokens=1    nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=1    nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=2    nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=2    nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=3    nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=3    nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=4    nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=4    nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=5    nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=5    nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=9    nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=9    nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=64   nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=64   nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=130  nth=1  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=128   k=896   tokens=130  nth=4  buffer 121856 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=1    nth=1  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=1    nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=2    nth=1  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=2    nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=3    nth=1  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=3    nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=4    nth=1  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=4    nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activarepack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+tions 0
+FAIL q8_0 rows=896   k=896   tokens=5    nth=1  buffer 852992 (want >= 903168)  mismatches=889 (tie tokens 1, unexplained 0) max rel 0.353; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=5    nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=9    nth=1  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=9    nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=64   nth=1  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=64   nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=130  nth=1  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=130  nth=4  buffer 852992 (want >= 903168)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=1    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=1    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=2    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=2    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=3    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=3    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=4    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=4    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=5    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=5    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=9    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=9    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=64   nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=64   nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=130  nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=4864  k=896   tokens=130  nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplainrepack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+ed 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=1    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=1    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=2    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=2    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=3    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=3    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=4    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=4    nth=4  buffer 4630528 (want >= 4902912)  mismatches=890 (tie tokens 1, unexplained 0) max rel 0.0489; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=5    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=5    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=9    nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=9    nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=64   nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=64   nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=130  nth=1  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=4864  tokens=130  nth=4  buffer 4630528 (want >= 4902912)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=1    nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=1    nth=4  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=2    nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=2    nth=4  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=3    nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=3    nth=4  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=4    nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=4    nth=4  buffer 2repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=5    nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=5    nth=4  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=9    nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=9    nth=4  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=64   nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=64   nth=4  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=130  nth=1  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=1536  tokens=130  nth=4  buffer 2506752 (want >= 2654208)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=1    nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=1    nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=2    nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=2    nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=3    nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=3    nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=4    nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=4    nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=5    nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=5    nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=9    nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=9    nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=64   nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=64   nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  tokens=130  nth=1  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=256   k=1536  trepack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+okens=130  nth=4  buffer 417792 (want >= 442368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=1    nth=1  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=1    nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=2    nth=1  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=2    nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=3    nth=1  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=3    nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=4    nth=1  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=4    nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=5    nth=1  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=5    nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=9    nth=1  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=9    nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=64   nth=1  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=64   nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=130  nth=1  buffer 4456448 (want >= 4718592)  mismatches=2038 (tie tokens 1, unexplained 0) max rel 261; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=2048  tokens=130  nth=4  buffer 4456448 (want >= 4718592)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=1    nth=1  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=1    nth=4  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=2    nth=1  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=2    nth=4  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=3    nth=1  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=3    nth=4  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=4    nth=1  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rrepack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+el 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=4    nth=4  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=5    nth=1  buffer 17825792 (want >= 18874368)  mismatches=2034 (tie tokens 1, unexplained 0) max rel 0.136; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=5    nth=4  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=9    nth=1  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=9    nth=4  buffer 17825792 (want >= 18874368)  mismatches=2031 (tie tokens 1, unexplained 0) max rel 1.95; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=64   nth=1  buffer 17825792 (want >= 18874368)  mismatches=2035 (tie tokens 1, unexplained 0) max rel 0.503; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=64   nth=4  buffer 17825792 (want >= 18874368)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=130  nth=1  buffer 17825792 (want >= 18874368)  mismatches=2031 (tie tokens 1, unexplained 0) max rel 2; vs vec_dot on the same activations 0
+FAIL q8_0 rows=2048  k=8192  tokens=130  nth=4  buffer 17825792 (want >= 18874368)  mismatches=6098 (tie tokens 3, unexplained 0) max rel 1.69; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=1    nth=1  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=1    nth=4  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=4    nth=1  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=4    nth=4  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=5    nth=1  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=5    nth=4  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=9    nth=1  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=9    nth=4  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=130  nth=1  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=128   k=896   tokens=130  nth=4  buffer 64512 (want >= 71680)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=1    nth=1  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=1    nth=4  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=4    nth=1  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=4    nth=4  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=5    nth=1  buffer 451584 (want >= 5017repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+60)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=5    nth=4  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=9    nth=1  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=9    nth=4  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=130  nth=1  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=896   tokens=130  nth=4  buffer 451584 (want >= 501760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=1    nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=1    nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=4    nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=4    nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=5    nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=5    nth=4  buffer 2451456 (want >= 2723840)  mismatches=4275 (tie tokens 1, unexplained 0) max rel 1.07; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=9    nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=9    nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=130  nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=4864  k=896   tokens=130  nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=1    nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=1    nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=4    nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=4    nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=5    nth=1  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=5    nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=9    nth=1  buffer 2451456 (want >= 2723840)  mismatches=800 (tie tokens 1, unexplained 0) max rel 1.55; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=9    nth=4  buffer 2451456 (want >= 2723840)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896  repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+ k=4864  tokens=130  nth=1  buffer 2451456 (want >= 2723840)  mismatches=1586 (tie tokens 2, unexplained 0) max rel 0.238; vs vec_dot on the same activations 0
+FAIL q4_0 rows=896   k=4864  tokens=130  nth=4  buffer 2451456 (want >= 2723840)  mismatches=789 (tie tokens 1, unexplained 0) max rel 0.115; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=1    nth=1  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=1    nth=4  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=4    nth=1  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=4    nth=4  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=5    nth=1  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=5    nth=4  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=9    nth=1  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=9    nth=4  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=130  nth=1  buffer 1327104 (want >= 1474560)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=1536  k=1536  tokens=130  nth=4  buffer 1327104 (want >= 1474560)  mismatches=1354 (tie tokens 1, unexplained 0) max rel 2.5; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=1    nth=1  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=1    nth=4  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=4    nth=1  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=4    nth=4  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=5    nth=1  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=5    nth=4  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=9    nth=1  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=9    nth=4  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=130  nth=1  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=256   k=1536  tokens=130  nth=4  buffer 221184 (want >= 245760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=1    nth=1  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=1    nth=4  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q4_0_64x1
+repack: repack tensor  with q8_0_64x1
+repack: repack tensor  with q8_0_64x1
+vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=4    nth=1  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=4    nth=4  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=5    nth=1  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=5    nth=4  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=9    nth=1  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=9    nth=4  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=130  nth=1  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=2048  tokens=130  nth=4  buffer 2359296 (want >= 2621440)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=1    nth=1  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=1    nth=4  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=4    nth=1  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=4    nth=4  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=5    nth=1  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=5    nth=4  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=9    nth=1  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=9    nth=4  buffer 9437184 (want >= 10485760)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=130  nth=1  buffer 9437184 (want >= 10485760)  mismatches=1815 (tie tokens 1, unexplained 0) max rel 1.14; vs vec_dot on the same activations 0
+FAIL q4_0 rows=2048  k=8192  tokens=130  nth=4  buffer 9437184 (want >= 10485760)  mismatches=5418 (tie tokens 3, unexplained 0) max rel 1.47; vs vec_dot on the same activations 0
+FAIL q8_0 rows=896   k=896   tokens=512  nth=4  buffer 852992 (want >= 903168)  mismatches=891 (tie tokens 1, unexplained 0) max rel 0.742; vs vec_dot on the same activations 0
+FAIL q8_0 rows=1536  k=8960  tokens=132  nth=4  buffer 14622720 (want >= 15482880)  mismatches=1525 (tie tokens 1, unexplained 0) max rel 0.24; vs vec_dot on the same activations 0
+FAIL: 0/210 cases

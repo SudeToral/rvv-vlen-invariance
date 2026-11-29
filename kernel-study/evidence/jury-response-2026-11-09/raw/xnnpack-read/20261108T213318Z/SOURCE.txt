@@ -1,0 +1,1 @@
+XNNPACK commit 163fab0d681bed635bbcc7f4e35e13458db98cf4 (2026-11-07T02:10:05-08:00), https://github.com/google/XNNPACK, sparse clone 2026-11-09

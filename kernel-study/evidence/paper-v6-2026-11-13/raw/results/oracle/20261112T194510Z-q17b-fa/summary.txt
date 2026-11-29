@@ -1,0 +1,5 @@
+vlen256-mode0-det0-fa1: 752 s, logits sha256 2eafede76caf3d46, dump 35M
+vlen512-mode0-det0-fa1: 2555 s, logits sha256 313f89899f89f0f9, dump 121M
+vlen128-mode0-det0-fa1: 2555 s, logits sha256 d45b03e64593cb89, dump 121M
+vlen128-modeforce-det1-fa1: 404 s, logits sha256 0078165da242751a, dump 35M
+vlen1024-mode0-det0-fa1: 2333 s, logits sha256 320f642b4238ac4c, dump 121M

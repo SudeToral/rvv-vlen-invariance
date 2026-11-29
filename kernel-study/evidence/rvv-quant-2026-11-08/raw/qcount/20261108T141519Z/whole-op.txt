@@ -1,0 +1,10 @@
+quantization instr/MAC (MAC-weighted): {'repack': 0.0005, 'vecdot': 0.0005, 'repack44': 0.0005}
+kernel             VLEN 128  kern -> whole (quant share)  VLEN 256  kern -> whole (quant share)  VLEN 512  kern -> whole (quant share)  VLEN 1024 kern -> whole (quant share)
+Q8_0 vec_dot       0.604 -> 0.6045 ( 0%)         0.604 -> 0.6045 ( 0%)         0.604 -> 0.6045 ( 0%)         0.604 -> 0.6045 ( 0%)       
+Q8_0 ours vlax     0.232 -> 0.2325 ( 0%)         0.118 -> 0.1185 ( 0%)         0.060 -> 0.0605 ( 1%)         0.057 -> 0.0575 ( 1%)       
+Q8_0 ours Zvqdotq  0.139 -> 0.1395 ( 0%)         0.070 -> 0.0705 ( 1%)         0.036 -> 0.0365 ( 2%)         0.019 -> 0.0195 ( 3%)       
+Q4_0 vec_dot       0.822 -> 0.8225 ( 0%)         0.822 -> 0.8225 ( 0%)         0.822 -> 0.8225 ( 0%)         0.822 -> 0.8225 ( 0%)       
+Q4_0 ours q4i      0.206 -> 0.2065 ( 0%)         0.103 -> 0.1035 ( 1%)         0.052 -> 0.0525 ( 1%)         0.050 -> 0.0505 ( 1%)       
+Q8_0 vec_dot / Q8_0 ours vlax: kernel-only 2.60x 5.12x 10.07x 10.60x  whole op 2.60x 5.10x 9.99x 10.51x
+Q4_0 vec_dot / Q4_0 ours q4i: kernel-only 3.99x 7.98x 15.81x 16.44x  whole op 3.98x 7.94x 15.65x 16.27x
+Q8_0 ours vlax / Q8_0 ours Zvqdotq: kernel-only 1.67x 1.69x 1.67x 3.00x  whole op 1.67x 1.68x 1.66x 2.94x

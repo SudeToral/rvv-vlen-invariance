@@ -1,0 +1,16 @@
+host: bananaf3-4 ; date: 2026-11-19T20:33:40Z
+cpu:  Spacemit(R) X60
+kernel: 6.6.87+ ; affinity:  0-7
+slurm: job=337773 partition=bananaf3
+governor: performance ; cur_freq_khz: 1600000 
+llama-bench sha256: 60c32b98f566c105c48d684becc8453c0f260243666f20c4e2d39d697b45faea
+model: qwen2.5-0.5b-instruct-q8_0.gguf sha256: ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e
+PP=512 TG=64 UB=128 REPS=5 THREADS=1,4 FA=0,1 ORDER=interleave OMP_PROC_BIND=close OMP_PLACES=cores
+ldd:
+  	linux-vdso.so.1 (0x0000003f88fc9000)
+  	libgomp.so.1 => /lib/riscv64-linux-gnu/libgomp.so.1 (0x0000003f88899000)
+  	libstdc++.so.6 => /lib/riscv64-linux-gnu/libstdc++.so.6 (0x0000003f88653000)
+  	libm.so.6 => /lib/riscv64-linux-gnu/libm.so.6 (0x0000003f885d4000)
+  	libgcc_s.so.1 => /lib/riscv64-linux-gnu/libgcc_s.so.1 (0x0000003f885b6000)
+  	libc.so.6 => /lib/riscv64-linux-gnu/libc.so.6 (0x0000003f88436000)
+  	/lib/ld-linux-riscv64-lp64d.so.1 (0x0000003f88fcb000)

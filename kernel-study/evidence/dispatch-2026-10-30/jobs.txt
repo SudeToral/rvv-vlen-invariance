@@ -1,0 +1,24 @@
+q4_0-default-v256zvfh-pp128|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q4_0-default-v256zvfh-tg1|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q8_0-default-v256zvfh-pp128|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q8_0-default-v256zvfh-tg1|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q4_0-default-v128zvfh-pp128|rv64-default|rv64,v=true,vlen=128,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q4_0-default-v128zvfh-tg1|rv64-default|rv64,v=true,vlen=128,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q8_0-default-v128zvfh-pp128|rv64-default|rv64,v=true,vlen=128,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q8_0-default-v128zvfh-tg1|rv64-default|rv64,v=true,vlen=128,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q4_0-default-v512zvfh-pp128|rv64-default|rv64,v=true,vlen=512,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q4_0-default-v512zvfh-tg1|rv64-default|rv64,v=true,vlen=512,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q8_0-default-v512zvfh-pp128|rv64-default|rv64,v=true,vlen=512,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q8_0-default-v512zvfh-tg1|rv64-default|rv64,v=true,vlen=512,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q4_0-default-v256zvfh-repack0-pp128|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 --repack 0
+q4_0-default-v256zvfh-repack0-tg1|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 --repack 0
+q8_0-default-v256zvfh-repack0-pp128|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 --repack 0
+q8_0-default-v256zvfh-repack0-tg1|rv64-default|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 --repack 0
+q4_0-nozvfh-v256-pp128|rv64-nozvfh|rv64,v=true,vlen=256,zfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q4_0-nozvfh-v256-tg1|rv64-nozvfh|rv64,v=true,vlen=256,zfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q8_0-nozvfh-v256-pp128|rv64-nozvfh|rv64,v=true,vlen=256,zfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q8_0-nozvfh-v256-tg1|rv64-nozvfh|rv64,v=true,vlen=256,zfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q4_0-norepack-v256zvfh-pp128|rv64-norepack|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q4_0-norepack-v256zvfh-tg1|rv64-norepack|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q4_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 
+q8_0-norepack-v256zvfh-pp128|rv64-norepack|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 128 -n 0 
+q8_0-norepack-v256zvfh-tg1|rv64-norepack|rv64,v=true,vlen=256,zfh=true,x-zvfh=true|-m workspace/models/qwen2.5-0.5b-instruct/qwen2.5-0.5b-instruct-q8_0.gguf -t 1 -r 1 --no-warmup -b 128 -ub 128 -p 0 -n 1 

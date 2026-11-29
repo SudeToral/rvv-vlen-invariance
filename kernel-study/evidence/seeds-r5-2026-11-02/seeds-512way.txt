@@ -1,0 +1,3 @@
+seed=1 k1l2ways=512 results: evidence/seeds-r5-2026-11-02/k1l2-512way-nth4-seed1
+seed=2 k1l2ways=512 results: evidence/seeds-r5-2026-11-02/k1l2-512way-nth4-seed2
+seed=3 k1l2ways=512 results: evidence/seeds-r5-2026-11-02/k1l2-512way-nth4-seed3

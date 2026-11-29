@@ -1,0 +1,8 @@
+seed=1 results: results/traffic/20261104T215234Z
+seed=2 results: results/traffic/20261104T221646Z
+seed=3 results: results/traffic/20261105T084526Z
+seed=4 results: results/traffic/20261105T104407Z
+seed=5 results: results/traffic/20261105T120844Z
+seed=1 k1l2ways=512 results: results/traffic/20261105T161508Z
+seed=2 k1l2ways=512 results: results/traffic/20261105T162212Z
+seed=3 k1l2ways=512 results: results/traffic/20261105T163031Z

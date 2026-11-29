@@ -1,0 +1,8 @@
+PASS  VLEN=1024 rv64-default
+PASS  VLEN=1024 rv64-nozvfh
+PASS  VLEN=128 rv64-default
+PASS  VLEN=128 rv64-nozvfh
+PASS  VLEN=256 rv64-default
+PASS  VLEN=256 rv64-nozvfh
+PASS  VLEN=512 rv64-default
+PASS  VLEN=512 rv64-nozvfh

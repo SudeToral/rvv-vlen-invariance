@@ -1,0 +1,45 @@
++ [[ candidate == baseline ]]
++ cp /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/vla-kernel/vla_kern.inc /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/
++ nice -n 10 cmake --build /tmp/riscv-peer-review.Wnlp52/tiled-build/build --target llama-bench --parallel 6
+[1/3] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_q8.c.o
+In file included from /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_q8.c:624:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc: In function ‘vla_gemv_q4_0_q8_0_blocked’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:613:45: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  613 |                             const vint8m1_t x = __riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl);
+      |                                             ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:574:14: note: shadowed declaration is here
+  574 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:621:46: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  621 |                             const vint16m2_t x  = __riscv_vsext_vf2_i16m2(__riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl), vl);
+      |                                              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:574:14: note: shadowed declaration is here
+  574 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+In file included from /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_q8.c:713:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc: In function ‘vla_gemv_q4_0_q8_0_blocked_h’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:613:45: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  613 |                             const vint8m1_t x = __riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl);
+      |                                             ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:574:14: note: shadowed declaration is here
+  574 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:621:46: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  621 |                             const vint16m2_t x  = __riscv_vsext_vf2_i16m2(__riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl), vl);
+      |                                              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:574:14: note: shadowed declaration is here
+  574 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+[2/3] Linking CXX static library ggml/src/libggml-cpu.a
+[3/3] Linking CXX executable bin/llama-bench
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: ggml/src/libggml.a(ggml-backend-dl.cpp.o): in function `dl_load_library(std::filesystem::__cxx11::path const&)':
+ggml-backend-dl.cpp:(.text+0x7c): warning: Using 'dlopen' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: vendor/cpp-httplib/libcpp-httplib.a(httplib.cpp.o): in function `httplib::detail::getaddrinfo_with_timeout(char const*, char const*, addrinfo const*, addrinfo**, long)':
+httplib.cpp:(.text+0xbcd4): warning: Using 'getaddrinfo' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: common/libllama-common.a(common.cpp.o): in function `fs_get_cache_directory[abi:cxx11]()':
+common.cpp:(.text+0x2ff8): warning: Using 'getpwuid' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
++ cp /tmp/riscv-peer-review.Wnlp52/tiled-build/build/bin/llama-bench /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/candidate/
++ /home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-g++-14 -march=rv64gcv -mabi=lp64d -O3 -DNDEBUG -std=c++17 -static -I /tmp/riscv-peer-review.Wnlp52/tiled-build/source/include -I /tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/include /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/logit-dump.cpp /tmp/riscv-peer-review.Wnlp52/tiled-build/build/src/libllama.a -Wl,--start-group /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml.a /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml-cpu.a /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml-base.a -Wl,--end-group -pthread -o /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/candidate/logit-dump
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml.a(ggml-backend-dl.cpp.o): in function `dl_load_library(std::filesystem::__cxx11::path const&)':
+ggml-backend-dl.cpp:(.text+0x7c): warning: Using 'dlopen' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
++ riscv64-linux-gnu-objdump -d --disassemble=vla_gemv_q4_0_q8_0_blocked_h /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/candidate/llama-bench

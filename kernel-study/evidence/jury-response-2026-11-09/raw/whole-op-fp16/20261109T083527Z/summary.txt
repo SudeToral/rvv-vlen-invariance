@@ -1,0 +1,6 @@
+Q8_0 vec_dot               whole-op instr/MAC: 0.6048  0.6048  0.6048  0.6048
+Q8_0 ours (FP16 default)   whole-op instr/MAC: 0.2369  0.1205  0.0623  0.0594
+Q4_0 vec_dot               whole-op instr/MAC: 0.8229  0.8229  0.8229  0.8229
+Q4_0 ours (FP16 default)   whole-op instr/MAC: 0.2124  0.1071  0.0545  0.0525
+Q8_0 vec_dot / Q8_0 ours (FP16 default), VLEN 128/256/512/1024: kernel-only 2.56x 5.06x 9.86x 10.35x | whole op 2.55x 5.02x 9.72x 10.19x
+Q4_0 vec_dot / Q4_0 ours (FP16 default), VLEN 128/256/512/1024: kernel-only 3.89x 7.75x 15.37x 15.97x | whole op 3.88x 7.69x 15.11x 15.69x

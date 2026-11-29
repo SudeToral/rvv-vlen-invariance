@@ -1,0 +1,11 @@
+qemu: /home/sudetoral.linux/src/qemu-chou/qemu-10.1.2/build/qemu-riscv64
+qemu-riscv64 version 10.1.2
+8fd3886c9705af36635ea263a8bc3daf2fea300d7cd0c92eb83a5e804e10b4ab  /home/sudetoral.linux/src/qemu-chou/qemu-10.1.2/build/qemu-riscv64
+fa06c9e10350c27207e9495a7af572b798d25d3a423b9b3599976498257615b7  /home/sudetoral.linux/src/chou-v5/v5.mbox
+90736f92cfcf4779ec5b09f6754aa43fa4053f5dec5f0a951e2bcfa0f816639d  /home/sudetoral.linux/src/chou-v5/patches/01.patch
+778352ee4c317fe30e65a28642d9188c4f59e08c65167cb3072ff1f06d2b9af7  /home/sudetoral.linux/src/chou-v5/patches/02.patch
+4dabc110f883b90c93c864251af7175615eb874ca399c35592254e46663d9c58  /home/sudetoral.linux/src/chou-v5/patches/03.patch
+f350d71a70979edcad7956a8170ea19bdb74fa68341581642fc52e1eeee7bb41  /home/sudetoral.linux/src/chou-v5/patches/04.patch
+patches: M. Chou v5 (patchew 20260109073154.46251-1-max.chou@sifive.com), applied to QEMU 10.1.2; insn32.decode hunk failed on context, its 8 lines appended verbatim
+b9f08c0c418923de1a6e51a1218139f40d0bfc11490d57775e75233cbb64860e  /home/sudetoral.linux/build/vla-rv64-nozvfh/vla_q8.o
+c346f3f7c7677a73ab8457600ad5b58f3ea50f06de4a4d3c4aa754557005cdd3  /home/sudetoral.linux/build/vla-int-nozvfh/int-test

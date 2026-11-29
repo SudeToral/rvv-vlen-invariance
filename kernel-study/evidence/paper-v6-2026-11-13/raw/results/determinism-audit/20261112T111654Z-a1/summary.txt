@@ -1,0 +1,8 @@
+vlen1024-modeforce-det1-fa1: logits sha256 cc37083cca94f213 rvvaudit summary vlen=1024 unordered=0 ordered=96768 ordered_over_L=96768 (vfredusum=0 vfwredusum=0 vfredosum=0 vfwredosum=96768)
+vlen1024-modeforce-det1-fa0: logits sha256 34a04862ab2a7be1 rvvaudit summary vlen=1024 unordered=0 ordered=215040 ordered_over_L=215040 (vfredusum=0 vfwredusum=0 vfredosum=0 vfwredosum=215040)
+vlen128-modeforce-det1-fa0: logits sha256 34a04862ab2a7be1 rvvaudit summary vlen=128 unordered=0 ordered=1720320 ordered_over_L=0 (vfredusum=0 vfwredusum=0 vfredosum=0 vfwredosum=1720320)
+vlen128-modeforce-det1-fa1: logits sha256 cc37083cca94f213 rvvaudit summary vlen=128 unordered=0 ordered=774144 ordered_over_L=0 (vfredusum=0 vfwredusum=0 vfredosum=0 vfwredosum=774144)
+vlen1024-modeforce-det0-fa0: logits sha256 1e8259b237e5cfd2 rvvaudit summary vlen=1024 unordered=17418240 ordered=0 ordered_over_L=0 (vfredusum=17203200 vfwredusum=215040 vfredosum=0 vfwredosum=0)
+vlen256-mode0-det1-fa0: logits sha256 34a04862ab2a7be1 rvvaudit summary vlen=256 unordered=0 ordered=860160 ordered_over_L=860160 (vfredusum=0 vfwredusum=0 vfredosum=0 vfwredosum=860160)
+vlen1024-modeforce-det0-fa1: logits sha256 4d3fc645c219cdc4 rvvaudit summary vlen=1024 unordered=1618176 ordered=0 ordered_over_L=0 (vfredusum=1553664 vfwredusum=64512 vfredosum=0 vfwredosum=0)
+vlen256-mode0-det0-fa0: logits sha256 ee6bb7cc807addf0 rvvaudit summary vlen=256 unordered=18063360 ordered=0 ordered_over_L=0 (vfredusum=17203200 vfwredusum=860160 vfredosum=0 vfwredosum=0)

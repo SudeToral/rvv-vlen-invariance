@@ -1,0 +1,2 @@
+vlen1024-modeforce-det0: logits sha256 c9084dbda28a13d3 kcount sym=* total=11362227971 scalar=11126979215 vsetvl=5206781 vmem=57070295 vother=172971680
+vlen1024-modeforce-det1: logits sha256 797438467cb84451 kcount sym=* total=11386753818 scalar=11148992062 vsetvl=5825175 vmem=57969675 vother=173966906

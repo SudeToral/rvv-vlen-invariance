@@ -1,0 +1,4 @@
+vector version is not specified, use the default value v1.0
+repack: repack tensor  with q8_0_64x1
+vla_q8: L1 32 KiB, L2 share 128 KiB, token rule 2, private partial sums on
+PASS rows=128   k=896   tokens=9    nth=1  buffer 129024 (want >= 129024)  mismatches=0 (tie tokens 0, unexplained 0) max rel 0

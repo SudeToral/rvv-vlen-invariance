@@ -1,0 +1,8 @@
+/home/storal/hw-bundle/qwen2.5-0.5b-instruct-q4_0.gguf: OK
+/home/storal/q4-tiled-run.tq2uZ8/q4-tiled-silicon/prompt.txt: OK
+/home/storal/q4-tiled-run.tq2uZ8/q4-tiled-silicon/baseline/logit-dump: OK
+/home/storal/q4-tiled-run.tq2uZ8/q4-tiled-silicon/candidate/logit-dump: OK
+128-4-0	bd6fbbc855ad9ad3	bd6fbbc855ad9ad3	bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95	bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95	match
+1-4-0	bd6fbbc855ad9ad3	bd6fbbc855ad9ad3	bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95	bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95	match
+128-4-1	667cce30ffbeb2bb	667cce30ffbeb2bb	667cce30ffbeb2bbf39bb4d67258e9db28ea45b25de79d10c1afd2dd7954a4e3	667cce30ffbeb2bbf39bb4d67258e9db28ea45b25de79d10c1afd2dd7954a4e3	match
+128-1-0	bd6fbbc855ad9ad3	bd6fbbc855ad9ad3	bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95	bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95	match

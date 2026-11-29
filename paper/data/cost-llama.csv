@@ -1,0 +1,9 @@
+# Llama-3.2-1B-Instruct Q8_0, VLEN 1024, 1 thread, build ~/build/vla-int-abl, kcount total dynamic instructions (1e9); q16/q16b 2026-11-13
+case,prompt_tokens,n_gen,fa,off,paths_only,contract,logits_off,logits_paths_only,logits_contract,dirs
+fixed,4,1,0,11.4224,,11.3751,4c4ec772,,f3e01909,20261113T011311Z-lab-fixed-g1-fa0
+fixed,4,1,1,11.3622,,11.3868,c9084dbd,,79743846,20261113T011408Z-lab-fixed-g1-fa1
+fixed,4,8,0,12.7251,,12.6181,d2e3fa41,,24e28925,20261113T011508Z-lab-fixed-g8-fa0
+fixed,4,8,1,12.5924,,12.7030,82c1deaf,,2314ec95,20261113T011736Z-lab-fixed-g8-fa1
+prefill,506,8,0,50.7109,44.7295,44.7303,8fa4de97,249fd564,66733c8d,20261113T012001Z-lab-pre1780-fa0[-seqkonly]
+prefill,506,8,1,44.9491,45.0465,45.0473,19bf5e77,3ef18b78,c039a9ff,20261113T073449Z-lab-pre1780-fa1 + 20261113T070903Z-lab-pre1780-fa1-seqkonly
+decode,506,128,1,70.9252,73.0570,73.0677,bb4df6e5,fedc934b,38e7e9f2,20261113T080140Z-lab-dec1780-fa1 + 20261113T085311Z-lab-dec1780-fa1-seqkonly

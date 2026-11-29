@@ -1,0 +1,2 @@
+run	sha256_prefix	sha256	expected	result
+128-4-0-baseline	bd6fbbc855ad9ad3	bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95	debace8829e781b6	mismatch

@@ -1,0 +1,93 @@
+diff --git a/ggml/src/ggml-cpu/arch-fallback.h b/ggml/src/ggml-cpu/arch-fallback.h
+index e488298..4b2c27b 100644
+--- a/ggml/src/ggml-cpu/arch-fallback.h
++++ b/ggml/src/ggml-cpu/arch-fallback.h
+@@ -224,8 +224,6 @@
+ #define ggml_vec_dot_nvfp4_q8_0_generic ggml_vec_dot_nvfp4_q8_0
+ #define ggml_vec_dot_q2_0_q8_0_generic ggml_vec_dot_q2_0_q8_0
+ // repack.cpp
+-#define ggml_quantize_mat_q8_0_4x1_generic ggml_quantize_mat_q8_0_4x1
+-#define ggml_quantize_mat_q8_0_4x4_generic ggml_quantize_mat_q8_0_4x4
+ #define ggml_quantize_mat_q8_K_4x1_generic ggml_quantize_mat_q8_K_4x1
+ #define ggml_quantize_mat_q8_K_4x4_generic ggml_quantize_mat_q8_K_4x4
+ #define ggml_quantize_mat_q8_K_4x8_generic ggml_quantize_mat_q8_K_4x8
+diff --git a/ggml/src/ggml-cpu/arch/riscv/repack.cpp b/ggml/src/ggml-cpu/arch/riscv/repack.cpp
+index c37488c..d28fe49 100644
+--- a/ggml/src/ggml-cpu/arch/riscv/repack.cpp
++++ b/ggml/src/ggml-cpu/arch/riscv/repack.cpp
+@@ -111,6 +111,75 @@ void ggml_quantize_mat_q8_0_4x8(const float * GGML_RESTRICT x, void * GGML_RESTR
+ #endif
+ }
+ 
++#if defined(__riscv_v_intrinsic)
++// one row of one block, as the generic code: roundf done as truncate + fix-up, so it does not depend on frm
++// (a static rounding mode let GCC 14 move the FP16 scale conversion into the changed-frm window)
++static inline vint8m2_t quantize_block_q8_0_rvv(const float * GGML_RESTRICT x, ggml_half * GGML_RESTRICT d_out) {
++    const size_t vl = __riscv_vsetvl_e32m8(QK8_0);
++    const vfloat32m8_t v_src = __riscv_vle32_v_f32m8(x, vl);
++    const vfloat32m1_t v_max = __riscv_vfredmax_vs_f32m8_f32m1(__riscv_vfabs_v_f32m8(v_src, vl), __riscv_vfmv_s_f_f32m1(0.0f, 1), vl);
++    const float amax = __riscv_vfmv_f_s_f32m1_f32(v_max);
++    const float d = amax / 127.0f;
++    *d_out = GGML_CPU_FP32_TO_FP16(d);
++    const float id = d ? 1.0f / d : 0.0f;
++    const vfloat32m8_t v = __riscv_vfmul_vf_f32m8(v_src, id, vl);
++    // |v| <= 127.00003, so t and v - t are exact; saturating add/sub keep inf/NaN (id = inf for tiny amax) as the generic
++    vint32m8_t t = __riscv_vfcvt_rtz_x_f_v_i32m8(v, vl);
++    const vfloat32m8_t frac = __riscv_vfsub_vv_f32m8(v, __riscv_vfcvt_f_x_v_f32m8(t, vl), vl);
++    t = __riscv_vsadd_vx_i32m8_mu(__riscv_vmfge_vf_f32m8_b4(frac, 0.5f, vl), t, t, 1, vl);
++    t = __riscv_vssub_vx_i32m8_mu(__riscv_vmfle_vf_f32m8_b4(frac, -0.5f, vl), t, t, 1, vl);
++    return __riscv_vncvt_x_x_w_i8m2(__riscv_vncvt_x_x_w_i16m4(t, vl), vl);
++}
++#endif
++
++#if defined __riscv_zvfh || defined GGML_VLA_Q8  // GGML_VLA_Q8: 4x1 activation quantizer without Zvfh
++void ggml_quantize_mat_q8_0_4x1(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k) {
++    assert(QK8_0 == 32);
++    assert(k % QK8_0 == 0);
++    const int nb = k / QK8_0;
++
++#if defined(__riscv_v_intrinsic)
++    block_q8_0x4 * GGML_RESTRICT y = (block_q8_0x4 *) vy;
++    for (int i = 0; i < nb; i++) {
++        const float * xb = x + i * QK8_0;
++        const vint8m2_t q0 = quantize_block_q8_0_rvv(xb + 0 * k, &y[i].d[0]);
++        const vint8m2_t q1 = quantize_block_q8_0_rvv(xb + 1 * k, &y[i].d[1]);
++        const vint8m2_t q2 = quantize_block_q8_0_rvv(xb + 2 * k, &y[i].d[2]);
++        const vint8m2_t q3 = quantize_block_q8_0_rvv(xb + 3 * k, &y[i].d[3]);
++        // qs[j*4 + r] = value j of row r
++        __riscv_vsseg4e8_v_i8m2x4(y[i].qs, __riscv_vcreate_v_i8m2x4(q0, q1, q2, q3), __riscv_vsetvl_e8m2(QK8_0));
++    }
++#else
++    UNUSED(nb);
++    ggml_quantize_mat_q8_0_4x1_generic(x, vy, k);
++#endif
++}
++#endif
++
++void ggml_quantize_mat_q8_0_4x4(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k) {
++    assert(QK8_0 == 32);
++    assert(k % QK8_0 == 0);
++    const int nb = k / QK8_0;
++
++#if defined(__riscv_v_intrinsic)
++    block_q8_0x4 * GGML_RESTRICT y = (block_q8_0x4 *) vy;
++    for (int i = 0; i < nb; i++) {
++        const float * xb = x + i * QK8_0;
++        const vint8m2_t q0 = quantize_block_q8_0_rvv(xb + 0 * k, &y[i].d[0]);
++        const vint8m2_t q1 = quantize_block_q8_0_rvv(xb + 1 * k, &y[i].d[1]);
++        const vint8m2_t q2 = quantize_block_q8_0_rvv(xb + 2 * k, &y[i].d[2]);
++        const vint8m2_t q3 = quantize_block_q8_0_rvv(xb + 3 * k, &y[i].d[3]);
++        // qs[g*16 + r*4 + j] = value 4g+j of row r
++        const vint32m2x4_t t = __riscv_vcreate_v_i32m2x4(__riscv_vreinterpret_v_i8m2_i32m2(q0), __riscv_vreinterpret_v_i8m2_i32m2(q1),
++                                                         __riscv_vreinterpret_v_i8m2_i32m2(q2), __riscv_vreinterpret_v_i8m2_i32m2(q3));
++        __riscv_vsseg4e32_v_i32m2x4((int32_t *) y[i].qs, t, __riscv_vsetvl_e32m2(QK8_0 / 4));
++    }
++#else
++    UNUSED(nb);
++    ggml_quantize_mat_q8_0_4x4_generic(x, vy, k);
++#endif
++}
++
+ void ggml_gemv_q4_0_8x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+     const int qk = QK8_0;
+     const int nb = n / qk;

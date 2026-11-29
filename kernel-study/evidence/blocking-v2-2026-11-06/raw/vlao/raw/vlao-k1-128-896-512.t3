@@ -1,0 +1,1 @@
+driver kernel=vlao vlen=256 rows=128 k=896 tokens=512 nth=4 macs=0 checksum=0

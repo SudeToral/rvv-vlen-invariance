@@ -1,0 +1,1 @@
+env GGML_VLA_Q8=0 GGML_RVV_DET=0 FA=0 HASH=0 /home/storal/hw-bundle/logit-dump /home/storal/hw-bundle/qwen2.5-0.5b-instruct-q8_0.gguf /home/storal/hw-bundle/out/20261119T193805Z-fireflyk3-1-x100/prompt.txt /home/storal/hw-bundle/out/20261119T193805Z-fireflyk3-1-x100/mode0-ub128-t4-det0-fa0 128 4 8 

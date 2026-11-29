@@ -1,0 +1,1 @@
+Note: 12 dangling symlinks (timing-input-*/{baseline,q4sched,paired-bench.py,prompt.txt} -> BSC paths) from the archive were removed; the SHA256SUMS next to them list the binaries that ran.

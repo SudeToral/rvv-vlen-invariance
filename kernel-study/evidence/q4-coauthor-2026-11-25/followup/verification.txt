@@ -1,0 +1,17 @@
+338903: all 14 recovered files agree with the original manifest
+B: both patch and dispatch files agree with the original local files
+339087: original baseline equals bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95 (wrong reference for this build)
+339103: 128-4-0 bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95 paired logit and token files agree
+339103: 1-4-0 bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95 paired logit and token files agree
+339103: 128-4-1 667cce30ffbeb2bbf39bb4d67258e9db28ea45b25de79d10c1afd2dd7954a4e3 paired logit and token files agree
+339103: 128-1-0 bd6fbbc855ad9ad3c6519e90aad057393f0b51c168f60684c56194fe95de4d95 paired logit and token files agree
+339090: all six logit SHA-256 values match 277aa1b001f44cab2093a2b3e304704ba35e111949e017ccc131140b830e72cc
+339090 L tg64,1,0,0,12,-3.198,-3.221,-3.176,0.00036,candidate faster
+arithmetic means (s): 23.478317 22.727384
+CPU 0: userspace 2200000 kHz
+339090 S tg64,1,0,0,12,-15.132,-15.144,-15.121,0.00022,candidate faster
+arithmetic means (s): 23.476205 19.923736
+CPU 0: userspace 2200000 kHz
+339090 q4sched tg64,1,0,0,12,-20.76,-20.776,-20.745,0.00031,candidate faster
+arithmetic means (s): 23.477453 18.603471
+CPU 0: userspace 2200000 kHz

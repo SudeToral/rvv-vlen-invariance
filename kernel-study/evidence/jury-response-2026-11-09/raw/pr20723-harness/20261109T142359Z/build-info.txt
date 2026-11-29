@@ -1,0 +1,9 @@
+date_utc: 2026-11-09T14:23:50Z
+llama_build: rv64-pr20723 (06fc6b8d685510e3d8c20531a6566f5caa974ae5a0d7934b24c69cd512197f35 libggml-cpu.a)
+source: 31385c9cebf9e5271a38e14c26e5df6dd93718b1 (headers); library source: /Users/sudetoral/Projects/riscv-study/kernel-study/workspace/llama-pr20723
+compiler: riscv64-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+kernel_flags: -O2 -g -march=rv64gcv -mabi=lp64d
+harness_flags: -O2 -g -march=rv64gcv_zfh -mabi=lp64d -DBASE_ZVFH
+harness_sha256: 002ba1efc6c1727b800c2f033998990ca04f2119f7abee35831bd25873bb3106
+vla_q8_o_sha256: 69e867b8b88500c7df97d7cad8019a213ee6513c8d214837491eaa97e9355687
+check_vqdot: PASS: 10 vqdot words in vla_gemm_q8_0_q8_0_blocked, vla_gemm_q8_0_q8_0_blocked_hd, vla_gemv_q8_0_q8_0_dot, vla_gemv_q8_0_q8_0_dot_h

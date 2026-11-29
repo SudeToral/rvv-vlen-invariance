@@ -1,0 +1,344 @@
++ [[ baseline == baseline ]]
++ mkdir -p /tmp/riscv-peer-review.Wnlp52/tiled-build/source /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel
++ tar -xf - -C /tmp/riscv-peer-review.Wnlp52/tiled-build/source
++ git -C /home/ilker-pc/llama.cpp archive 31385c9cebf9e5271a38e14c26e5df6dd93718b1
++ cd /tmp/riscv-peer-review.Wnlp52/tiled-build/source
++ git apply /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/evidence/paper-v6-2026-11-13/src/fork/fork.diff
++ cp /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/evidence/paper-v6-2026-11-13/src/fork/rvv-det.h /tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/
++ cp /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/evidence/paper-v6-2026-11-13/src/fork/vla_kern.inc /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/evidence/paper-v6-2026-11-13/src/fork/vla_q8.c /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/evidence/paper-v6-2026-11-13/src/fork/vla_q8_ggml.c /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/evidence/paper-v6-2026-11-13/src/fork/vla_q8_ggml.h /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/
++ cp /tmp/riscv-peer-review.Wnlp52/q4-tiled-pair/kernel-study/vla-kernel/vla_q8.h /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/
++ cp /home/ilker-pc/riscv/kernel-study/workspace/q4-silicon-board/toolchain.cmake /home/ilker-pc/riscv/kernel-study/workspace/q4-silicon-board/prompt.txt /home/ilker-pc/riscv/kernel-study/workspace/q4-silicon-board/logit-dump.cpp /home/ilker-pc/riscv/kernel-study/workspace/q4-silicon-board/paired-bench.py /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/
++ /home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-gcc-14 --version
+riscv64-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+++ git -C /home/ilker-pc/llama.cpp rev-list --count 31385c9cebf9e5271a38e14c26e5df6dd93718b1
++ GIT_CEILING_DIRECTORIES=/tmp/riscv-peer-review.Wnlp52/tiled-build
++ cmake -S /tmp/riscv-peer-review.Wnlp52/tiled-build/source -B /tmp/riscv-peer-review.Wnlp52/tiled-build/build -G Ninja -DCMAKE_TOOLCHAIN_FILE=/tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/toolchain.cmake -DCMAKE_C_COMPILER=/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-gcc-14 -DCMAKE_CXX_COMPILER=/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-g++-14 -DCMAKE_ASM_COMPILER=/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-gcc-14 -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON '-DCMAKE_C_FLAGS_RELEASE=-O3 -DNDEBUG' '-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG' -DBUILD_SHARED_LIBS=OFF -DCMAKE_EXE_LINKER_FLAGS=-static -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_BLAS=OFF -DGGML_RVV=ON -DGGML_RV_ZFH=OFF -DGGML_RV_ZVFH=OFF -DGGML_RV_ZICBOP=OFF -DGGML_RV_ZIHINTPAUSE=OFF -DGGML_CPU_REPACK=ON -DGGML_LLAMAFILE=ON -DGGML_CPU_RISCV64_SPACEMIT=OFF -DGGML_VLA_Q8_DIR=/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_COMMON=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_COMMIT=31385c9cebf9e5271a38e14c26e5df6dd93718b1 -DLLAMA_BUILD_NUMBER=11255
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-gcc-14 - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-g++-14 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- llama.cpp version: 0.5.0-dev
+CMAKE_BUILD_TYPE=Release
+-- Found Git: /usr/bin/git (found version "2.43.0") 
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-gcc-14
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: riscv64
+-- GGML_SYSTEM_ARCH: riscv64
+-- Including CPU backend
+-- riscv64 detected
+-- Adding CPU backend variant ggml-cpu: -march=rv64gcv;-mabi=lp64d 
+-- ggml version: 0.25.3
+-- ggml commit:  unknown
+-- Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the system variable OPENSSL_ROOT_DIR (missing: OPENSSL_CRYPTO_LIBRARY OPENSSL_INCLUDE_DIR) 
+CMake Warning at vendor/cpp-httplib/CMakeLists.txt:154 (message):
+  OpenSSL not found, HTTPS support disabled
+
+
+CMake Warning at common/CMakeLists.txt:33 (message):
+  Git repository not found; to enable automatic generation of build info,
+  make sure Git is installed and the project is a Git repository.
+
+
+-- Generating embedded license file for target: llama-app
+-- Configuring done (21.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/riscv-peer-review.Wnlp52/tiled-build/build
++ nice -n 10 cmake --build /tmp/riscv-peer-review.Wnlp52/tiled-build/build --target llama-bench --parallel 6
+[1/136] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[2/136] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[3/136] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[4/136] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[5/136] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[6/136] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[7/136] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[8/136] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[9/136] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[10/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[11/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[12/136] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[13/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[14/136] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[15/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[16/136] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[17/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[18/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[19/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+[20/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp: In function ‘void ggml_vec_dot_f32(int, float*, size_t, const float*, size_t, const float*, size_t, int)’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:107:41: warning: ‘vsum’ may be used uninitialized [-Wmaybe-uninitialized]
+  107 |         vsum = __riscv_vfmv_v_f_f32m8_tu(vsum, 0.0f, vl);
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:104:22: note: ‘vsum’ was declared here
+  104 |         vfloat32m8_t vsum;
+      |                      ^~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:110:42: warning: ‘ax’ may be used uninitialized [-Wmaybe-uninitialized]
+  110 |             ax = __riscv_vle32_v_f32m8_tu(ax, &x[i], vl);
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:105:22: note: ‘ax’ was declared here
+  105 |         vfloat32m8_t ax;
+      |                      ^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:111:42: warning: ‘ay’ may be used uninitialized [-Wmaybe-uninitialized]
+  111 |             ay = __riscv_vle32_v_f32m8_tu(ay, &y[i], vl);
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:106:22: note: ‘ay’ was declared here
+  106 |         vfloat32m8_t ay;
+      |                      ^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:95:46: warning: ‘ax’ may be used uninitialized [-Wmaybe-uninitialized]
+   95 |                 ax = __riscv_vle32_v_f32m4_tu(ax, &x[i], vl);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:92:26: note: ‘ax’ was declared here
+   92 |             vfloat32m4_t ax, ay;
+      |                          ^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:96:46: warning: ‘ay’ may be used uninitialized [-Wmaybe-uninitialized]
+   96 |                 ay = __riscv_vle32_v_f32m4_tu(ay, &y[i], vl);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/vec.cpp:92:30: note: ‘ay’ was declared here
+   92 |             vfloat32m4_t ax, ay;
+      |                              ^~
+[21/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[22/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[23/136] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[24/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[25/136] Linking CXX static library ggml/src/libggml-base.a
+[26/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/riscv/repack.cpp.o
+[27/136] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_q8_ggml.c.o
+[28/136] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/riscv/quants.c.o
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: In function ‘quantize_row_q8_K’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:204:25: warning: declaration of ‘k’ shadows a parameter [-Wshadow]
+  204 |             for (size_t k = 16; k < vl; k += 16) {
+      |                         ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:127:87: note: shadowed declaration is here
+  127 | void quantize_row_q8_K(const float * GGML_RESTRICT x, void * GGML_RESTRICT y, int64_t k) {
+      |                                                                               ~~~~~~~~^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: At top level:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:697:6: warning: no previous prototype for ‘ggml_vec_dot_q2_K_q8_K_vl128’ [-Wmissing-prototypes]
+  697 | void ggml_vec_dot_q2_K_q8_K_vl128(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: In function ‘ggml_vec_dot_q2_K_q8_K_vl128’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:712:13: warning: unused variable ‘temp_01’ [-Wunused-variable]
+  712 |     uint8_t temp_01[32] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      |             ^~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: At top level:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:852:6: warning: no previous prototype for ‘ggml_vec_dot_q2_K_q8_K_vl256’ [-Wmissing-prototypes]
+  852 | void ggml_vec_dot_q2_K_q8_K_vl256(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: In function ‘ggml_vec_dot_q2_K_q8_K_vl256’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:865:13: warning: unused variable ‘atmp’ [-Wunused-variable]
+  865 |     uint8_t atmp[16];
+      |             ^~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: At top level:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:1112:6: warning: no previous prototype for ‘ggml_vec_dot_q3_K_q8_K_vl128’ [-Wmissing-prototypes]
+ 1112 | void ggml_vec_dot_q3_K_q8_K_vl128(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: In function ‘ggml_vec_dot_q3_K_q8_K_vl128’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:1130:14: warning: unused variable ‘aux’ [-Wunused-variable]
+ 1130 |     uint32_t aux[3];
+      |              ^~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: At top level:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:1262:6: warning: no previous prototype for ‘ggml_vec_dot_q3_K_q8_K_vl256’ [-Wmissing-prototypes]
+ 1262 | void ggml_vec_dot_q3_K_q8_K_vl256(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:1375:6: warning: no previous prototype for ‘ggml_vec_dot_q3_K_q8_K_vl512’ [-Wmissing-prototypes]
+ 1375 | void ggml_vec_dot_q3_K_q8_K_vl512(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:1493:6: warning: no previous prototype for ‘ggml_vec_dot_q3_K_q8_K_vl1024’ [-Wmissing-prototypes]
+ 1493 | void ggml_vec_dot_q3_K_q8_K_vl1024(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c: In function ‘ggml_vec_dot_tq2_0_q8_K_vl128’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6340:27: warning: declaration of ‘vy’ shadows a parameter [-Wshadow]
+ 6340 |                 vint8m2_t vy = __riscv_vle8_v_i8m2(py0, vl);
+      |                           ^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6305:170: note: shadowed declaration is here
+ 6305 | static NOINLINE void ggml_vec_dot_tq2_0_q8_K_vl128(const int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6351:27: warning: declaration of ‘vy’ shadows a parameter [-Wshadow]
+ 6351 |                 vint8m2_t vy = __riscv_vle8_v_i8m2(py1, vl);
+      |                           ^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6305:170: note: shadowed declaration is here
+ 6305 | static NOINLINE void ggml_vec_dot_tq2_0_q8_K_vl128(const int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6361:27: warning: declaration of ‘vy’ shadows a parameter [-Wshadow]
+ 6361 |                 vint8m2_t vy = __riscv_vle8_v_i8m2(py2, vl);
+      |                           ^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6305:170: note: shadowed declaration is here
+ 6305 | static NOINLINE void ggml_vec_dot_tq2_0_q8_K_vl128(const int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6370:27: warning: declaration of ‘vy’ shadows a parameter [-Wshadow]
+ 6370 |                 vint8m2_t vy = __riscv_vle8_v_i8m2(py3, vl);
+      |                           ^~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/arch/riscv/quants.c:6305:170: note: shadowed declaration is here
+ 6305 | static NOINLINE void ggml_vec_dot_tq2_0_q8_K_vl128(const int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc) {
+      |                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+[29/136] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_q8.c.o
+In file included from /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_q8.c:624:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc: In function ‘vla_gemv_q4_0_q8_0_blocked’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:581:45: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  581 |                             const vint8m1_t x = __riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl);
+      |                                             ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:567:14: note: shadowed declaration is here
+  567 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:589:46: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  589 |                             const vint16m2_t x  = __riscv_vsext_vf2_i16m2(__riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl), vl);
+      |                                              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:567:14: note: shadowed declaration is here
+  567 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+In file included from /tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_q8.c:713:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc: In function ‘vla_gemv_q4_0_q8_0_blocked_h’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:581:45: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  581 |                             const vint8m1_t x = __riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl);
+      |                                             ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:567:14: note: shadowed declaration is here
+  567 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:589:46: warning: declaration of ‘x’ shadows a previous local [-Wshadow]
+  589 |                             const vint16m2_t x  = __riscv_vsext_vf2_i16m2(__riscv_vle8_v_i8m1(b_qs + j * VLA_ROWS, vl), vl);
+      |                                              ^
+/tmp/riscv-peer-review.Wnlp52/tiled-build/vla-kernel/vla_kern.inc:567:14: note: shadowed declaration is here
+  567 |     for (int x = 0; x < nc / VLA_ROWS; x++) {
+      |              ^
+[30/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+[31/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+[32/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+[33/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+[34/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/repack.cpp:56:6: warning: no previous declaration for ‘void ggml_quantize_mat_q8_0_4x1_generic(const float*, void*, int64_t)’ [-Wmissing-declarations]
+   56 | void ggml_quantize_mat_q8_0_4x1_generic(const float * GGML_RESTRICT x, void * GGML_RESTRICT vy, int64_t k) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/repack.cpp: In function ‘void ggml_quantize_mat_q8_K_4x1(const float*, void*, int64_t)’:
+/tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/src/ggml-cpu/repack.cpp:101:15: warning: unused variable ‘blck_size_interleave’ [-Wunused-variable]
+  101 |     const int blck_size_interleave = 1;
+      |               ^~~~~~~~~~~~~~~~~~~~
+[35/136] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[36/136] Linking CXX static library ggml/src/libggml-cpu.a
+[37/136] Linking CXX static library ggml/src/libggml.a
+[38/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+[39/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+[40/136] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.o
+[41/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+[42/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+[43/136] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.o
+[44/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+[45/136] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+[46/136] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+[47/136] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.o
+[48/136] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.o
+[49/136] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+[50/136] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.o
+[51/136] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+[52/136] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.o
+[53/136] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+[54/136] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+[55/136] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.o
+[56/136] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+[57/136] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.o
+[58/136] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+[59/136] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+[60/136] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+[61/136] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+[62/136] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+[63/136] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+[64/136] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+[65/136] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+[66/136] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+[67/136] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+[68/136] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+[69/136] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+[70/136] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+[71/136] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+[72/136] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+[73/136] Building CXX object common/CMakeFiles/llama-common-base.dir/build-info.cpp.o
+[74/136] Linking CXX static library common/libllama-common-base.a
+[75/136] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+[76/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.o
+[77/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.o
+[78/136] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+[79/136] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.o
+[80/136] Linking CXX static library src/libllama.a
+[81/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.o
+[82/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.o
+[83/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.o
+[84/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.o
+[85/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.o
+[86/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.o
+[87/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.o
+[88/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.o
+[89/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.o
+[90/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.o
+[91/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.o
+[92/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.o
+[93/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.o
+[94/136] Building CXX object common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.o
+[95/136] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.o
+[96/136] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.o
+[97/136] Building CXX object common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.o
+[98/136] Building CXX object common/CMakeFiles/llama-common.dir/console.cpp.o
+[99/136] Building CXX object common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.o
+[100/136] Building CXX object common/CMakeFiles/llama-common.dir/chat.cpp.o
+[101/136] Building CXX object vendor/cpp-httplib/CMakeFiles/cpp-httplib.dir/httplib.cpp.o
+[102/136] Linking CXX static library vendor/cpp-httplib/libcpp-httplib.a
+[103/136] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.o
+[104/136] Building CXX object common/CMakeFiles/llama-common.dir/fit.cpp.o
+[105/136] Building CXX object common/CMakeFiles/llama-common.dir/debug.cpp.o
+[106/136] Building CXX object common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.o
+[107/136] Building CXX object common/CMakeFiles/llama-common.dir/hf-cache.cpp.o
+[108/136] Building CXX object common/CMakeFiles/llama-common.dir/json-schema.cpp.o
+[109/136] Building CXX object common/CMakeFiles/llama-common.dir/llguidance.cpp.o
+[110/136] Building CXX object common/CMakeFiles/llama-common.dir/download.cpp.o
+[111/136] Building CXX object common/CMakeFiles/llama-common.dir/log.cpp.o
+[112/136] Building CXX object common/CMakeFiles/llama-common.dir/ngram-mod.cpp.o
+[113/136] Building CXX object common/CMakeFiles/llama-common.dir/ngram-cache.cpp.o
+[114/136] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.o
+[115/136] Building CXX object common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.o
+[116/136] Building CXX object common/CMakeFiles/llama-common.dir/arg.cpp.o
+[117/136] Building CXX object common/CMakeFiles/llama-common.dir/json.cpp.o
+[118/136] Building CXX object common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.o
+[119/136] Building CXX object common/CMakeFiles/llama-common.dir/subproc.cpp.o
+[120/136] Building CXX object common/CMakeFiles/llama-common.dir/unicode.cpp.o
+[121/136] Building CXX object common/CMakeFiles/llama-common.dir/trie.cpp.o
+[122/136] Building CXX object common/CMakeFiles/llama-common.dir/sampling.cpp.o
+[123/136] Building CXX object common/CMakeFiles/llama-common.dir/jinja/lexer.cpp.o
+[124/136] Building CXX object common/CMakeFiles/llama-common.dir/jinja/parser.cpp.o
+[125/136] Building CXX object common/CMakeFiles/llama-common.dir/preset.cpp.o
+[126/136] Building CXX object common/CMakeFiles/llama-common.dir/jinja/string.cpp.o
+[127/136] Building CXX object common/CMakeFiles/llama-common.dir/speculative.cpp.o
+[128/136] Building CXX object tools/llama-bench/CMakeFiles/llama-bench.dir/main.cpp.o
+[129/136] Building CXX object common/CMakeFiles/llama-common.dir/jinja/runtime.cpp.o
+[130/136] Building CXX object common/CMakeFiles/llama-common.dir/jinja/caps.cpp.o
+[131/136] Building CXX object common/CMakeFiles/llama-common.dir/peg-parser.cpp.o
+[132/136] Building CXX object common/CMakeFiles/llama-common.dir/jinja/value.cpp.o
+[133/136] Linking CXX static library common/libllama-common.a
+[134/136] Building CXX object tools/llama-bench/CMakeFiles/llama-bench-impl.dir/llama-bench.cpp.o
+[135/136] Linking CXX static library tools/llama-bench/libllama-bench-impl.a
+[136/136] Linking CXX executable bin/llama-bench
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: ggml/src/libggml.a(ggml-backend-dl.cpp.o): in function `dl_load_library(std::filesystem::__cxx11::path const&)':
+ggml-backend-dl.cpp:(.text+0x7c): warning: Using 'dlopen' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: vendor/cpp-httplib/libcpp-httplib.a(httplib.cpp.o): in function `httplib::detail::getaddrinfo_with_timeout(char const*, char const*, addrinfo const*, addrinfo**, long)':
+httplib.cpp:(.text+0xbcd4): warning: Using 'getaddrinfo' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: common/libllama-common.a(common.cpp.o): in function `fs_get_cache_directory[abi:cxx11]()':
+common.cpp:(.text+0x2ff8): warning: Using 'getpwuid' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
++ cp /tmp/riscv-peer-review.Wnlp52/tiled-build/build/bin/llama-bench /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/baseline/
++ /home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/riscv64-linux-gnu-g++-14 -march=rv64gcv -mabi=lp64d -O3 -DNDEBUG -std=c++17 -static -I /tmp/riscv-peer-review.Wnlp52/tiled-build/source/include -I /tmp/riscv-peer-review.Wnlp52/tiled-build/source/ggml/include /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/logit-dump.cpp /tmp/riscv-peer-review.Wnlp52/tiled-build/build/src/libllama.a -Wl,--start-group /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml.a /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml-cpu.a /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml-base.a -Wl,--end-group -pthread -o /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/baseline/logit-dump
+/home/ilker-pc/riscv/kernel-study/workspace/gem5-inference/toolchain-packages/root/usr/bin/../lib/gcc-cross/riscv64-linux-gnu/14/../../../../riscv64-linux-gnu/bin/ld: /tmp/riscv-peer-review.Wnlp52/tiled-build/build/ggml/src/libggml.a(ggml-backend-dl.cpp.o): in function `dl_load_library(std::filesystem::__cxx11::path const&)':
+ggml-backend-dl.cpp:(.text+0x7c): warning: Using 'dlopen' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
++ riscv64-linux-gnu-objdump -d --disassemble=vla_gemv_q4_0_q8_0_blocked_h /tmp/riscv-peer-review.Wnlp52/q4-tiled-silicon/baseline/llama-bench

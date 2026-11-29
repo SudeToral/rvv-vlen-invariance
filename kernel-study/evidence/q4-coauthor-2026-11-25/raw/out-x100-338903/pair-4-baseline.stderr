@@ -1,0 +1,1 @@
+vla_q8: L1 64 KiB, L2 share 1024 KiB, token rule 2, private partial sums on, wide slices on, q4_0 int16 sums on, weight scales fp16

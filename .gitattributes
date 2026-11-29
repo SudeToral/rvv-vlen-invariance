@@ -1,0 +1,16 @@
+# Keep runnable scripts and the checksummed evidence snapshot stable on Windows.
+*.sh text eol=lf
+/kernel-study/evidence/** text eol=lf
+
+# Binary files inside evidence must never be EOL-converted (added 2026-11-24).
+*.gz binary
+*.tgz binary
+*.pdf binary
+*.png binary
+*.f32 binary
+*.bin binary
+*.gguf binary
+# Checksummed evidence CSVs keep their original CRLF bytes (SHA256SUMS must verify after checkout).
+/kernel-study/evidence/**/*.csv -text
+# Co-author raw data keeps its original bytes (CRLF logs and CSVs; added 2026-11-25).
+/kernel-study/evidence/q4-coauthor-2026-11-25/** -text
